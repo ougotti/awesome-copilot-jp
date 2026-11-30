@@ -18,11 +18,11 @@
   書式は「- **YYYY-MM-DD** 変更内容（該当ページへのリンク）」です。
 -->
 
+- **2026-11-30** [Claude Code がつながらないときの切り分け](docs/claude-code/connection-diagnostics.md)を追加。対象は11月23日・25日（UTC）公開の CLI 更新。
 - **2026-11-28** [MCP サーバーの Skill を Claude Code・VS Code で使う](docs/dev-methods/use-mcp-skills.md)を追加。[最新動向](docs/trends.md)に Copilot レビューの請求先変更と Copilot・Codex CLI の更新を掲載。
 - **2026-11-28** [Copilot Agents 一覧](docs/copilot/agents.md)を226件に更新。GEM Designer の削除と AI Team の3件の移行先を掲載。
 - **2026-11-25** [AI に PR の承認を任せる前に決めること](docs/dev-methods/ai-pr-approvals.md)を追加。11-23 の Claude Ship を例に、承認を任せる範囲・方針ファイルの置き場所と変更権限・ブランチ保護との組み合わせ・名義・費用と止め方を整理。
 - **2026-11-21** [11-14〜11-21 の最新動向](docs/trends.md)を反映。Copilot の Plugin 配布統制・team default・review / connectors、Claude Code 2.1.326、Codex 0.170 / 0.171 の権限・MCP・remote session を整理。
-- **2026-11-18** [月額プランのAPIクレジット比較](docs/dev-methods/subscription-api-credits.md)を追加。ChatGPT・Claude・Geminiの対象プラン、期限、ChatGPT Proでの有効化手順を整理。
 
 **→ すべての更新は [更新履歴（CHANGELOG）](CHANGELOG.md) を参照**
 
@@ -124,6 +124,7 @@
 
 | ドキュメント | 提供元 | 状態 | 環境 | 内容 |
 |-------------|-------|------|------|------|
+| **[Claude Code の接続診断](docs/claude-code/connection-diagnostics.md)** | 本ガイド | — | CLI | API の応答と claude.ai のログイン情報の保存結果を確認する手順 |
 | **[Claude Code のカスタマイズ機能](docs/claude-code/basics.md)** | Official | GA | CLI / Chat UI | CLAUDE.md、Agent Skills、フック、MCP と使い分け |
 | **[Claude Code の Mods](docs/claude-code/mods.md)** | Official | — | CLI | Claude Code の内部で動くプラグイン。フックとの違い、導入前の確認、組織での止め方 |
 | **[コマンド一覧（付録）](docs/claude-code/commands.md)** | Official | GA | CLI / Chat UI | 組み込みコマンドとショートカットのスナップショット |

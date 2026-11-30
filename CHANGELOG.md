@@ -4,6 +4,8 @@
 
 ## 2026-11
 
+- **2026-11-30** [Claude Code の接続診断](docs/claude-code/connection-diagnostics.md)を追加。[動向一覧](docs/trends.md)では過去の週次更新をまとめ、個別の週次記事にも対象時期を明記した。
+
 - **2026-11-28** [サーバーが配る Skill の利用手順](docs/dev-methods/use-mcp-skills.md)を追加し、[MCP Skills 拡張の対応表](docs/dev-methods/skills-over-mcp.md)を更新。Claude Code・VS Code の承認単位と、ChatGPT・Codex の提供状況を反映した（#328）。
 - **2026-11-28** [Copilot code review の請求先](docs/copilot/README.md#copilot-code-review-の請求先)に12月30日の変更対象と例外を掲載。[最新動向](docs/trends.md)に Copilot CLI 1.0.117 と Codex CLI 0.172.0 の MCP に関する変更を追加した（#329）。
 
