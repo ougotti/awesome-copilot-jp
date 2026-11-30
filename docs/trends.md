@@ -1,10 +1,16 @@
 # Agent Skills・MCP・GUI 自動化の最新動向
 
-> **対象ツール**: ツール横断 ｜ **実行環境**: IDE / CLI / Cloud / Chat UI ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-11-28
+> **対象ツール**: ツール横断 ｜ **実行環境**: IDE / CLI / Cloud / Chat UI ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-11-30
 
-> Agent Skills は `SKILL.md` だけで完結する仕組みから、MCP、Web データ取得、デプロイ、Computer Use と組み合わさる実行基盤へ広がっています。本ページは、現在注目度の高いテーマを公式情報に基づいて整理する**常設ページ**です。内容は冒頭の「最終更新」日時点の情報で、動向が変わるたびに本ページを改訂します。
+> 新着記事には掲載日と取り上げた製品の公開日を記載します。過去の週次更新は、それぞれの対象期間に確認した提供状況を記録しています。
 
-## 2026-11-21〜11-28 の更新
+## 新着記事
+
+**2026-11-30 掲載**　[Claude Code がつながらないときの切り分け](claude-code/connection-diagnostics.md)。11月23日・25日（UTC）公開の CLI 更新をもとに、API の接続結果とログイン情報の保存失敗を見分ける手順をまとめました。
+
+## 過去の週次更新
+
+### 2026-11-21〜11-28 の更新
 
 | 公開日 | 提供元・状態 | 読者に関わる変更 |
 |---|---|---|
@@ -13,7 +19,7 @@
 | 11-25 | GitHub / Official / 変更予告 | Copilot code review の請求先が未設定の組織に12-30から新しい既定値を適用する。メンバーの利用枠を使い続ける場合は事前に設定を保存する。[対象と例外](copilot/README.md#copilot-code-review-の請求先) |
 | 11-27 UTC | GitHub / Official / GA（CLI 正式版） | Copilot CLI 1.0.117 は、カスタムエージェントが利用するツールの明示指定に対応。MCP サーバー名と組み込みの権限種別が一致した場合も、サーバーへの承認をそのサーバーのツールに限定する。[1.0.117 のリリースノート](https://github.com/github/copilot-cli/releases/tag/v1.0.117) |
 
-## 2026-11-14〜11-21 の更新 — 配布元・実行先・権限の分離
+### 2026-11-14〜11-21 の更新 — 配布元・実行先・権限の分離
 
 2026-11-21 に公式 release / 発表を確認しました。実機・管理画面・API の試験は未実施です。機能単位の GA / Preview / Experimental を一括して GA と扱わないでください。
 
@@ -24,7 +30,7 @@
 | Anthropic / Official / GA（Code Mode は Experimental） | [Claude Code 2.1.326](claude-code/basics.md#21326--agent-teamsmanaged-settingspermission-の整合性) — Agent Teams と Code Mode、managed MCP・設定保存・background session・permission 判定。 | 2026-11-16 UTC。 |
 | OpenAI / Official / GA（同名 MCP server の環境分離は Experimental） | [Codex 0.170 / 0.171](codex/README.md#codex-cli-0170--0171--mcppermission-と-remote-session) — MCP OAuth、permission profile、enterprise sign-in、remote app server。 | 2026-11-18 / 11-20 UTC。 |
 
-## 2026-11-07〜11-14 の更新 — 信頼・認証・配布の境界
+### 2026-11-07〜11-14 の更新 — 信頼・認証・配布の境界
 
 2026-11-14 に公式 release / 発表を確認しました。実機試験は未実施です。MCP C# SDK の対応は Experimental であり、MCP Skills 拡張そのものの新しい正式 release ではありません。
 
@@ -35,7 +41,7 @@
 | MCP / Official / Experimental | [MCP C# SDK 2.4](dev-methods/skills-over-mcp.md#sdkserverskill-を配る側) — `ModelContextProtocol.Extensions.Skills` による Skills 拡張の server 実装。 | 2026-11-07 UTC。 |
 | GitHub / Official / GA | [Copilot app の GHES 対応と Enterprise seat API](copilot/README.md#ghes-と-enterprise-copilot-の管理2026-11-1013) — GHES の repository / Issue / PR、cloud session の対象外、GitHub App の license management permission。 | 2026-11-10 / 11-13。 |
 
-## 2026-11-05〜11-07 の更新 — 承認と計測の条件
+### 2026-11-05〜11-07 の更新 — 承認と計測の条件
 
 2026-11-07 に公式 release / 発表と上流 PR を確認しました。実機試験は未実施です。0.167 の Documentation と収録 PR は、機能の新設日を示すものではありません。
 
@@ -46,7 +52,11 @@
 | GitHub / Official / GA | [Copilot 指標](copilot/README.md)と [code review の評価](dev-methods/evals.md#copilot-code-review-の-addressed-rate) — addressed rate・customization breakdown・telemetry gap・Chat / VS Code Agents の engagement。 | 2026-11-05〜11-06。 |
 | GitHub / Official / GA | [Copilot の設定・承認支援](copilot/README.md)、[自動化の比較](dev-methods/team-automations.md#localsharedcloud-の自動化を比較する) — CLI 統合 settings、opt-in local approval instructions、local cron / custom agent、Slack / Teams GA。VS Code の cloud automation 管理は Preview。 | 2026-11-06。 |
 
-## 2026-10-27〜10-30 の更新 — 書き込みと組織の権限
+### 2026-10-29〜11-04 の更新 — 更新・再開・改善を管理する
+
+依存関係の更新を PR にする Dependabot の APM 対応、Claude API の Message threads（Beta）、Codex CLI 0.166.0・Claude Code 2.1.318 の再開に関わる修正、Copilot in JetBrains Air・BYOK 利用指標、WorkSpaces の Linux・Windows 11 対応を、[週次記事](dev-methods/agent-updates-2026-11-04.md)にまとめました。10-28の常設エージェントと自己改善の詳細は、既存の[チームで常設するエージェント](dev-methods/team-automations.md)へ誘導しています。一次資料は11-04に確認し、実機検証は行っていません。
+
+### 2026-10-27〜10-30 の更新 — 書き込みと組織の権限
 
 2026-11-07 に公式資料を再確認しました。実機試験は未実施です。週次記事で扱う話題の再掲を避け、製品別の設定と運用手順へ集約しています。
 
@@ -57,10 +67,115 @@
 | GitHub / Official / Preview | [Copilot](copilot/README.md) — SDK の組織認証、Projects、connectors。AHP は Official / Open protocol。 | 2026-10-27〜10-28。 |
 | GitHub / Official / GA | [Copilot Plugins](copilot/plugins.md) — repository defaults と enterprise require / block。Customization Marketplace は Preview。 | 2026-10-28。 |
 
+### 2026-10-26〜10-27 の更新 — 任せ続けるための承認・再開・画面操作
+
+今週は Copilot assisted permissions の GA と CLI 1.0.104、Claude Code 2.1.311 の長時間実行・再開の修正、Work / Codex の GPT-6.1 Terra 提供開始がありました。解説と一次資料は、[今週のエージェント動向](dev-methods/agent-updates-2026-10-27.md)にまとめています。前週10-23の Teams・利用指標・Claude Code 2.1.310 は補足として分けています。公式資料は10-27に確認し、実機検証は行っていません。
+
+### 2026-10-23〜10-24 の更新 — 条件つきの fail-open と、通知からの書き込み
+
+対象期間の一次情報を 2026-10-28 に確認しました。Codex・Copilot CLI の新しい stable、MCP・Agent Skills・Agent Plugins の新しい正式 spec / release はありません。release note と公式 changelog の照合のみで、実機での検証は行っていません。
+
+| 公開日（公式掲載日 / release の UTC 日付） | 更新 | 提供元・状態 | 詳細 |
+|---|---|---|---|
+| 10-23 | Claude Code 2.1.310。Windows で Git Bash がなく hook の command が引用符の文字列だけのとき hook が通していた問題、読み取りの確認に symlink の行き先、Ubuntu の AppArmor による sandbox の制限の診断、Monitor の対象の拡大、非対話の MCP elicitation の timeout 後に同じ呼び出しを繰り返さない、Enterprise role に cloud session と Remote Control | Official / GA | [Claude Code](claude-code/basics.md#21310--windows-の-hooksymlink-の行き先sandbox-が動かない理由)、[MCP の契約](dev-methods/mcp-tool-contracts.md#答える人がいないときの問い合わせelicitation) |
+| 10-23 | Copilot usage metrics API の `totals_by_client`（ツールごとのモデルの呼び出し・session・token） | Official / Improvement | [利用指標](copilot/README.md#agentic-cli-の-customization-利用指標) |
+| 10-23 | Teams の GitHub app で、通知から Copilot に調査・修正・PR の作成。旧 app は 2026-11-16 に廃止 | Official / Improvement | [Teams](copilot/README.md#teams-の通知から修正pr-まで進める2026-10-23と旧-app-の廃止11-16) |
+| 10-23 | Meta の Muse が日本で提供開始（北米以外で初）。専用の仮想マシンで動き、状況が変わったときや承認が必要なときに連絡してくる個人向けエージェント。高度な音声モード・独自のメールアドレスなどは日本での提供を別途案内 | Official / GA（一部機能は日本で未提供） | [10 節](#10-aiエージェントの実行基盤ハーネス)、[比較](dev-methods/hermes-agent.md#11-事業者が運営する選択肢--claude-duetchatgpt-の-dotsmeta-の-muse) |
+
+この期間の修正は**特定の条件でだけ起きていた fail-open**（Windows の hook）でした。「hook は失敗したら止まる」と一般化せず、自分の端末の条件で止まることを確かめてください。通知を起点にした書き込みは、[会話の範囲と書き込む権限を分けて](dev-methods/skill-security.md#2026-10-2310-24-の権限境界の更新)扱います。
+
+### 2026-10-22〜10-23 の更新 — sandbox の外で動いていたもの
+
+対象期間の一次情報を 2026-10-23 に確認しました。Claude の apps・Platform・MCP・Agent Skills には新しい掲載がありません。release note と公式 docs の照合のみで、実機での検証は行っていません。
+
+| 公開日（公式掲載日 / release の UTC 日付） | 更新 | 提供元・状態 | 詳細 |
+|---|---|---|---|
+| 10-22 | Claude Code 2.1.309。sandbox の Bash がシェルの起動ファイルを sandbox の外で実行していた問題、`--mcp-config` の設定ファイルの書き換え、`Edit(path)` の deny の回避、Windows の PowerShell hook の fail-open を修正。`sed -i` が `/rewind` で戻らない、`claude ultrareview` がワークスペースの信頼を要求 | Official / GA | [Claude Code](claude-code/basics.md#21309--sandbox-と権限の境界の修正rewind-で戻らない操作)、[巻き戻しの範囲](dev-methods/agent-reliability.md#ツールの巻き戻しが戻す範囲を確かめる) |
+| 10-23 | Codex CLI 0.164.0。`/presets`、`/model`・`/permissions` の引数、enterprise MCP の認証、リモートの Bash での資格情報のマスク、sandbox の検査の強化 | Official / GA | [Codex CLI](codex/README.md#codex-cli-01640--presetsenterprise-mcp-の認証資格情報のマスク) |
+| 10-22 | Copilot CLI 1.0.103。ACP の session が sandbox の設定に従う | Official / GA | [GitHub Copilot ガイド](copilot/README.md#cli-1010010102-と-vs-code-1143--sandbox-の既定とskillplugin指示の入り方) |
+| 10-22 | Copilot の新機能の global default が GA（10-26 までに順次適用、未設定の項目に一度だけ効く）。usage metrics API が自作の Skill・agent・MCP server を名前で集計 | Official / GA・Improvement | [既定ポリシー](copilot/README.md#新機能の既定ポリシー--2026-10-22-から適用)、[利用指標](copilot/README.md#agentic-cli-の-customization-利用指標) |
+
+この期間は、**sandbox を設定していても、その外で動いていた処理**の修正が目立ちました（Claude Code のシェル起動ファイル、Copilot CLI の ACP の session）。sandbox を境界として使う端末は、修正を含む版に揃えたうえで、[止めたつもりのものが止まっているか](dev-methods/skill-security.md#2026-10-1810-22-の権限境界の更新)を確かめてください。
+
+### 2026-10-18〜10-22 の更新 — 更新するだけで通るようになる変更
+
+対象期間の一次情報を 2026-10-22 に確認しました。Codex（Stable は 0.163.0、以降は alpha のみ）・MCP・Agent Skills・Agent Plugins には新しい正式 release がありません。モデルの追加・価格、UI だけの更新は対象外です。release note と公式 docs の照合のみで、実機での検証は行っていません。
+
+| 公開日（公式掲載日 / release の UTC 日付） | 更新 | 提供元・状態 | 詳細 |
+|---|---|---|---|
+| 10-19〜21 | Claude Code 2.1.304〜2.1.307。`allowedMcpServers` が一部の managed stdio server を絞り込まなくなる（`deniedMcpServers` が必要）、`sandbox.allowNestedUserNamespaces`、Mods の `decider: "person"`、`claude_code.safety_event`、HTTP MCP の二重送信と `--worktree` のコミット消失の修正、Code Review のレベル | Official / GA | [Claude Code](claude-code/basics.md#2130421307--統制が緩む変更と締まる見える変更)、[Mods](claude-code/mods.md#2130421305-で統制に使える部品が増えた) |
+| 10-19〜21 | Copilot CLI 1.0.100〜1.0.102。sandbox が localhost・private network を既定で許可、GitHub のリンクからの「verified」な Skill / Plugin、信頼済みリポジトリの Plugin の自動導入、`.github/instructions` の自動適用 | Official / GA | [GitHub Copilot ガイド](copilot/README.md#cli-1010010102-と-vs-code-1143--sandbox-の既定とskillplugin指示の入り方) |
+| 10-19 頃 | VS Code 1.143。Copilot harness が新規 session の既定、必須の agent plugin の自動導入、session ごとの sandbox 切り替え | Official / Stable（一部 Preview / Experimental） | 同上 |
+| 10-21 | Claude Duet。接続したアプリを見張り、必要なときだけ連絡するエージェント型アプリ（米国の Pro / Max、ウェイトリスト制） | Official / Research Preview | [10 節](#10-aiエージェントの実行基盤ハーネス)、[比較](dev-methods/hermes-agent.md#11-事業者が運営する選択肢--claude-duetchatgpt-の-dotsmeta-の-muse) |
+| 10-21 | Claude API version `2026-10-21` と SDK / `ant` CLI 2.0（sampling パラメータの削除、`--api-key` の削除、Apache 2.0） | Official / GA | [7-5 節](#api-version-2026-10-21-と-ant-cli-202026-10-21) |
+| 10-20 | Inference hooks の Beta 終了、組織単位の Web fetch の制限、user profiles と organization webhooks（Beta） | Official / GA（webhooks は Beta） | [セキュリティ](dev-methods/skill-security.md#2026-10-1810-22-の権限境界の更新)、[ID・認可](dev-methods/agent-identity.md#誰のための-request-かをモデル提供者に伝える--claude-api-の-user-profiles2026-10-20) |
+| 10-19〜20 | Copilot model policy API、GitHub package firewall（npm のみ） | Official / GA・Public Preview | [model policy API](copilot/README.md#モデルの方針を-api-で管理する--copilot-model-policy-api2026-10-19)、[セキュリティ](dev-methods/skill-security.md#2026-10-1810-22-の権限境界の更新) |
+
+この期間は、**更新するだけで今までより通るようになる変更**が Claude Code（MCP の allowlist）と Copilot CLI（sandbox のローカルネットワーク）の両方で入りました。製品の更新を配る前に、[止めたつもりのものが止まっているか](dev-methods/skill-security.md#2026-10-1810-22-の権限境界の更新)を検証用の端末で確かめてください。
+
+### 2026-10-15〜10-17 の更新 — 無人実行の既定値と、会話から届く範囲
+
+対象期間の一次情報を 2026-10-17 に確認しました。前回の一覧の確認後に Claude Code 2.1.302 が出たほか、10-15 公開の GitHub in Slack / Teams と Claude Compliance API の更新が前回の一覧に入っていなかったため、ここで扱います。Copilot CLI（最新 1.0.98）・Codex（Stable 0.163.0）・MCP・Agent Skills・Agent Plugins には新しい正式 release がありません。モデルの提供・価格（Opus 5.5 の Fast mode など）、Claude Design の終了案内、UI だけの更新は対象外です。release note と公式 docs の照合のみで、実機での検証は行っていません。
+
+| 公開日（公式掲載日 / release の UTC 日付） | 更新 | 提供元・状態 | 詳細 |
+|---|---|---|---|
+| 10-16 | Claude Code 2.1.302。`-p` / SDK の開始モードを `default` に揃える条件、fork subagent が `-p`・SDK・desktop・VS Code でも既定に、desktop / VS Code の subagent は常に background、`prompt` / `agent` hook は同一イベント 12 並列まで、`CLAUDE_CODE_AUTO_MODE_MODEL` | Official / GA | [Claude Code](claude-code/basics.md#21302--無人実行の開始モードと-subagent-の実行方式)、[マルチエージェント](dev-methods/multi-agent.md#3-agent-as-tool-専門作業を隔離して呼び出す)、[ハーネス](dev-methods/harness.md#同じハーネスでも起動経路で既定が違う--claude-code-21302) |
+| 10-16 | Claude Code 2.1.302。失敗した scheduled routine の最初からの再実行と run の状態表示、MCP `2026-07-28` の省略可能な field、Plugin の設定書き込み、reftable・worktree・exFAT の修正 | Official / GA | [定期実行の再実行](dev-methods/loop-engineering.md#定期実行の再実行と外部副作用--claude-code-21302)、[信頼性の検証](dev-methods/agent-reliability.md#workflow-と-mcp-の再開を検証する)、[Plugin の可搬性](dev-methods/plugin-portability.md#claude-code-21302--mcp-の省略可能な-field-と-plugin-の設定書き込み) |
+| 10-15 | GitHub in Slack / Teams が 1 つの会話で複数の repository を扱う。共有メッセージ・スレッドを文脈に使う | Official / Improvement | [GitHub Copilot ガイド](copilot/README.md#slack--teams-から複数の-repository-を扱う2026-10-15) |
+| 10-15 | Claude Compliance API の `user_preferences`。保存された Instructions for Claude と Cowork の Global instructions を取得（`read:compliance_user_data`） | Official / Beta（Enterprise） | [Skill / Plugin のセキュリティ](dev-methods/skill-security.md#2026-10-1510-17-の権限境界の更新)、[業務で安全に使う](business/safety.md#外部への送信とファイルの保持) |
+
+この期間は、**同じツールでも起動経路によって既定が違う**こと（Claude Code の `-p`・SDK・desktop・VS Code）と、**会話の見える範囲と操作できる範囲が別である**こと（Slack / Teams の複数 repository）が目立ちました。無人実行では開始モードを明示し、定期実行の外部への書き込みは製品側の修正後も[冪等に](dev-methods/loop-engineering.md#定期実行の再実行と外部副作用--claude-code-21302)してください。
+
+### 2026-10-14〜10-16 の更新 — 許可の一致範囲と、統制を入れたときの切り替わり
+
+対象期間の一次情報を 2026-10-16 に確認しました。前回の一覧の確認後に Claude Code 2.1.299〜2.1.301 と Codex 0.163.0（Stable）が出たため、ここで扱います。Claude Managed Agents の web ツールの制限（10-07）は前々回の期間ですが、一覧に含めていなかったため追加します。モデルの追加・廃止・価格（Gemini 4 Argon、Opus 5.5 の Fast mode、Copilot の 11 月のモデル廃止など）と UI だけの更新は対象外です。release note と公式 docs の照合のみで、実機での検証は行っていません。
+
+| 公開日（公式掲載日 / release の UTC 日付） | 更新 | 提供元・状態 | 詳細 |
+|---|---|---|---|
+| 10-14〜15 | Claude Code 2.1.299〜2.1.301。MCP の allow rule と agent の `tools:` が完全一致に、`UserPromptSubmit` が Skill の展開前に、hook の `updatedInput` を検証、plugin hook の失敗は拒否、`tool_decision` に classifier の判定 | Official / GA | [Claude Code](claude-code/basics.md#2129921301--mcp-の許可ルールの完全一致化と-hook-の-fail-closed-化) |
+| 10-14 | VS Code 1.142。managed の `permissions` / `sandbox` で Copilot harness が必須になり Claude・Codex・terminal chat が使えなくなる、permission mode の個別制御、Local harness の Windows sandbox の廃止 | Official / Stable | [VS Code 1.142](copilot/README.md#vs-code-1142--統制を入れると-copilot-harness-へ移るpermission-mode-を絞る) |
+| 10-14 | Copilot CLI 1.0.98（再開時に放棄された承認待ちを再開しない）、HydraFusion の更新と HydraFusion Max | Official / GA（HydraFusion は Research preview） | [CLI](copilot/README.md#cli-10961097--hook-の適用範囲と無人実行での承認)、[HydraFusion](copilot/README.md#hydrafusion--モデルピッカーに出る調整役) |
+| 10-14 | Claude API・Managed Agents の OpenTelemetry export。session の turn と tool 実行を自分の監視基盤へ送る | Official / Beta | [ハーネス](dev-methods/harness.md#claude-apimanaged-agents-の-trace-を自分の監視基盤へ送る2026-10-14beta) |
+| 10-07 | Claude Managed Agents の `web_fetch` が session に既出の URL だけを取得、`allowed_hosts` が web ツールにも適用 | Official / Beta（Managed Agents） | [Web ツールの URL 制限](dev-methods/skill-security.md#web-ツールが取得できる-url-を絞る2026-10-07) |
+| 10-15 | GitHub の agentic autofix for code scanning alerts と AI Scan for pull requests | Official / GA | [agentic autofix と AI Scan](copilot/README.md#セキュリティ-alert-を直すエージェントとpr-の脆弱性検出--agentic-autofix-と-ai-scan)、[検査の通過と正しさ](dev-methods/evals.md#検査ツールが通ったことを修正の正しさと混同しない) |
+| 10-15 | Codex CLI 0.163.0。再開時の permission / network 承認の復元、network proxy の強化、応答中の follow-up が即座に steer | Official / GA | [Codex CLI](codex/README.md#codex-cli-01630--再開時の権限復元network-proxy-の強化応答中の-steer)、[追加指示](dev-methods/agent-commands.md#background-agent-への追加指示と-tool-の発見) |
+
+この期間は、**既存の許可が狭まる変更**（Claude Code の MCP rule）と、**統制を強めると使える harness が変わる変更**（VS Code 1.142）が同時に入りました。どちらも更新や policy の配布の前に、検証用の端末で[許可・拒否の両方を確かめる](dev-methods/skill-security.md#2026-10-1410-16-の権限境界の更新)必要があります。
+
+### 2026-10-10〜10-14 の更新 — policy を確実に届け、無人実行の承認を見直す
+
+対象期間の一次情報を 2026-10-14 に確認しました。期間中の更新は GitHub Copilot が中心で、Claude Code（最新は 2.1.296）・Claude Platform・Codex（Stable は 0.162.1、以降は alpha のみ）・MCP・Agent Skills には新しい正式 release がありません。VS Code 1.141 は 10-07 公開ですが、前回の一覧に含めていなかったためここで扱います。モデルの追加・価格・課金表示、UI だけの更新は対象外です。
+
+| 公開日（公式掲載日 / release の UTC 日付） | 更新 | 提供元・状態 | 詳細 |
+|---|---|---|---|
+| 10-13 | Copilot managed settings の `forceRemoteSettingsRefresh`（policy を確認できなければ fail-closed）と、`sandbox` キーの最小 client version | Official / Improvement | [強制更新と最小 version](copilot/README.md#managed-settings-の強制更新と最小-client-version2026-10-13) |
+| 10-12 | Copilot telemetry の `telemetry.capture.identity` と、本文の 5 種類の capture class（既定はすべてオフ） | Official / Improvement | [OTel の設定](copilot/README.md#誰の操作かを付ける本文を種類ごとに取る2026-10-12)、[観測データの比較](dev-methods/harness.md#動かした後に何が見えるか--opentelemetry-genai-semantic-conventions) |
+| 10-12〜13 | Copilot CLI 1.0.96〜1.0.97。agent 単位の hook、Autopilot での `ask` → deny、permission の判定主体の表示、再開時の plugin hook の修正 | Official / GA | [CLI の hook と承認](copilot/README.md#cli-10961097--hook-の適用範囲と無人実行での承認)、[Plugin の読み込み](dev-methods/plugin-portability.md#copilot-cli-10961097--plugin-の読み込みと再開時の-hook) |
+| 10-10 | Copilot for JetBrains。MCP server の自動起動の無効化、managed default model、IDE 2025.1 のサポート終了 | Official / GA | [JetBrains](copilot/README.md#jetbrains2026-10-10-mcp-を自動で起動しない既定モデルを管理する) |
+| 10-07 | VS Code 1.141。Agent の sandbox と必須化（Preview）、旧 policy の移行、`send_message`、Worktree cleanup、Codex の引き継ぎ | Official / Stable（一部 Preview） | [VS Code 1.141](copilot/README.md#vs-code-1141--sandbox-の必須化旧-policy-の移行session-間の指示)、[send_message](dev-methods/agent-commands.md#session-間でメッセージを送る--vs-code-1141-の-send_message)、[Codex の引き継ぎ](codex/README.md#vs-code-1141-で-codex-chat-を引き継ぐ) |
+
+導入時は、[policy の配布と client の更新の順番](dev-methods/skill-security.md#2026-10-1010-14-の権限境界の更新)と、無人実行で `ask` が deny になる前提で hook を書き直す必要がないかを確認してください。
+
+### 2026-10-03〜10-10 の更新 — workflow と権限の引き継ぎ
+
+対象期間の一次情報を 2026-10-13 に再確認しました。詳しい設定・前提・制限はリンク先へ集約しています。一般的なモデル性能・価格と、期間後の更新はこの一覧の対象外です。
+
+| 公開日（公式掲載日 / release の UTC 日付） | 更新 | 提供元・状態 | 詳細 |
+|---|---|---|---|
+| 10-09 | Claude Managed Agents Dynamic Workflows。server が program と複数 agent の background run を管理 | Official / Preview（Beta） | [実行方式の比較](dev-methods/harness.md#claude-managed-agents-の-dynamic-workflows)、[event と停止条件](dev-methods/loop-engineering.md#background-workflow-run-の終了を追う) |
+| 10-08〜09 | Claude Code 2.1.295〜2.1.296。hook failure の block、managed policy、MCP・workflow の修正 | Official / GA | [フックの失敗と統制](claude-code/basics.md#フックの実行失敗も止める--2129521296) |
+| 10-05〜09 | Copilot CLI 1.0.92〜1.0.95。token・domain 上限・承認・credential 注入先を分離 | Official / GA | [CLI の境界と設定移行](copilot/README.md#cli-10921095--token通信先承認を別々に制御する) |
+| 10-05〜09 | Codex 0.160.1〜0.162.1。権限の維持、MCP auth、OS ごとの sandbox 修正、worktree / tool search | Official / Stable（機能条件あり） | [Codex CLI](codex/README.md#codex-cli-0160101621--権限を維持して再開する) |
+| 10-08 | ChatGPT Plugin RBAC と Codex desktop の faster steering | Official / GA（steering は展開中） | [Plugin access](dev-methods/plugin-portability.md#chatgpt-の-plugin-access-を-role-ごとに決める)、[追加指示](dev-methods/agent-commands.md#background-agent-への追加指示と-tool-の発見) |
+
+導入時は「機能が増えたか」に加え、[拒否が維持されるか](dev-methods/skill-security.md#2026-10-0310-10-の権限境界の更新)と [再開しても副作用を重複させないか](dev-methods/agent-reliability.md#workflow-と-mcp-の再開を検証する)を確認してください。
+
 ## このページの更新履歴
 
 | 日付 | 変更内容 |
 |------|---------|
+| 2026-11-30 | Claude Code の接続診断記事を掲載し、過去の週次更新をまとめた。 |
+| 2026-11-28 | MCP サーバーからの Skill 読み込み、Copilot レビューの請求先、Copilot・Codex CLI の変更を掲載した。 |
 | 2026-11-21 | #324 の配布・権限・接続先の差分を追加。Copilot の Plugin 統制 / team default / code review / connectors、Claude Code 2.1.326、Codex 0.170 / 0.171 を反映した。 |
 | 2026-11-14 | #318 の信頼・認証・配布の差分を追加。Claude Code 2.1.321 / 2.1.323、Codex 0.168 / 0.169、MCP C# SDK 2.4、Copilot app の GHES 対応と Enterprise seat API を反映した。 |
 | 2026-11-07 | #311 の承認・MCP 寿命・計測差分を追加。network policy の移行条件、拡張を宣言する server の lease、override の省略・置換・解除を区別した。 |
@@ -136,113 +251,6 @@
 | 2026-08-01 | 「Skill の発見・配布・更新」を追加（`gh skill` / Agent Finder・ARD / Copilot Plugins） |
 | 2026-07-29 | 常設ページ化（旧タイトル「2026年7月版」）。ガイド全体の更新は [更新履歴（CHANGELOG）](../CHANGELOG.md) を参照 |
 | 2026-07-22 | 初版公開（Matt Pocock's Skills / Context7 / Firecrawl / Vercel / Record & Replay / Computer Use の6テーマ） |
-
-## 2026-10-29〜11-04 の更新 — 更新・再開・改善を管理する
-
-依存関係の更新を PR にする Dependabot の APM 対応、Claude API の Message threads（Beta）、Codex CLI 0.166.0・Claude Code 2.1.318 の再開に関わる修正、Copilot in JetBrains Air・BYOK 利用指標、WorkSpaces の Linux・Windows 11 対応を、[週次記事](dev-methods/agent-updates-2026-11-04.md)にまとめました。10-28の常設エージェントと自己改善の詳細は、既存の[チームで常設するエージェント](dev-methods/team-automations.md)へ誘導しています。一次資料は11-04に確認し、実機検証は行っていません。
-
-## 2026-10-26〜10-27 の更新 — 任せ続けるための承認・再開・画面操作
-
-今週は Copilot assisted permissions の GA と CLI 1.0.104、Claude Code 2.1.311 の長時間実行・再開の修正、Work / Codex の GPT-6.1 Terra 提供開始がありました。解説と一次資料は、[今週のエージェント動向](dev-methods/agent-updates-2026-10-27.md)にまとめています。前週10-23の Teams・利用指標・Claude Code 2.1.310 は補足として分けています。公式資料は10-27に確認し、実機検証は行っていません。
-
-## 2026-10-23〜10-24 の更新 — 条件つきの fail-open と、通知からの書き込み
-
-対象期間の一次情報を 2026-10-28 に確認しました。Codex・Copilot CLI の新しい stable、MCP・Agent Skills・Agent Plugins の新しい正式 spec / release はありません。release note と公式 changelog の照合のみで、実機での検証は行っていません。
-
-| 公開日（公式掲載日 / release の UTC 日付） | 更新 | 提供元・状態 | 詳細 |
-|---|---|---|---|
-| 10-23 | Claude Code 2.1.310。Windows で Git Bash がなく hook の command が引用符の文字列だけのとき hook が通していた問題、読み取りの確認に symlink の行き先、Ubuntu の AppArmor による sandbox の制限の診断、Monitor の対象の拡大、非対話の MCP elicitation の timeout 後に同じ呼び出しを繰り返さない、Enterprise role に cloud session と Remote Control | Official / GA | [Claude Code](claude-code/basics.md#21310--windows-の-hooksymlink-の行き先sandbox-が動かない理由)、[MCP の契約](dev-methods/mcp-tool-contracts.md#答える人がいないときの問い合わせelicitation) |
-| 10-23 | Copilot usage metrics API の `totals_by_client`（ツールごとのモデルの呼び出し・session・token） | Official / Improvement | [利用指標](copilot/README.md#agentic-cli-の-customization-利用指標) |
-| 10-23 | Teams の GitHub app で、通知から Copilot に調査・修正・PR の作成。旧 app は 2026-11-16 に廃止 | Official / Improvement | [Teams](copilot/README.md#teams-の通知から修正pr-まで進める2026-10-23と旧-app-の廃止11-16) |
-| 10-23 | Meta の Muse が日本で提供開始（北米以外で初）。専用の仮想マシンで動き、状況が変わったときや承認が必要なときに連絡してくる個人向けエージェント。高度な音声モード・独自のメールアドレスなどは日本での提供を別途案内 | Official / GA（一部機能は日本で未提供） | [10 節](#10-aiエージェントの実行基盤ハーネス)、[比較](dev-methods/hermes-agent.md#11-事業者が運営する選択肢--claude-duetchatgpt-の-dotsmeta-の-muse) |
-
-この期間の修正は**特定の条件でだけ起きていた fail-open**（Windows の hook）でした。「hook は失敗したら止まる」と一般化せず、自分の端末の条件で止まることを確かめてください。通知を起点にした書き込みは、[会話の範囲と書き込む権限を分けて](dev-methods/skill-security.md#2026-10-2310-24-の権限境界の更新)扱います。
-
-## 2026-10-22〜10-23 の更新 — sandbox の外で動いていたもの
-
-対象期間の一次情報を 2026-10-23 に確認しました。Claude の apps・Platform・MCP・Agent Skills には新しい掲載がありません。release note と公式 docs の照合のみで、実機での検証は行っていません。
-
-| 公開日（公式掲載日 / release の UTC 日付） | 更新 | 提供元・状態 | 詳細 |
-|---|---|---|---|
-| 10-22 | Claude Code 2.1.309。sandbox の Bash がシェルの起動ファイルを sandbox の外で実行していた問題、`--mcp-config` の設定ファイルの書き換え、`Edit(path)` の deny の回避、Windows の PowerShell hook の fail-open を修正。`sed -i` が `/rewind` で戻らない、`claude ultrareview` がワークスペースの信頼を要求 | Official / GA | [Claude Code](claude-code/basics.md#21309--sandbox-と権限の境界の修正rewind-で戻らない操作)、[巻き戻しの範囲](dev-methods/agent-reliability.md#ツールの巻き戻しが戻す範囲を確かめる) |
-| 10-23 | Codex CLI 0.164.0。`/presets`、`/model`・`/permissions` の引数、enterprise MCP の認証、リモートの Bash での資格情報のマスク、sandbox の検査の強化 | Official / GA | [Codex CLI](codex/README.md#codex-cli-01640--presetsenterprise-mcp-の認証資格情報のマスク) |
-| 10-22 | Copilot CLI 1.0.103。ACP の session が sandbox の設定に従う | Official / GA | [GitHub Copilot ガイド](copilot/README.md#cli-1010010102-と-vs-code-1143--sandbox-の既定とskillplugin指示の入り方) |
-| 10-22 | Copilot の新機能の global default が GA（10-26 までに順次適用、未設定の項目に一度だけ効く）。usage metrics API が自作の Skill・agent・MCP server を名前で集計 | Official / GA・Improvement | [既定ポリシー](copilot/README.md#新機能の既定ポリシー--2026-10-22-から適用)、[利用指標](copilot/README.md#agentic-cli-の-customization-利用指標) |
-
-この期間は、**sandbox を設定していても、その外で動いていた処理**の修正が目立ちました（Claude Code のシェル起動ファイル、Copilot CLI の ACP の session）。sandbox を境界として使う端末は、修正を含む版に揃えたうえで、[止めたつもりのものが止まっているか](dev-methods/skill-security.md#2026-10-1810-22-の権限境界の更新)を確かめてください。
-
-## 2026-10-18〜10-22 の更新 — 更新するだけで通るようになる変更
-
-対象期間の一次情報を 2026-10-22 に確認しました。Codex（Stable は 0.163.0、以降は alpha のみ）・MCP・Agent Skills・Agent Plugins には新しい正式 release がありません。モデルの追加・価格、UI だけの更新は対象外です。release note と公式 docs の照合のみで、実機での検証は行っていません。
-
-| 公開日（公式掲載日 / release の UTC 日付） | 更新 | 提供元・状態 | 詳細 |
-|---|---|---|---|
-| 10-19〜21 | Claude Code 2.1.304〜2.1.307。`allowedMcpServers` が一部の managed stdio server を絞り込まなくなる（`deniedMcpServers` が必要）、`sandbox.allowNestedUserNamespaces`、Mods の `decider: "person"`、`claude_code.safety_event`、HTTP MCP の二重送信と `--worktree` のコミット消失の修正、Code Review のレベル | Official / GA | [Claude Code](claude-code/basics.md#2130421307--統制が緩む変更と締まる見える変更)、[Mods](claude-code/mods.md#2130421305-で統制に使える部品が増えた) |
-| 10-19〜21 | Copilot CLI 1.0.100〜1.0.102。sandbox が localhost・private network を既定で許可、GitHub のリンクからの「verified」な Skill / Plugin、信頼済みリポジトリの Plugin の自動導入、`.github/instructions` の自動適用 | Official / GA | [GitHub Copilot ガイド](copilot/README.md#cli-1010010102-と-vs-code-1143--sandbox-の既定とskillplugin指示の入り方) |
-| 10-19 頃 | VS Code 1.143。Copilot harness が新規 session の既定、必須の agent plugin の自動導入、session ごとの sandbox 切り替え | Official / Stable（一部 Preview / Experimental） | 同上 |
-| 10-21 | Claude Duet。接続したアプリを見張り、必要なときだけ連絡するエージェント型アプリ（米国の Pro / Max、ウェイトリスト制） | Official / Research Preview | [10 節](#10-aiエージェントの実行基盤ハーネス)、[比較](dev-methods/hermes-agent.md#11-事業者が運営する選択肢--claude-duetchatgpt-の-dotsmeta-の-muse) |
-| 10-21 | Claude API version `2026-10-21` と SDK / `ant` CLI 2.0（sampling パラメータの削除、`--api-key` の削除、Apache 2.0） | Official / GA | [7-5 節](#api-version-2026-10-21-と-ant-cli-202026-10-21) |
-| 10-20 | Inference hooks の Beta 終了、組織単位の Web fetch の制限、user profiles と organization webhooks（Beta） | Official / GA（webhooks は Beta） | [セキュリティ](dev-methods/skill-security.md#2026-10-1810-22-の権限境界の更新)、[ID・認可](dev-methods/agent-identity.md#誰のための-request-かをモデル提供者に伝える--claude-api-の-user-profiles2026-10-20) |
-| 10-19〜20 | Copilot model policy API、GitHub package firewall（npm のみ） | Official / GA・Public Preview | [model policy API](copilot/README.md#モデルの方針を-api-で管理する--copilot-model-policy-api2026-10-19)、[セキュリティ](dev-methods/skill-security.md#2026-10-1810-22-の権限境界の更新) |
-
-この期間は、**更新するだけで今までより通るようになる変更**が Claude Code（MCP の allowlist）と Copilot CLI（sandbox のローカルネットワーク）の両方で入りました。製品の更新を配る前に、[止めたつもりのものが止まっているか](dev-methods/skill-security.md#2026-10-1810-22-の権限境界の更新)を検証用の端末で確かめてください。
-
-## 2026-10-15〜10-17 の更新 — 無人実行の既定値と、会話から届く範囲
-
-対象期間の一次情報を 2026-10-17 に確認しました。前回の一覧の確認後に Claude Code 2.1.302 が出たほか、10-15 公開の GitHub in Slack / Teams と Claude Compliance API の更新が前回の一覧に入っていなかったため、ここで扱います。Copilot CLI（最新 1.0.98）・Codex（Stable 0.163.0）・MCP・Agent Skills・Agent Plugins には新しい正式 release がありません。モデルの提供・価格（Opus 5.5 の Fast mode など）、Claude Design の終了案内、UI だけの更新は対象外です。release note と公式 docs の照合のみで、実機での検証は行っていません。
-
-| 公開日（公式掲載日 / release の UTC 日付） | 更新 | 提供元・状態 | 詳細 |
-|---|---|---|---|
-| 10-16 | Claude Code 2.1.302。`-p` / SDK の開始モードを `default` に揃える条件、fork subagent が `-p`・SDK・desktop・VS Code でも既定に、desktop / VS Code の subagent は常に background、`prompt` / `agent` hook は同一イベント 12 並列まで、`CLAUDE_CODE_AUTO_MODE_MODEL` | Official / GA | [Claude Code](claude-code/basics.md#21302--無人実行の開始モードと-subagent-の実行方式)、[マルチエージェント](dev-methods/multi-agent.md#3-agent-as-tool-専門作業を隔離して呼び出す)、[ハーネス](dev-methods/harness.md#同じハーネスでも起動経路で既定が違う--claude-code-21302) |
-| 10-16 | Claude Code 2.1.302。失敗した scheduled routine の最初からの再実行と run の状態表示、MCP `2026-07-28` の省略可能な field、Plugin の設定書き込み、reftable・worktree・exFAT の修正 | Official / GA | [定期実行の再実行](dev-methods/loop-engineering.md#定期実行の再実行と外部副作用--claude-code-21302)、[信頼性の検証](dev-methods/agent-reliability.md#workflow-と-mcp-の再開を検証する)、[Plugin の可搬性](dev-methods/plugin-portability.md#claude-code-21302--mcp-の省略可能な-field-と-plugin-の設定書き込み) |
-| 10-15 | GitHub in Slack / Teams が 1 つの会話で複数の repository を扱う。共有メッセージ・スレッドを文脈に使う | Official / Improvement | [GitHub Copilot ガイド](copilot/README.md#slack--teams-から複数の-repository-を扱う2026-10-15) |
-| 10-15 | Claude Compliance API の `user_preferences`。保存された Instructions for Claude と Cowork の Global instructions を取得（`read:compliance_user_data`） | Official / Beta（Enterprise） | [Skill / Plugin のセキュリティ](dev-methods/skill-security.md#2026-10-1510-17-の権限境界の更新)、[業務で安全に使う](business/safety.md#外部への送信とファイルの保持) |
-
-この期間は、**同じツールでも起動経路によって既定が違う**こと（Claude Code の `-p`・SDK・desktop・VS Code）と、**会話の見える範囲と操作できる範囲が別である**こと（Slack / Teams の複数 repository）が目立ちました。無人実行では開始モードを明示し、定期実行の外部への書き込みは製品側の修正後も[冪等に](dev-methods/loop-engineering.md#定期実行の再実行と外部副作用--claude-code-21302)してください。
-
-## 2026-10-14〜10-16 の更新 — 許可の一致範囲と、統制を入れたときの切り替わり
-
-対象期間の一次情報を 2026-10-16 に確認しました。前回の一覧の確認後に Claude Code 2.1.299〜2.1.301 と Codex 0.163.0（Stable）が出たため、ここで扱います。Claude Managed Agents の web ツールの制限（10-07）は前々回の期間ですが、一覧に含めていなかったため追加します。モデルの追加・廃止・価格（Gemini 4 Argon、Opus 5.5 の Fast mode、Copilot の 11 月のモデル廃止など）と UI だけの更新は対象外です。release note と公式 docs の照合のみで、実機での検証は行っていません。
-
-| 公開日（公式掲載日 / release の UTC 日付） | 更新 | 提供元・状態 | 詳細 |
-|---|---|---|---|
-| 10-14〜15 | Claude Code 2.1.299〜2.1.301。MCP の allow rule と agent の `tools:` が完全一致に、`UserPromptSubmit` が Skill の展開前に、hook の `updatedInput` を検証、plugin hook の失敗は拒否、`tool_decision` に classifier の判定 | Official / GA | [Claude Code](claude-code/basics.md#2129921301--mcp-の許可ルールの完全一致化と-hook-の-fail-closed-化) |
-| 10-14 | VS Code 1.142。managed の `permissions` / `sandbox` で Copilot harness が必須になり Claude・Codex・terminal chat が使えなくなる、permission mode の個別制御、Local harness の Windows sandbox の廃止 | Official / Stable | [VS Code 1.142](copilot/README.md#vs-code-1142--統制を入れると-copilot-harness-へ移るpermission-mode-を絞る) |
-| 10-14 | Copilot CLI 1.0.98（再開時に放棄された承認待ちを再開しない）、HydraFusion の更新と HydraFusion Max | Official / GA（HydraFusion は Research preview） | [CLI](copilot/README.md#cli-10961097--hook-の適用範囲と無人実行での承認)、[HydraFusion](copilot/README.md#hydrafusion--モデルピッカーに出る調整役) |
-| 10-14 | Claude API・Managed Agents の OpenTelemetry export。session の turn と tool 実行を自分の監視基盤へ送る | Official / Beta | [ハーネス](dev-methods/harness.md#claude-apimanaged-agents-の-trace-を自分の監視基盤へ送る2026-10-14beta) |
-| 10-07 | Claude Managed Agents の `web_fetch` が session に既出の URL だけを取得、`allowed_hosts` が web ツールにも適用 | Official / Beta（Managed Agents） | [Web ツールの URL 制限](dev-methods/skill-security.md#web-ツールが取得できる-url-を絞る2026-10-07) |
-| 10-15 | GitHub の agentic autofix for code scanning alerts と AI Scan for pull requests | Official / GA | [agentic autofix と AI Scan](copilot/README.md#セキュリティ-alert-を直すエージェントとpr-の脆弱性検出--agentic-autofix-と-ai-scan)、[検査の通過と正しさ](dev-methods/evals.md#検査ツールが通ったことを修正の正しさと混同しない) |
-| 10-15 | Codex CLI 0.163.0。再開時の permission / network 承認の復元、network proxy の強化、応答中の follow-up が即座に steer | Official / GA | [Codex CLI](codex/README.md#codex-cli-01630--再開時の権限復元network-proxy-の強化応答中の-steer)、[追加指示](dev-methods/agent-commands.md#background-agent-への追加指示と-tool-の発見) |
-
-この期間は、**既存の許可が狭まる変更**（Claude Code の MCP rule）と、**統制を強めると使える harness が変わる変更**（VS Code 1.142）が同時に入りました。どちらも更新や policy の配布の前に、検証用の端末で[許可・拒否の両方を確かめる](dev-methods/skill-security.md#2026-10-1410-16-の権限境界の更新)必要があります。
-
-## 2026-10-10〜10-14 の更新 — policy を確実に届け、無人実行の承認を見直す
-
-対象期間の一次情報を 2026-10-14 に確認しました。期間中の更新は GitHub Copilot が中心で、Claude Code（最新は 2.1.296）・Claude Platform・Codex（Stable は 0.162.1、以降は alpha のみ）・MCP・Agent Skills には新しい正式 release がありません。VS Code 1.141 は 10-07 公開ですが、前回の一覧に含めていなかったためここで扱います。モデルの追加・価格・課金表示、UI だけの更新は対象外です。
-
-| 公開日（公式掲載日 / release の UTC 日付） | 更新 | 提供元・状態 | 詳細 |
-|---|---|---|---|
-| 10-13 | Copilot managed settings の `forceRemoteSettingsRefresh`（policy を確認できなければ fail-closed）と、`sandbox` キーの最小 client version | Official / Improvement | [強制更新と最小 version](copilot/README.md#managed-settings-の強制更新と最小-client-version2026-10-13) |
-| 10-12 | Copilot telemetry の `telemetry.capture.identity` と、本文の 5 種類の capture class（既定はすべてオフ） | Official / Improvement | [OTel の設定](copilot/README.md#誰の操作かを付ける本文を種類ごとに取る2026-10-12)、[観測データの比較](dev-methods/harness.md#動かした後に何が見えるか--opentelemetry-genai-semantic-conventions) |
-| 10-12〜13 | Copilot CLI 1.0.96〜1.0.97。agent 単位の hook、Autopilot での `ask` → deny、permission の判定主体の表示、再開時の plugin hook の修正 | Official / GA | [CLI の hook と承認](copilot/README.md#cli-10961097--hook-の適用範囲と無人実行での承認)、[Plugin の読み込み](dev-methods/plugin-portability.md#copilot-cli-10961097--plugin-の読み込みと再開時の-hook) |
-| 10-10 | Copilot for JetBrains。MCP server の自動起動の無効化、managed default model、IDE 2025.1 のサポート終了 | Official / GA | [JetBrains](copilot/README.md#jetbrains2026-10-10-mcp-を自動で起動しない既定モデルを管理する) |
-| 10-07 | VS Code 1.141。Agent の sandbox と必須化（Preview）、旧 policy の移行、`send_message`、Worktree cleanup、Codex の引き継ぎ | Official / Stable（一部 Preview） | [VS Code 1.141](copilot/README.md#vs-code-1141--sandbox-の必須化旧-policy-の移行session-間の指示)、[send_message](dev-methods/agent-commands.md#session-間でメッセージを送る--vs-code-1141-の-send_message)、[Codex の引き継ぎ](codex/README.md#vs-code-1141-で-codex-chat-を引き継ぐ) |
-
-導入時は、[policy の配布と client の更新の順番](dev-methods/skill-security.md#2026-10-1010-14-の権限境界の更新)と、無人実行で `ask` が deny になる前提で hook を書き直す必要がないかを確認してください。
-
-## 2026-10-03〜10-10 の更新 — workflow と権限の引き継ぎ
-
-対象期間の一次情報を 2026-10-13 に再確認しました。詳しい設定・前提・制限はリンク先へ集約しています。一般的なモデル性能・価格と、期間後の更新はこの一覧の対象外です。
-
-| 公開日（公式掲載日 / release の UTC 日付） | 更新 | 提供元・状態 | 詳細 |
-|---|---|---|---|
-| 10-09 | Claude Managed Agents Dynamic Workflows。server が program と複数 agent の background run を管理 | Official / Preview（Beta） | [実行方式の比較](dev-methods/harness.md#claude-managed-agents-の-dynamic-workflows)、[event と停止条件](dev-methods/loop-engineering.md#background-workflow-run-の終了を追う) |
-| 10-08〜09 | Claude Code 2.1.295〜2.1.296。hook failure の block、managed policy、MCP・workflow の修正 | Official / GA | [フックの失敗と統制](claude-code/basics.md#フックの実行失敗も止める--2129521296) |
-| 10-05〜09 | Copilot CLI 1.0.92〜1.0.95。token・domain 上限・承認・credential 注入先を分離 | Official / GA | [CLI の境界と設定移行](copilot/README.md#cli-10921095--token通信先承認を別々に制御する) |
-| 10-05〜09 | Codex 0.160.1〜0.162.1。権限の維持、MCP auth、OS ごとの sandbox 修正、worktree / tool search | Official / Stable（機能条件あり） | [Codex CLI](codex/README.md#codex-cli-0160101621--権限を維持して再開する) |
-| 10-08 | ChatGPT Plugin RBAC と Codex desktop の faster steering | Official / GA（steering は展開中） | [Plugin access](dev-methods/plugin-portability.md#chatgpt-の-plugin-access-を-role-ごとに決める)、[追加指示](dev-methods/agent-commands.md#background-agent-への追加指示と-tool-の発見) |
-
-導入時は「機能が増えたか」に加え、[拒否が維持されるか](dev-methods/skill-security.md#2026-10-0310-10-の権限境界の更新)と [再開しても副作用を重複させないか](dev-methods/agent-reliability.md#workflow-と-mcp-の再開を検証する)を確認してください。
 
 ## 動画チャプター対応表
 
