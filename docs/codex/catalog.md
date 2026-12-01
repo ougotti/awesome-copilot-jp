@@ -1,11 +1,11 @@
 # Codex Agent Skills カタログ
 
-> **対象ツール**: Codex（OpenAI） ｜ **実行環境**: CLI（ターミナル） ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-10-16
+> **対象ツール**: Codex（OpenAI） ｜ **実行環境**: CLI（ターミナル） ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-01
 
 [openai/skills](https://github.com/openai/skills) 収録スキルの全一覧です。導入手順・最初に試すスキル・3 層の違いは [Codex ガイド](README.md) を参照してください。
 
 > [!WARNING]
-> **`openai/skills` は 2026-06-22 に deprecated になりました。** リポジトリの README は、現行の Codex の Skill・Plugin の例として [openai/plugins](https://github.com/openai/plugins) を、自作の Skill を Codex に追加する方法として [Build plugins](https://developers.openai.com/codex/plugins/build)（Skill だけの Plugin の作り方を含む）を案内しています。最後の更新は 2026-06-24 で、以降は追加も削除もありません（2026-10-16 確認）。
+> **`openai/skills` は 2026-06-22 に deprecated になりました。** リポジトリの README は、現行の Codex の Skill・Plugin の例として [openai/plugins](https://github.com/openai/plugins) を、自作の Skill を Codex に追加する方法として [Build plugins](https://developers.openai.com/codex/plugins/build)（Skill だけの Plugin の作り方を含む）を案内しています。最後の更新は 2026-06-24 で、以降は追加も削除もありません（2026-12-01 確認）。
 >
 > 公式の [Build skills](https://learn.chatgpt.com/docs/build-skills) は、`$skill-installer` で `openai/skills` から入れられると引き続き説明しています。一方で、自分の Skill を再利用・配布するなら Plugin を推奨しています。**この下の一覧は、2026-06 時点で更新が止まったカタログ**として読んでください。新しく探すなら、次の「現行の入口」から始めます。
 
@@ -13,7 +13,7 @@
 
 | 入口 | 内容 | 状態 |
 |------|------|------|
-| [openai/plugins](https://github.com/openai/plugins) | OpenAI が管理する Codex Plugin の例の集まり。`plugins/<名前>/` ごとに `.codex-plugin/plugin.json` と、`skills/`・`.mcp.json`・`.app.json`・`agents/`・`commands/`・`hooks.json` などを同梱する。2026-10-16 時点で 62 件（Figma・Notion・Linear・Sentry・Vercel・Cloudflare・GitHub・Slack・`build-web-apps`・`build-ios-apps`・`codex-security`・`superpowers` など）。リポジトリ内の marketplace 定義（`.agents/plugins/marketplace.json`、名前 `openai-curated`）は 65 件を載せ、API key でサインインする利用者向けには別の定義（`api_marketplace.json`）がある | Official。**一覧は件数ごと変わるため、本ガイドでは全件を転記しない**。本リポジトリは `plugins/` の追加を週次で検知している |
+| [openai/plugins](https://github.com/openai/plugins) | OpenAI が管理する Codex Plugin の例の集まり。`plugins/<名前>/` ごとに `.codex-plugin/plugin.json` と、`skills/`・`.mcp.json`・`.app.json`・`agents/`・`commands/`・`hooks.json` などを同梱する。収録内容は [plugins ディレクトリ](https://github.com/openai/plugins/tree/main/plugins) と [marketplace 定義](https://github.com/openai/plugins/blob/main/.agents/plugins/marketplace.json)で確認できる | Official。**一覧は件数ごと変わるため、本ガイドでは全件を転記しない**。本リポジトリは `plugins/` の追加を週次で検知している |
 | ChatGPT / Codex の Plugins Directory | 公開 Plugin は、ChatGPT と Codex で共有されるディレクトリに 1 回登録すれば両方に出る。desktop app の Plugins Directory か [ChatGPT Plugins](https://chatgpt.com/plugins) から入れる | Official |
 | `/plugins`（Codex CLI 0.147.0 以降） | ローカル・個人・ワークスペース・リモートのカタログを横断して探す | Official（[導入手順](README.md#5-plugin-でまとめて配る2026-08-の追加)） |
 
@@ -142,7 +142,7 @@ Codex に同梱され、インストール不要で使えます。
 
 ## Experimental（現在は存在しない）
 
-以前は `skills/.experimental/` にコミュニティ提供の Skill があり、パスや URL で指定して入れる方式でした。**2026-10-16 時点で、このディレクトリはリポジトリにありません**（README の手順には記載が残っています）。Experimental の Skill を入れる手順は使えないものとして扱い、同等の Skill が必要なら `openai/plugins` や配布元のリポジトリを確認してください。
+以前は `skills/.experimental/` にコミュニティ提供の Skill があり、パスや URL で指定して入れる方式でした。**2026-12-01 時点で、このディレクトリはリポジトリにありません**（README の手順には記載が残っています）。Experimental の Skill を入れる手順は使えないものとして扱い、同等の Skill が必要なら `openai/plugins` や配布元のリポジトリを確認してください。
 
 ---
 

@@ -1,6 +1,6 @@
 # VS Code エディタウィンドウでの複数ルート運用（Experimental）
 
-> **対象ツール**: VS Code 上の GitHub Copilot / Claude ｜ **実行環境**: IDE（VS Code） ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-10-08
+> **対象ツール**: VS Code 上の GitHub Copilot / Claude ｜ **実行環境**: IDE（VS Code） ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-01
 
 > VS Code 1.136（2026-09-02 公開）で、**エディタウィンドウの Chat view** にある Copilot / Claude のエージェントセッションが、multi-root workspace（複数フォルダを 1 つのワークスペースにまとめる構成）を **Experimental** としてサポートしました。複数リポジトリを横断して扱う際に、設定・適用範囲・hooks の読み込み元をどう判断するかをまとめます。
 
@@ -102,5 +102,7 @@ VS Code 1.140（2026-09-30）では、**Agents window** で、session ごとに�
 - [エージェントに外部操作を与える手段の選び方](../dev-methods/tool-selection.md) — 不可逆な操作の承認境界
 
 ## 参考リンク
+
+- [VS Code 1.140](https://code.visualstudio.com/updates/v1_140) — Agents window の複数フォルダセッションを追加した版。以下の設定手順は各リリース当時のものです。
 
 - [VS Code 1.136 — Multi-root workspaces in editor window (Experimental)](https://code.visualstudio.com/updates/v1_136#_multi-root-workspaces-in-editor-window-experimental) — 公式リリースノート（2026-09-02 公開、2026-09-09 確認）

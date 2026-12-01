@@ -1,12 +1,12 @@
 # 事務・バックオフィス活用ガイド
 
-> **対象ツール**: Claude.ai（Chat UI）中心 ｜ **実行環境**: Chat UI（ターミナル不要） ｜ **対象読者**: 非エンジニア（事務・経理・総務） ｜ **最終更新**: 2026-10-10
+> **対象ツール**: Claude.ai（Chat UI）中心 ｜ **実行環境**: Chat UI（ターミナル不要） ｜ **対象読者**: 非エンジニア（事務・経理・総務） ｜ **最終更新**: 2026-12-01
 
 > コードを書かない**事務・経理・総務・営業事務**の現場で、生成AIを日々の業務効率化に使うための実践ガイドです。Word／Excel／PowerPoint／PDF を扱う [anthropics/skills](https://github.com/anthropics/skills) のドキュメント処理スキルを中心に、「何ができるか」ではなく「**どの業務がどう楽になるか**」の視点でまとめています。
 
 ## このガイドの読み方
 
-- エンジニア向けの設定知識は不要です。ドキュメント処理（docx / pdf / pptx / xlsx）は、Claude.ai の「**コード実行とファイル作成**」で使えます。**無料プランを含む全プラン**で使え、Free・Pro・Max と Team、新しい Enterprise の組織では**既定でオン**です。オフになっていたら**設定 → Capabilities（機能）**でオンにします。Team / Enterprise は組織のオーナーが組織設定で無効にできるため、使えないときは管理者に確認してください。
+- エンジニア向けの設定知識は不要です。ドキュメント処理（docx / pdf / pptx / xlsx）は、Claude.ai の「**コード実行とファイル作成**」で使えます。**無料プランを含む全プラン**で使え、個人プラン（Free を含む）と Team、新しい Enterprise の組織では**既定でオン**です。オフになっていたら**設定 → Capabilities（機能）**の **Create and edit files**（旧表示は **Code execution and file creation**）でオンにします。Team / Enterprise は組織のオーナーが組織設定で無効にできるため、使えないときは管理者に確認してください。
 - このページは**業務ごとの進め方**を扱います。そのまま使えるプロンプトのテンプレートは [シナリオ別ユースケース集](use-cases.md) にあります。
 - 各スキルの技術的な詳細は [Anthropic 公式スキル解説](../claude-code/official-skills.md) を参照してください。
 - 金融・経理に特化した業務（決算照合・月次決算・KYC 等）は [金融サービス向けスキル](financial-services.md) を参照してください。
@@ -23,7 +23,7 @@
 | **pptx** | PowerPoint（.pptx） | 提案資料、社内報告スライド、研修資料の作成 |
 | **pdf** | PDF | フォーム入力、PDF からのテキスト・表抽出、結合・分割 |
 
-> **Chat UI**: Claude.ai の「コード実行とファイル作成」で使えます（全プラン対象。個人プランと Team は既定でオン、設定 → Capabilities で切り替え）。Web・デスクトップアプリ・モバイルアプリで使え、作成したファイルはダウンロードのほか、Google Drive への保存も選べます。Team / Enterprise では、外部へのネットワーク接続は既定で無効で、オーナーが組織設定で範囲を決めます。
+> **Chat UI**: Claude.ai の「コード実行とファイル作成」で使えます（全プラン対象。個人プランと Team は既定でオン、設定 → Capabilities で切り替え）。Web・デスクトップアプリ・モバイルアプリで使え、作成したファイルはダウンロードのほか、Google Drive への保存も選べます。Team / Enterprise では、オーナーが組織設定でファイル作成と外部への接続範囲を管理します。
 > **CLI（Claude Code）限定**: ターミナルから使う場合は `/plugin install document-skills@anthropic-agent-skills` で導入します。この手順は非エンジニアには不要です。
 
 ---

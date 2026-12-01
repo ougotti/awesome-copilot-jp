@@ -1,8 +1,8 @@
 # Skills (旧 Prompts) 一覧と活用ガイド
 
-> **対象ツール**: GitHub Copilot ｜ **実行環境**: IDE（VS Code 等）／ CLI ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-10-16
+> **対象ツール**: GitHub Copilot ｜ **実行環境**: IDE（VS Code 等）／ CLI ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-01
 
-> [github/awesome-copilot](https://github.com/github/awesome-copilot) で公開されている **128 個の Skills（旧 Prompts）** を日本語で解説します。
+> [github/awesome-copilot](https://github.com/github/awesome-copilot) から本ガイドが追跡する **128 個の Skills（旧 Prompts）** を日本語で解説します。
 >
 > **注意**: upstream の [github/awesome-copilot](https://github.com/github/awesome-copilot) では、Prompts は **[Skills](https://github.com/github/awesome-copilot/tree/main/skills)** に移行されました。各リンクは現在の Skills ディレクトリを指しています。
 
@@ -14,14 +14,7 @@ Instructions が「自動適用されるルール」、Agents が「相談相手
 
 ### 設定方法
 
-```
-.github/
-  prompts/
-    create-readme.prompt.md
-    generate-jest-tests.prompt.md
-```
-
-Copilot Chat で `/create-readme` のように入力すると呼び出せます。
+本ページの `.prompt.md` は移行前のファイル名です。現在の配布形式を使うには、リンク先の Skill フォルダを関連ファイルごとプロジェクトの `.github/skills/` に置きます。たとえば `.github/skills/create-readme/SKILL.md` を配置すれば、対応する Copilot Chat で `/create-readme` を選べます。自作の単独のプロンプトファイルは `.github/prompts/` に置きます。[VS Code の Agent Skills](https://code.visualstudio.com/docs/agent-customization/agent-skills)
 
 ---
 
@@ -524,7 +517,7 @@ Copilot Chat で `/create-readme` のように入力すると呼び出せます�
 
 ## まとめ
 
-Prompts は **128 ファイル** あり、以下のカテゴリに分類されます：
+本ガイドの追跡対象の Prompts は **128 ファイル** あり、以下のカテゴリに分類されます：
 
 | カテゴリ | ファイル数 | 主な用途 |
 |---------|----------|---------|
@@ -542,4 +535,4 @@ Prompts は **128 ファイル** あり、以下のカテゴリに分類され�
 | M365 Copilot | 約 10 | Declarative Agents |
 | ユーティリティ | 約 20 | 変換, 記憶, 設定 |
 
-プロジェクトの定型タスクに合わせて、必要な Prompts を `.github/prompts/` ディレクトリにコピーして活用してください。
+プロジェクトの定型タスクに合わせて、必要な Skill のフォルダを `.github/skills/` にコピーして活用してください。

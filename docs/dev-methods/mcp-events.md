@@ -1,10 +1,10 @@
 # MCP Events — 外部の変化を受けてエージェントを動かす
 
-> **対象ツール**: ChatGPT（Work chats・dots）と MCP サーバー ｜ **実行環境**: Chat UI / Cloud ｜ **対象読者**: エンジニア・MCP サーバー開発者 ｜ **最終更新**: 2026-10-09
+> **対象ツール**: ChatGPT（Work chats・dots）と MCP サーバー ｜ **実行環境**: Chat UI / Cloud ｜ **対象読者**: エンジニア・MCP サーバー開発者 ｜ **最終更新**: 2026-12-01
 
 > 通常の MCP は、エージェントが**呼んだときだけ** tool が動きます。MCP Events は逆向きで、**外部で起きた変化（文書へのコメント、チケットの更新など）をサーバーが通知し、それを受けてエージェントが作業を始める**仕組みです。このページは、ChatGPT が対応した MCP Events を、**利用者がやること**と**サーバー開発者がやること**に分けて整理します。
 
-> **確認日: 2026-10-08**。OpenAI の [MCP Events](https://developers.openai.com/plugins/build/mcp-events) のドキュメントに基づきます。**MCP Events は draft の仕様**であり、ChatGPT はその一部（webhook による配信と callback の検証）に対応しています。標準化が完了した機能や GA として扱わないでください。また、ChatGPT での対応を他の MCP クライアントへ一般化しないでください。
+> **確認日: 2026-12-01**。OpenAI の [MCP Events](https://developers.openai.com/plugins/build/mcp-events) のドキュメントに基づきます。**MCP Events は draft の仕様**であり、ChatGPT はその一部（webhook による配信と callback の検証）に対応しています。標準化が完了した機能や GA として扱わないでください。また、ChatGPT での対応を他の MCP クライアントへ一般化しないでください。
 
 ---
 
@@ -21,7 +21,7 @@
 
 | 項目 | 内容 |
 |------|------|
-| プロトコル | **MCP 2.0（protocol version `2026-07-28`）が必要** |
+| プロトコル | Streamable HTTP（`initialize`）または MCP 2.0 HTTP（`2026-07-28`、`server/discover`） |
 | 対応している配信 | webhook による配信と callback の検証 |
 | 対応していない配信 | polling、streaming、draft の `gap` / `terminated` の制御通知 |
 | 使える場所 | ChatGPT web の Work chats、デスクトップアプリの Work chats（Cloud を選択）、dots |
@@ -70,7 +70,7 @@
 
 | 段階 | サーバーが行うこと |
 |------|--------------------|
-| 発見 | `server/discover` の capabilities で `events` を示す。`events/list` は、イベント名・対応する配信方式・購読の引数・データの payload schema を返す |
+| 発見 | 利用する接続方式に応じて `initialize` または `server/discover` の capabilities で `events` を示す。`events/list` は、イベント名・対応する配信方式・購読の引数・データの payload schema を返す |
 | 購読 | `events/subscribe` で、所有者・イベント・引数・対象へのアクセスを確認する。principal・callback URL・イベント名・引数が同じなら**既存の購読を更新**し、重複を作らない |
 | callback の検証 | 配信の前に、署名付きで**新しい・1 回限り・短命**の challenge を送り、`2xx` と challenge の一致を確かめる。成功は principal と callback URL ごとに、期限付きでキャッシュしてよい |
 | 保存 | 所有者・絞り込み条件・callback・secret・期限を永続化し、再起動後も復元する。購読中も権限を再確認する |
@@ -101,7 +101,7 @@
 
 | 観点 | 確かめること |
 |------|-------------|
-| 発見と購読 | `server/discover` と `events/list` が届き、plugin のページにイベントが出る。購読すると `events/subscribe` が届き、検証が成功し、購読が保存される |
+| 発見と購読 | `initialize` または `server/discover` で機能を通知し、続いて `events/list` が届き、plugin のページにイベントが出る。購読すると `events/subscribe` が届き、検証が成功し、購読が保存される |
 | 絞り込みの不一致 | 条件に**合う**イベントだけが届き、**合わない**イベントは届かない |
 | 重複 | 同じイベントが重複して届いても、作業が二重にならない |
 | 再起動後の購読 | 再起動をまたいで期限と更新が正しく動く |

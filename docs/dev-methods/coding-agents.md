@@ -1,6 +1,6 @@
 # コーディングエージェントの選び方
 
-> **対象ツール**: ツール横断（Claude Code・Codex・Qwen Code・OpenCode・Bionic・Jules・Antigravity） ｜ **実行環境**: CLI / デスクトップ / IDE / Cloud ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-10-10
+> **対象ツール**: ツール横断（Claude Code・Codex・Qwen Code・OpenCode・Bionic・Jules・Antigravity） ｜ **実行環境**: CLI / デスクトップ / IDE / Cloud ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-01
 
 > ターミナルやデスクトップで動く「コーディングエージェント」は、2026 年時点で選択肢が増えました。よく「Claude Code は Claude 中心、Codex は OpenAI 中心」のようにモデル系列で語られますが、**その分類は実態を半分しか説明していません**。本ページでは、何が本当に違うのかを整理します。
 
@@ -36,7 +36,7 @@
 ただし**この「◯◯中心」は、既定値と開発元の立ち位置を指すものであって、使えるモデルの制約とは限りません**。実際、
 
 - **Qwen Code** は名前に反して Qwen 専用ではありません。README は「OpenAI, Anthropic, Gemini, and Qwen APIs. Any third-party provider or local model (Ollama / vLLM)」に対応するマルチプロトコル構成だと述べています
-- **OpenCode** は AI SDK と Models.dev を通じて **75 以上のプロバイダー**に対応し、Ollama・LM Studio・llama.cpp によるローカル実行も設定だけで使えます
+- **OpenCode** は複数のプロバイダーに対応し、ローカルの Ollama・LM Studio・vLLM のモデルも検出できます。[モデルの設定](https://opencode.ai/docs/models/)
 
 つまり実務で効いてくる差は、モデル系列そのものより次の 3 点です。
 
@@ -53,9 +53,9 @@
 | ツール | 提供元 | ライセンス | 実行環境 | モデルの選択肢 | 状態 |
 |-------|-------|----------|---------|--------------|------|
 | **[Claude Code](../claude-code/README.md)** | Anthropic（Official） | プロプライエタリ | CLI / デスクトップ / Web / IDE | Claude 系 | GA |
-| **[Codex](../codex/README.md)** | OpenAI（Official） | プロプライエタリ | CLI / IDE / クラウド | OpenAI 系 | GA |
+| **[Codex](../codex/README.md)** | OpenAI（Official） | CLI は [Apache 2.0](https://github.com/openai/codex/blob/main/LICENSE) | CLI / IDE / クラウド | OpenAI 系 | GA |
 | **Qwen Code** | Qwen（Alibaba）（Official） | Apache-2.0 | CLI / IDE / デスクトップ / SDK | OpenAI・Anthropic・Gemini・Qwen・ローカル | GA |
-| **OpenCode** | Anomaly（Community） | MIT | CLI（TUI）/ デスクトップ（Beta）/ IDE | 75+ プロバイダー・ローカル | GA |
+| **OpenCode** | Anomaly（Community） | MIT | CLI / デスクトップ / Web | 複数プロバイダー・ローカル | 利用形態は公式配布ページ参照 |
 | **Bionic** | LM Studio（Official） | プロプライエタリ | **デスクトップアプリ** | オープンモデル（ローカル / クラウド） | GA |
 
 > ラベルの意味は [情報ラベルの読み方](../../README.md#情報ラベルの読み方) を参照してください。
@@ -74,7 +74,7 @@ Anthropic 公式。CLAUDE.md・Agent Skills・サブエージェント・フッ�
 
 ### Codex — OpenAI 環境との一体感
 
-OpenAI 公式。ChatGPT のアカウントと地続きで、Agent Skills のカタログ（`openai/skills`）が 3 層（System / Curated / Experimental）で整理されています。2026-08 からは業界標準の Agent Plugins 形式にも対応しました。
+OpenAI 公式。ChatGPT のアカウントで利用でき、現行の配布例は [openai/plugins](https://github.com/openai/plugins) にあります。旧 `openai/skills` の3分類は[2026年6月時点の記録](../codex/catalog.md)です。2026-08 からは業界標準の Agent Plugins 形式にも対応しました。
 
 **→ 詳細は [Codex ガイド](../codex/README.md)**
 
@@ -92,25 +92,11 @@ npm install -g @qwen-code/qwen-code@latest
 
 Anomaly が MIT で公開（リポジトリは [anomalyco/opencode](https://github.com/anomalyco/opencode)）。**特定のモデル提供元に紐づかない**ことが設計の中心にあります。
 
-導入はパッケージマネージャー経由が確実です（npm・Homebrew・Scoop などに対応）。
-
-```bash
-npm install -g opencode-ai
-```
-
-公式サイトのインストールスクリプトを使う場合は、**取得して中身を確認してから実行**してください。
-
-```bash
-curl -fsSL https://opencode.ai/install -o opencode-install.sh
-less opencode-install.sh          # 何をするスクリプトか確認する
-bash opencode-install.sh
-```
-
-> `curl ... | bash` の一行で済ませると、**実行するまで中身を確認できません**。配布元が正当でも、経路の差し替えに気づけない形になります。本ガイドが [Skill / Plugin のセキュリティ](skill-security.md) で述べている「導入前に中身を読む」は、インストールスクリプトにも同じく当てはまります。
+OpenCode 2 の Windows 版 CLI は、[公式ダウンロード](https://opencode.ai/docs/)から CPU に合う単体バイナリ（x64 または ARM64）を選びます。Windows のパッケージマネージャーは公式サポートの対象外です。npm を使える対応環境では `npm install -g @opencode/cli` を実行します。
 
 | 特徴 | 内容 |
 |------|------|
-| モデル | AI SDK / Models.dev 経由で 75+ プロバイダー。Ollama・LM Studio・llama.cpp でローカル実行も可 |
+| モデル | クラウドのプロバイダーや、Ollama・LM Studio・vLLM のローカルモデルを選べる |
 | エージェント | `Build`（フルアクセス）／ `Plan`（読み取り専用）を Tab で切り替え。汎用サブエージェントも持つ |
 | 拡張 | AGENTS.md・Agent Skills・MCP・LSP |
 | 迷ったとき | 検証済みモデルを集めた **OpenCode Zen** が用意されている |
@@ -131,7 +117,7 @@ LM Studio が 2026-07-16 に公開した、**オープンモデル向けのデ�
 
 クラウド利用時も **Zero Data Retention（データを保持せず、学習にも使わない）**を明示しています。ローカルとクラウドの切り替えはプロジェクト単位でユーザーが指定する設計です。
 
-> **確認したいこと**: クラウドのモデル利用には LM Studio アカウントと課金設定が必要です。また、この 2 つの点は公式発表では確認できませんでした — **MCP や Skill への対応可否**、および **macOS 以外のプラットフォーム対応**（配布物は darwin/arm64 が案内されています）。導入前に公式サイトで最新の対応状況を確認してください。
+> Bionic は Windows でも利用でき、スキルの読み込みと MCP サーバーへの接続に対応しています。利用するモデルがローカルとクラウドのどちらか、外部サービスへどのデータを渡すかを選んでください。[Skills の公式ガイド](https://lmstudio.ai/docs/bionic/agent/skills) ／ [Windows と MCP の更新記録](https://lmstudio.ai/changelog/bionic-v1.2.2)
 
 ---
 
@@ -187,13 +173,15 @@ LM Studio が 2026-07-16 に公開した、**オープンモデル向けのデ�
 
 ## 対話しながら回すか、投げて PR をレビューするか
 
-ここまでの比較は、主に**対話しながら手元（またはそのセッション）でループを回す使い方**を扱います。同じ製品でも実行先を選べる場合があり、Codex Cloudでは公開済みの開発環境からタスクを始め、端末を閉じた後も進められます。環境の再利用・更新、アクセス設定、Security Cloudの検査結果レビューは[Codex Cloudガイド](../codex/cloud.md)にまとめています（この追記は2026-10-02確認）。
+ここまでの比較は、主に**対話しながら手元（またはそのセッション）でループを回す使い方**を扱います。同じ製品でも実行先を選べる場合があり、Codex Cloudでは公開済みの開発環境からタスクを始め、端末を閉じた後も進められます。環境の再利用・更新、アクセス設定、Daybreak Defense Factory の検査結果レビューは[Codex Cloudガイド](../codex/cloud.md)にまとめています。
 
 **非同期・クラウド型**を選ぶときは、タスクを渡す入口と結果をレビューする時点も確認します。
 
 **Jules**（Google Labs、Official／`状態`: GA）は、GitHub のリポジトリと issue（または Web 画面）からタスクを渡すと、リポジトリを **Google Cloud VM へ clone**し、計画を立てて複数ファイルの変更を行い、テストを実行して PR を作成します。IDE 統合を持たず、**その場で対話するのではなく「投げて後で確認する」**運用が前提です。承認ゲートは計画時と PR レビュー時の 2 か所にあります。
 
-**Antigravity**（Google、Official／`状態`: Preview、2025-11-20 発表）は逆の方向から同じ問題に近づきます。エディタ（AI 駆動の IDE）に非同期実行の管理面を持ち込み、**Manager View** で複数エージェントを別ワークスペースで並行して走らせ、状態・生成物（Artifacts：計画・パッチ・ログ・スクリーンショット）・承認待ちの項目を 1 つの画面から確認します。対応モデルは Gemini 3 Pro・Claude Sonnet 4.5・GPT-OSS、macOS / Windows / Linux で動作します。
+**Antigravity**（Google）の以下の説明は、2025-11-20 の Preview 発表時点のものです。現行の製品には IDE のほか CLI と SDK もあります。[現在の製品一覧](https://antigravity.google/)
+
+発表時の IDE では、**Manager View** で複数エージェントを別ワークスペースで並行して走らせ、状態・生成物（Artifacts：計画・パッチ・ログ・スクリーンショット）・承認待ちの項目を 1 つの画面から確認します。発表時の対応モデルは Gemini 3 Pro・Claude Sonnet 4.5・GPT-OSS でした。
 
 | 軸 | 対話・同期型（Claude Code / Codex / Qwen Code / OpenCode / Bionic） | 投げてレビュー（Jules） | 並行監視（Antigravity の Manager View） |
 |----|---|---|---|

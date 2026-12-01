@@ -1,6 +1,6 @@
 # mattpocock/skills - 実務エンジニア向け Agent Skills
 
-> **対象ツール**: ツール横断（Claude Code ほか Agent Skills 対応ツール） ｜ **実行環境**: CLI（ターミナル） ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-10-16
+> **対象ツール**: ツール横断（Claude Code ほか Agent Skills 対応ツール） ｜ **実行環境**: CLI（ターミナル） ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-01
 
 > [mattpocock/skills](https://github.com/mattpocock/skills) は、TypeScript教育者として知られる **Matt Pocock** 氏が実務で使うAgent Skills集です。「vibe coding」ではなく、要件の認識合わせ、仕様化、TDD、デバッグ、設計、レビューといったソフトウェア開発の基本を、小さく組み合わせ可能なSkillとしてエージェントへ与えます。
 
@@ -31,13 +31,13 @@ npx skills@latest add mattpocock/skills
 Claude Code の公式マーケットプレイスに収録されているため、**マーケットプレイスの追加は不要**です。
 
 ```text
-/plugin install mattpocock-skills
+/plugin install mattpocock-skills@claude-plugins-official
 ```
 
 シェルから導入する場合：
 
 ```powershell
-claude plugins install mattpocock-skills
+claude plugin install mattpocock-skills@claude-plugins-official
 ```
 
 | 導入方法 | 特徴 |
@@ -45,7 +45,14 @@ claude plugins install mattpocock-skills
 | `npx skills` | プロジェクトへコピーされ、自分向けに編集できる。Codexなどにも導入可能。更新は `npx skills update` で任意のタイミングに取り込む |
 | Claude Codeプラグイン | 読み取り専用の管理された一式として更新を自動で追従する |
 
-> **両方入れない**こと。同じSkillが二重に入ります。Codexネイティブのプラグイン対応はロードマップ段階です（upstreamのADR 0002）。
+### Codex プラグイン
+
+```powershell
+codex plugin marketplace add mattpocock/skills
+codex plugin add mattpocock-skills@mattpocock
+```
+
+プラグインは Codex の起動時に更新されます。同じエージェントに `npx skills` でも導入するとスキルが重複するので、導入方法を一つ選びます。[作者の導入手順](https://github.com/mattpocock/skills#installation-30-second-setup)
 
 ---
 
@@ -175,4 +182,4 @@ retro
 
 ---
 
-> **更新基準日：2026年8月22日**。本ページは公式リポジトリのREADMEとSkill定義を元にした日本語解説です。
+> 本ページは公式リポジトリのREADMEとSkill定義を元にした日本語解説です。

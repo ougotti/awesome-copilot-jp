@@ -1,6 +1,6 @@
 # skills.sh — Agent Skills ディスカバリーサイト
 
-> **対象ツール**: ツール横断（Claude Code・Codex・Cursor・OpenCode ほか 70+ エージェント対応） ｜ **実行環境**: CLI（ターミナル） ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-09-27
+> **対象ツール**: ツール横断（Claude Code・Codex・Cursor・OpenCode ほか） ｜ **実行環境**: CLI（ターミナル） ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-01
 
 > [skills.sh](https://skills.sh/) は、Agent Skills を検索・発見・導入するための公開ポータルサイトです。[vercel-labs/skills](https://github.com/vercel-labs/skills) が提供する `npx skills` CLI と連携しており、個人・企業・コミュニティが公開したスキル集を一元的に参照できます。
 
@@ -12,7 +12,7 @@
 |------|------|
 | **サイト** | [https://skills.sh/](https://skills.sh/) |
 | **CLI** | `npx skills` （[vercel-labs/skills](https://github.com/vercel-labs/skills)） |
-| **対応エージェント** | Claude Code、Codex、Cursor、OpenCode、Gemini CLI ほか 70 以上 |
+| **対応エージェント** | Claude Code、Codex、Cursor、OpenCode、Gemini CLI など。ツール別の配置先は[対応エージェント一覧](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)を参照 |
 | **スキル形式** | `SKILL.md`（YAML フロントマター + Markdown 指示） |
 | **ライセンス** | スキルごとに異なる（MIT が多数） |
 
