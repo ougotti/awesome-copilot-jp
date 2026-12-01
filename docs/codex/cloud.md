@@ -1,15 +1,15 @@
 # Codex Cloud — 開発環境を再利用し、結果をレビューする
 
-> **対象ツール**: Codex Cloud・Codex Security Cloud（OpenAI） ｜ **実行環境**: Chat UI / Cloud ｜ **対象読者**: エンジニア・組織の導入担当 ｜ **最終更新**: 2026-10-02
+> **対象ツール**: Codex Cloud・Daybreak Defense Factory（OpenAI） ｜ **実行環境**: Chat UI / Cloud ｜ **対象読者**: エンジニア・組織の導入担当 ｜ **最終更新**: 2026-12-01
 
-端末を閉じた後もコードの調査・修正・テストを進めたいときは、Codex Cloudの公開済み環境からタスクを始めます。環境にはリポジトリ、依存関係、ツール、アクセス設定をまとめ、各タスクは独立した作業領域で動きます。完了後は差分とテスト結果を確認して、コミットやPR作成へ進みます。
+端末を閉じた後もコードの調査・修正・テストを進めたいときは、Codex Cloud でタスクを始めます。環境選択に Default environment が表示されればすぐに開始でき、依存関係や接続設定を繰り返し使う場合は専用の環境を作成・公開します。環境にはリポジトリ、依存関係、ツール、アクセス設定をまとめ、各タスクは独立した作業領域で動きます。完了後は差分とテスト結果を確認して、コミットやPR作成へ進みます。
 
 ## 1. 最初に選ぶものと提供状況
 
-| 目的 | 入口 | 提供元 | 状態・前提（2026-10-02確認） |
+| 目的 | 入口 | 提供元 | 状態・前提（2026-12-01確認） |
 |------|------|--------|-----------------------------|
-| 同じ開発環境を使ってコードの調査・修正を任せる。 | [Codex Cloud](https://learn.chatgpt.com/docs/cloud)の公開済み環境。 | Official | 参照した導入資料にGA / Previewの区分は明記なし。ChatGPTでのサインイン、対象リポジトリへのアクセス、workspaceの利用設定が前提。 |
-| GitHubのコードを検査し、新しいcommitの指摘を確認する。 | Codex Security Cloud plugin。 | Official | **Research Preview**。[DevDay公式まとめ](https://learn.chatgpt.com/docs/whats-new/devday-2026)の表記に従う。GitHub接続と互換性のあるCloud environmentが必要。 |
+| 同じ開発環境を使ってコードの調査・修正を任せる。 | [Codex Cloud](https://learn.chatgpt.com/docs/cloud)の既定環境または公開済み環境。 | Official | 参照した導入資料にGA / Previewの区分は明記なし。ChatGPTでのサインイン、対象リポジトリへのアクセス、workspaceの利用設定が前提。 |
+| GitHubのコードを検査し、新しいcommitの指摘を確認する。 | [Daybreak Defense Factory](https://learn.chatgpt.com/docs/security/setup) プラグイン。 | Official | **Preview**。利用可能な workspace と、実行する人自身の GitHub 接続が必要。 |
 | 手元のリポジトリを検査する。 | ローカル用[Codex Security plugin](https://learn.chatgpt.com/docs/security/plugin)。 | Official | Cloud版とは別plugin。導入条件はローカル版の公式ガイドで確認する。 |
 
 利用可能なプランや管理者権限は[公式の料金・使用量](https://learn.chatgpt.com/docs/pricing)と[Cloud導入ガイド](https://learn.chatgpt.com/docs/cloud)で確認します。EnterpriseではCloudタスクの利用と、共有環境の作成・編集を管理する権限が別です。
@@ -18,10 +18,10 @@
 
 ## 2. 環境を準備し、最初のタスクを動かす
 
-操作はChatGPTのWebまたはdesktop appで行います。作成前に、対象のGitHubリポジトリ、必要なruntime・packageの版、テストコマンド、接続するサービスを決めておきます。
+操作はChatGPTのWebまたはdesktop appで行います。作成前に、対象のリポジトリ、必要なruntime・packageの版、テストコマンド、接続するサービスを決めておきます。
 
 1. 新しいタスクで **Work in → Cloud → Select environment → Create environment** を選びます。
-2. 対象のGitHubリポジトリを選びます。接続を求められたら、そのリポジトリへアクセスできるアカウントで接続します。
+2. 対象リポジトリを選びます。GitHub に接続するか、選択画面に GitLab が表示される場合は GitLab.com の接続から対象を検索します。
 3. **Get started** で準備を始めます。Codexが依存関係とツールを調べ、セットアップを実行・確認します。必要な版やテスト方法を会話で補います。
 4. セットアップ報告、設定、準備されたファイル、テスト結果を確認し、未完了の作業を解消します。
 5. 設定を保存し、**Publish** を選びます。**Environment published** を確認します。
@@ -45,42 +45,24 @@
 | 設定 | 選ぶ場面・確認事項 |
 |------|-------------------|
 | Environment variable | プログラムが値を直接読む必要がある場合。値はプログラムへ直接渡る。 |
-| Network secret | 指定したHTTPSサービスへcredentialを送る場合。プログラムにはplaceholderを渡し、proxyが許可先への通信で実値へ置換する。HTTPSのport 443が条件。 |
+| HTTP secret | 指定したHTTPSサービスへcredentialを送る場合。プログラムにはplaceholderを渡し、proxyが許可先への通信で実値へ置換する。HTTPSのport 443が条件。 |
 | Allowed domains | package registryやAPIの接続先を許可する。接続先の許可だけでは、認証情報やサービス内の権限は付与されない。 |
 | Personal vault | 利用者ごとの値を供給する。共有環境が値を要求しても、共有されるのは要求であり、個人credentialではない。 |
 | Privacy / Who can use | Enterprise workspaceへ環境を共有する範囲を決める。環境に持たせたcredentialや準備済みファイル、共有のサービスアクセスも確認する。 |
 
-Network secretは通常の環境変数と別のkeyにし、必要な送信先を **Allowed domains** に設定します。環境所有のnetwork secretを保存すると、制限付きinternet accessへ送信先が追加されます。直接渡す変数や個人の値は送信先を追加しないため、実際のnetwork policyも確認します（[公式の変数・secret設定](https://learn.chatgpt.com/docs/environments/cloud-environments#configure-environment-variables-and-network-secrets)）。
+HTTP secretは通常の環境変数と別のkeyにし、必要な送信先を **Allowed domains** に設定します。環境所有のHTTP secretを保存すると、制限付きinternet accessへ送信先が追加されます。直接渡す変数や個人の値は送信先を追加しないため、実際のnetwork policyも確認します（[公式の変数・secret設定](https://learn.chatgpt.com/docs/environments/cloud-environments#configure-environment-variables-and-network-secrets)）。
 
 共有環境を使えることは、他人のタスクを閲覧・編集できることを意味しません。各タスクは別の作業領域を持ちます。リポジトリと個人接続の権限は実行アカウントに依存し、環境所有のcredential・VPN・cloud identityは共有アクセスを与える場合があります。共有前にその範囲を確認します。Enterpriseの[Agent Security](https://learn.chatgpt.com/docs/enterprise/agent-security)による要件も環境の接続先設定と併せて確認します。
 
-## 5. Security Cloudで検査結果をレビューする
+## 5. Daybreak Defense Factory で検査結果をレビューする
 
-Codex Security CloudはGitHubリポジトリを検査し、指摘・検証証拠・修正案を提示します。SASTや人のセキュリティレビューと併用する位置づけです。検証に失敗した指摘は未検証として残るため、再現に使ったコマンド・ログと検証結果を確認します（[公式FAQ](https://learn.chatgpt.com/docs/security/faq)）。
+Codex Security のクラウド検査には、対象 workspace の Plugins から **Daybreak Defense Factory (Preview)** を開きます。検査を開始する人には対象リポジトリへの個人の GitHub 接続が必要です。リポジトリが候補に出ないときは、GitHub App に許可したリポジトリと本人のアクセス権を確認します。[公式セットアップ](https://learn.chatgpt.com/docs/security/setup)
 
-### 単発のリポジトリ検査
-
-1. ChatGPTのWebまたはdesktop appで **Plugins** を開き、**Codex Security Cloud** を導入・有効化し、pluginまたはsidebarから開きます。
-2. **New scan** で対象リポジトリを選びます。必要なら **Connect GitHub** で接続し、見つからないリポジトリは接続先とアクセス権を確認します。
-3. 互換性のある **Cloud environment** を選び、**What to scan → Repository → Start scan** で始めます。環境がなければ、その画面の **Create environment** から準備します。
-4. **Scans** で進行と成果を確認し、**Findings** で対象コード・検証証拠・修正の指針を読みます。
-5. **Fix with Codex** が提示された指摘では修正案を生成し、差分とテストをレビューしてから **Create draft pull request** を選びます。
-
-### 新しいcommitを継続して確認する
-
-| 操作 | 確認すること |
-|------|--------------|
-| **New scan → Commit changes → Create** | 対象リポジトリと互換性のある環境を選ぶ。 |
-| **Repositories → Monitoring settings** | 環境、確認する履歴の日数、監視の有効・一時停止を調整し、保存する。 |
-| **Project context** | 生成されたthreat model（入口、信頼境界、認証の前提など）を読み、実際の構成に合わせて修正・保存する。 |
-
-これらの操作は[Security Cloud setup](https://learn.chatgpt.com/docs/security/setup)に従います。threat modelの目的と見直し方は[公式ガイド](https://learn.chatgpt.com/docs/security/threat-model)を参照してください。
+**Scans** で対象ブランチと検査範囲を確かめ、**Findings** で対象コード、指摘の根拠、修正案を確認します。継続検査の対象や一時停止は **Repositories → 対象リポジトリ → Continuous scanning settings** で管理します。修正を取り込む前に、差分とプロジェクトのテスト結果をレビューします。[Daybreak FAQ](https://learn.chatgpt.com/docs/security/faq)
 
 ### 新しいCloud環境とLegacyのリンクを区別する
 
-2026-10-02確認時点で、新しい環境の公式ページは **`cloud-environments`（複数形）**、[Codex Cloud (Legacy)](https://learn.chatgpt.com/docs/environments/cloud-environment)は **`cloud-environment`（単数形）** です。LegacyはCode Review・Linear・GitHub連携向けの環境を引き続き扱います。新しい環境のガイドでは廃止予定が示されていますが、終了日は明記されていません。
-
-Security Cloud setup / FAQの環境設定リンクは、確認時点では単数形のLegacyページを指しています。**Security Cloud画面で互換性のある環境を選び、該当する公式手順を確認してください。** 本ページ2〜4節のPublish・network secretの説明を、そのままLegacyの設定へ当てはめないようにします。Legacyのsecretはセットアップ時だけ使えるなど、設定の意味が異なります。
+新しいタスクの環境を公開する手順は [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments) を参照してください。Code Review、Linear、GitHub 連携で使う [Codex Cloud (Legacy)](https://learn.chatgpt.com/docs/environments/cloud-environment) は別の環境です。
 
 ## 6. 使う場面と結果の確認
 
@@ -89,7 +71,7 @@ Security Cloud setup / FAQの環境設定リンクは、確認時点では単数
 | 場面 | 進め方 | 人が確認するもの |
 |------|--------|------------------|
 | 翌朝に修正案を確認したい。 | 公開済みの共通環境から、対象・完了条件・テストコマンドを指定したCloudタスクを開始する。 | 差分、テスト結果、未完了の項目。環境が準備されていれば、端末を閉じても作業は継続する。 |
-| 新しいcommitの指摘を継続して読みたい。 | Security CloudでCommit changesの監視を設定し、threat modelを見直す。 | 対象コードと検証証拠、修正案の影響。draft PRを開いた後もCIとレビューを行う。 |
+| 新しいcommitの指摘を継続して読みたい。 | Daybreak の Repositories で継続スキャンの設定と threat model を確認する。 | 対象コードと検証証拠、修正案の影響。draft PRを開いた後もCIとレビューを行う。 |
 
 Cloudタスクの指示例は次のとおりです。ChatGPTで公開済み環境を選んでから入力します。
 
@@ -101,14 +83,14 @@ Cloudタスクの指示例は次のとおりです。ChatGPTで公開済み環�
 
 ## 7. 利用前に確認する制約
 
-2026-10-02時点の新しいCloud environmentsでは、Computer / browser use、GitLab、自前ホストのGitHub Enterprise Serverは未対応です。リポジトリ内のSkillsは使えますが、ローカルPCの個人Skillsは同期されません。GUI操作や個人のセットアップを前提とするタスクは、[公式のCurrent limitations](https://learn.chatgpt.com/docs/environments/cloud-environments#current-limitations)を確認してから実行先を選びます。
+Browser Use・Computer Use の利用可否はタスクによって異なり、Desktop viewer の表示もアプリの版や workspace によって変わります。GitLab.com は選択画面に表示される環境で利用でき、自前ホストの GitHub Enterprise Server は対象外です。リポジトリ内のSkillsは使えますが、ローカルPCの個人Skillsは同期されません。GUI操作や個人のセットアップを前提とするタスクは、[公式のCurrent limitations](https://learn.chatgpt.com/docs/environments/cloud-environments#current-limitations)を確認してから実行先を選びます。
 
-接続に失敗した場合は、接続先hostnameの許可、サービスの認証・権限、network secretの送信先とport、workspaceの要件を順に確認します。設定変更後は保存・公開または再公開し、**新規タスク**で必要なサービスとテストが動くことを確認します。
+接続に失敗した場合は、接続先hostnameの許可、サービスの認証・権限、HTTP secretの送信先とport、workspaceの要件を順に確認します。設定変更後は保存・公開または再公開し、**新規タスク**で必要なサービスとテストが動くことを確認します。
 
 ## 参考リンク
 
 - [Codex Cloud](https://learn.chatgpt.com/docs/cloud) — 製品の導入と利用場面。
 - [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments) — 公開・更新、secret、共有、現在の制約。
 - [Codex Cloud (Legacy)](https://learn.chatgpt.com/docs/environments/cloud-environment) — Legacyの設定。新しい環境との違いを確認する。
-- [Security Cloud setup](https://learn.chatgpt.com/docs/security/setup) / [FAQ](https://learn.chatgpt.com/docs/security/faq) — scan、commit監視、検証・修正案。
+- [Daybreak Defense Factory のセットアップ](https://learn.chatgpt.com/docs/security/setup) / [FAQ](https://learn.chatgpt.com/docs/security/faq) — scan、commit監視、検証・修正案。
 - [DevDay 2026](https://learn.chatgpt.com/docs/whats-new/devday-2026) — 2026-09-29の発表まとめとResearch Previewの表記。

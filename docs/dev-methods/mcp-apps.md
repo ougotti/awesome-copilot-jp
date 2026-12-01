@@ -1,6 +1,6 @@
 # MCP Apps — 会話内にUIを追加する
 
-> **対象ツール**: ツール横断（Claude・Claude Desktop・VS Code GitHub Copilot ほか対応ホスト） ｜ **実行環境**: CLI / IDE / Cloud / Chat UI ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-10-09
+> **対象ツール**: ツール横断（Claude・Claude Desktop・VS Code GitHub Copilot ほか対応ホスト） ｜ **実行環境**: CLI / IDE / Cloud / Chat UI ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-01
 
 [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview) は、MCP サーバーが tool 呼び出しの結果として**インタラクティブな UI**（HTML/JS）を返せるようにする拡張です。テキストの戻り値だけでは伝えづらい・操作しづらい場面を補う手段として、いつ使うか・どう作るか・対応していないホストでどうなるかを整理します。
 
@@ -76,7 +76,7 @@ MCP Apps は既存の MCP の tool・resource の仕組みに乗ります。新�
 
 ## 5. 対応ホストの確認とfallback
 
-**MCP Apps は「対応しているホストでのみ」UI が描画されます。すべての MCP クライアントで動くわけではありません。** 公式ページが明示している対応ホスト（2026-09 時点）は次のとおりです。
+**MCP Apps は「対応しているホストでのみ」UI が描画されます。すべての MCP クライアントで動くわけではありません。** 公式ページが明示している対応ホスト（2026-12-01 確認）は次のとおりです。
 
 - Claude / Claude Desktop
 - VS Code GitHub Copilot
@@ -125,7 +125,7 @@ UI は**サンドボックス化された iframe**内で動きます。境界は
 
 ## ChatGPT 固有の拡張 — Plugin Extensions
 
-> **確認日: 2026-10-08**。OpenAI の [Plugin Extensions](https://developers.openai.com/plugins/build/extensions) に基づきます。
+> **確認日: 2026-12-01**。OpenAI の [Plugin Extensions](https://developers.openai.com/plugins/build/extensions) に基づきます。
 
 ChatGPT は、MCP と MCP Apps の仕様を**拡張**して、plugin を ChatGPT の画面の各所につなげる **Plugin Extensions** を提供しています。MCP Apps の UI を、会話の中だけでなく次の場所から開けます。
 

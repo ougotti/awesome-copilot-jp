@@ -1,6 +1,6 @@
 # anthropics/skills - Claude 公式スキルリポジトリ
 
-> **対象ツール**: Claude.ai・Claude Code ｜ **実行環境**: Chat UI / CLI ｜ **対象読者**: エンジニア・非エンジニア ｜ **最終更新**: 2026-09-22
+> **対象ツール**: Claude.ai・Claude Code ｜ **実行環境**: Chat UI / CLI ｜ **対象読者**: エンジニア・非エンジニア ｜ **最終更新**: 2026-12-01
 
 > [anthropics/skills](https://github.com/anthropics/skills) は Anthropic が公開している Claude 用の公式スキルリポジトリです。ドキュメント処理、クリエイティブデザイン、開発支援、エンタープライズ向け、学習支援など、幅広い用途のスキルが収録されています。
 
@@ -45,7 +45,7 @@ my-skill/
 
 ### Claude.ai
 
-有料プランユーザーは、ドキュメント処理スキル（docx / pdf / pptx / xlsx）が最初から利用可能です。カスタムスキルのアップロードも可能です。
+無料プランを含む全プランでファイルを作成できます。自作スキルは **Customize → Skills** から ZIP で追加します。Team / Enterprise で項目が見えない場合は、オーナーが組織設定の **Plugins & skills → Policy** でコード実行・ファイル作成と Skills の両方を確認します。[Claude の設定手順](https://support.claude.com/en/articles/12512180-using-skills-in-claude)
 
 ### Claude API
 
@@ -57,7 +57,7 @@ my-skill/
 
 ### ドキュメント処理（Document Skills）
 
-本番環境で利用されている主要スキルです。Claude.ai の有料プランに標準搭載されています。
+Claude の Word・PDF・PowerPoint・Excel ファイルの作成・編集を支えるスキルです。
 
 #### docx — Word ドキュメント
 
@@ -622,4 +622,4 @@ description: ドキュメント処理スキル
 
 ---
 
-> **注意**: ドキュメント処理スキル（docx / pdf / pptx / xlsx）はソース公開ライセンスのため、Apache 2.0 とは異なります。その他のスキルはデモ・教育目的であり、本番環境での使用前に十分なテストが必要です。
+ドキュメント処理の4スキルには Apache License 2.0 が同梱されています。配布条件は各ディレクトリの `LICENSE.txt` で確認できます。[docx](https://github.com/anthropics/skills/blob/main/skills/docx/LICENSE.txt) ／ [pdf](https://github.com/anthropics/skills/blob/main/skills/pdf/LICENSE.txt) ／ [pptx](https://github.com/anthropics/skills/blob/main/skills/pptx/LICENSE.txt) ／ [xlsx](https://github.com/anthropics/skills/blob/main/skills/xlsx/LICENSE.txt)

@@ -2,6 +2,10 @@
 
 本ガイドの主な更新を時系列で記録します。upstream の新規スキル検出への対応と、ガイド本体の構成変更・解説追加をここにまとめます。
 
+## 2026-12
+
+- **2026-12-01** [#332](https://github.com/ougotti/awesome-copilot-jp/issues/332) の19ページを点検。Codex Cloud の GitLab.com・画面操作の条件、Daybreak Defense Factory の入口、OpenCode 2 の Windows 配布、Claude のファイル作成・公式スキルのライセンス、Copilot と Codex の Skill 導入手順、MCP Events の接続方式を更新した。旧カタログ・コマンド表には当時の対象日を残した。
+
 ## 2026-11
 
 - **2026-11-30** [Claude Code の接続診断](docs/claude-code/connection-diagnostics.md)を追加。[動向一覧](docs/trends.md)では過去の週次更新をまとめ、個別の週次記事にも対象時期を明記した。
