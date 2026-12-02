@@ -10,6 +10,8 @@
 
 ## 🆕 最近の更新
 
+- **2026-12-03** [12月1日・2日のCLI更新](docs/dev-methods/agent-updates-2026-12-03.md)を掲載。Claude Code のフォルダ別レビュー基準、Codex の実行前チェック、Copilot の子プロセス制限と作業先変更を解説。
+
 <!--
   メンテナ向けの注記
 
@@ -20,9 +22,7 @@
 
 - **2026-12-01** [Codex Cloud](docs/codex/cloud.md) の GitLab.com 対応、[OpenCode 2 の導入](docs/dev-methods/coding-agents.md)、[MCP Events](docs/dev-methods/mcp-events.md) の接続方式などを再確認し、19ページを更新。
 - **2026-11-30** [Claude Code がつながらないときの切り分け](docs/claude-code/connection-diagnostics.md)を追加。対象は11月23日・25日（UTC）公開の CLI 更新。
-- **2026-11-28** [MCP サーバーの Skill を Claude Code・VS Code で使う](docs/dev-methods/use-mcp-skills.md)を追加。[最新動向](docs/trends.md)に Copilot レビューの請求先変更と Copilot・Codex CLI の更新を掲載。
 - **2026-11-28** [Copilot Agents 一覧](docs/copilot/agents.md)を226件に更新。GEM Designer の削除と AI Team の3件の移行先を掲載。
-- **2026-11-25** [AI に PR の承認を任せる前に決めること](docs/dev-methods/ai-pr-approvals.md)を追加。11-23 の Claude Ship を例に、承認を任せる範囲・方針ファイルの置き場所と変更権限・ブランチ保護との組み合わせ・名義・費用と止め方を整理。
 
 **→ すべての更新は [更新履歴（CHANGELOG）](CHANGELOG.md) を参照**
 

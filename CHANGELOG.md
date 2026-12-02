@@ -2,7 +2,10 @@
 
 本ガイドの主な更新を時系列で記録します。upstream の新規スキル検出への対応と、ガイド本体の構成変更・解説追加をここにまとめます。
 
-## 2026-12
+2026-12
+-------
+
+- **2026-12-03** [12月1日・2日のCLI更新](docs/dev-methods/agent-updates-2026-12-03.md)を追加。Copilot CLI 1.0.118 / 1.0.119、Claude Code 2.1.334、Codex CLI 0.173.0 の正式リリースを日本時間の公開日で整理した。
 
 - **2026-12-01** [#332](https://github.com/ougotti/awesome-copilot-jp/issues/332) の19ページを点検。Codex Cloud の GitLab.com・画面操作の条件、Daybreak Defense Factory の入口、OpenCode 2 の Windows 配布、Claude のファイル作成・公式スキルのライセンス、Copilot と Codex の Skill 導入手順、MCP Events の接続方式を更新した。旧カタログ・コマンド表には当時の対象日を残した。
 
