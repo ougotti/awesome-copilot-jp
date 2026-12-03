@@ -514,6 +514,7 @@ Codex CLI 0.162.0（Official / Stable、2026-10-08）は worktrees feature が�
 - [Skills 最新動向](../trends.md) — 本ページの要約と、その他のテーマの動向
 - [オントロジー](ontology.md) — ハーネス越しにエージェントへ渡す「業務の意味」の定義
 - [Skill / Plugin のセキュリティ](skill-security.md) — 標準が定義していない権限・承認・サンドボックスをどう埋めるか
+- [エージェントの統制ポリシーを公開する前に確かめること](agent-policy-rollout.md) — Kiro Crew を含む Kiro の各クライアントへ組織の方針を配る Kiro Governance Language と、共有 Kiro Crew
 - [Skill / エージェントの評価（evals）](evals.md) — 同じ「ハーネス」という語で呼ばれる**評価用ハーネス**（実行結果を採点する測定用の足場）との違いを整理
 - [エージェントに外部操作を与える手段の選び方](tool-selection.md) — ハーネスが管理するツール呼び出しを、API・connector・MCP・CLI・Computer Use のどれで実装するかの判断基準
 - [MCP と A2A — 役割の違いと併用方法](agent-protocols.md) — ハーネスの上位にある「エージェントとツール」（MCP）・「エージェントとエージェント」（A2A）の層の違い

@@ -10,6 +10,7 @@
 
 ## 🆕 最近の更新
 
+- **2026-12-03** [エージェントの統制ポリシーを公開する前に確かめること](docs/dev-methods/agent-policy-rollout.md)を追加。11月30日に一般提供になった Kiro Governance Language を例に、規則を1行足すと既定が拒否に変わる点や、Copilot・Claude Code との違いを整理。
 - **2026-12-03** [12月1日・2日のCLI更新](docs/dev-methods/agent-updates-2026-12-03.md)を掲載。Claude Code のフォルダ別レビュー基準、Codex の実行前チェック、Copilot の子プロセス制限と作業先変更を解説。
 
 <!--
@@ -165,6 +166,7 @@
 | **[オントロジー](docs/dev-methods/ontology.md)** | 本ガイド | — | CLI / Cloud | 業務の意味（語彙・関係・規則）を定義してエージェントに渡す方法と実装例 |
 | **[エージェントの記憶基盤](docs/dev-methods/agent-memory.md)** | 本ガイド | — | CLI / Cloud | GBrain・Mem0・Graphiti / Zep・Letta・RAG アプリの比較、複数エージェントからの使い方、用途別の選び方 |
 | **[Skill / Plugin のセキュリティ](docs/dev-methods/skill-security.md)** | 本ガイド | — | IDE / CLI | 導入前の確認手順、第三者監査の実態、組織での許可範囲の限定 |
+| **[エージェントの統制ポリシーを公開する前に確かめること](docs/dev-methods/agent-policy-rollout.md)** | 本ガイド | — | IDE / CLI / Cloud | Kiro Governance Language を例に、強制する場所、規則を足したときの既定の拒否、届くタイミング、変更の記録と適用の確認、Copilot・Claude Code との比較 |
 | **[エージェントに外部操作を与える手段の選び方](docs/dev-methods/tool-selection.md)** | 本ガイド | — | CLI / IDE / Cloud | API・connector・MCP・CLI・Computer Use の選び方、fallback の昇格条件、承認境界 |
 | **[MCP と A2A — 役割の違いと併用方法](docs/dev-methods/agent-protocols.md)** | 本ガイド | — | CLI / IDE / Cloud | 両プロトコルの中核概念比較、併用構成例、A2A の導入判断 |
 | **[MCP ツールの契約設計](docs/dev-methods/mcp-tool-contracts.md)** | 本ガイド | — | CLI / IDE / Cloud | Tool の入出力スキーマ、副作用、再試行、エラー、承認と認可、検証手順 |
