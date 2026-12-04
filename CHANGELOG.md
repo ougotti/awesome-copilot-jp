@@ -5,6 +5,8 @@
 2026-12
 -------
 
+- **2026-12-03** [エージェントの統制ポリシーを公開する前に確かめること](docs/dev-methods/agent-policy-rollout.md)を追加。Kiro Enterprise Management / Kiro Governance Language（2026-11-30 GA）を例に、強制する場所（サービス・クライアント・sandbox・Crew）、統制しない項目に規則を足すと全員が既定で拒否になる点、5 分ごとの同期、変更者の記録、Copilot・Claude Code の managed settings との違いを整理した。[Skill / Plugin のセキュリティ](docs/dev-methods/skill-security.md)と[ハーネス](docs/dev-methods/harness.md)から誘導した。
+
 - **2026-12-03** [12月1日・2日のCLI更新](docs/dev-methods/agent-updates-2026-12-03.md)を追加。Copilot CLI 1.0.118 / 1.0.119、Claude Code 2.1.334、Codex CLI 0.173.0 の正式リリースを日本時間の公開日で整理した。
 
 - **2026-12-02** [Claude Managed Agents をどこで動かすか](docs/dev-methods/managed-agents-hosting.md)を追加。
