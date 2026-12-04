@@ -24,7 +24,6 @@
 - **2026-12-02** [Claude Managed Agents をどこで動かすか](docs/dev-methods/managed-agents-hosting.md)を追加。12-01 の Amazon Bedrock 版（preview）と self-hosted 版（private beta）を受けて、運営・請求・記録の置き場所・ID・使えない機能を比較。
 - **2026-12-01** [Codex Cloud](docs/codex/cloud.md) の GitLab.com 対応、[OpenCode 2 の導入](docs/dev-methods/coding-agents.md)、[MCP Events](docs/dev-methods/mcp-events.md) の接続方式などを再確認し、19ページを更新。
 - **2026-11-30** [Claude Code がつながらないときの切り分け](docs/claude-code/connection-diagnostics.md)を追加。対象は11月23日・25日（UTC）公開の CLI 更新。
-- **2026-11-28** [Copilot Agents 一覧](docs/copilot/agents.md)を226件に更新。GEM Designer の削除と AI Team の3件の移行先を掲載。
 
 **→ すべての更新は [更新履歴（CHANGELOG）](CHANGELOG.md) を参照**
 
