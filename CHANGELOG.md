@@ -9,6 +9,11 @@
 
 - **2026-12-03** [12月1日・2日のCLI更新](docs/dev-methods/agent-updates-2026-12-03.md)を追加。Copilot CLI 1.0.118 / 1.0.119、Claude Code 2.1.334、Codex CLI 0.173.0 の正式リリースを日本時間の公開日で整理した。
 
+- **2026-12-02** [Claude Managed Agents をどこで動かすか](docs/dev-methods/managed-agents-hosting.md)を追加。
+  - 2026-12-01 の Amazon Bedrock 版（AWS 運営・preview）と 2026-11-12 の self-hosted 版（private beta）を受けて、Claude API・Claude Platform on AWS を含む 4 つの置き場所の運営・請求・session の記録の置き場所・ZDR・認証・監査を比較した。
+  - Bedrock 版と self-hosted 版で使えない機能、preview 中は顧客の監査権がないこと、履歴は移せないことを、選ぶ前に決めることとして整理した。Hacker News の関連する議論は「コミュニティの見方」として分けた。
+  - [ハーネス](docs/dev-methods/harness.md#関連ドキュメント)・[ID・認可](docs/dev-methods/agent-identity.md#関連ドキュメント)から誘導した。Anthropic と AWS の公式資料は 2026-12-02 に確認した。実機・管理画面・API での検証は行っていない。
+
 - **2026-12-01** [#332](https://github.com/ougotti/awesome-copilot-jp/issues/332) の19ページを点検。Codex Cloud の GitLab.com・画面操作の条件、Daybreak Defense Factory の入口、OpenCode 2 の Windows 配布、Claude のファイル作成・公式スキルのライセンス、Copilot と Codex の Skill 導入手順、MCP Events の接続方式を更新した。旧カタログ・コマンド表には当時の対象日を残した。
 
 ## 2026-11

@@ -510,6 +510,7 @@ Codex CLI 0.162.0（Official / Stable、2026-10-08）は worktrees feature が�
 
 ## 関連ドキュメント
 
+- [Claude Managed Agents をどこで動かすか](managed-agents-hosting.md) — 同じ managed なハーネスを Anthropic・Amazon Bedrock・自社のどこで動かすかで、運営・請求・記録の置き場所・使える機能が変わる例
 - [ループエンジニアリング](loop-engineering.md) — ハーネスの 1 つ上の階。エージェントを目標へ向けて回す反復サイクルの設計
 - [Skills 最新動向](../trends.md) — 本ページの要約と、その他のテーマの動向
 - [オントロジー](ontology.md) — ハーネス越しにエージェントへ渡す「業務の意味」の定義

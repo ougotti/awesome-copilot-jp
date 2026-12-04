@@ -21,6 +21,7 @@
   書式は「- **YYYY-MM-DD** 変更内容（該当ページへのリンク）」です。
 -->
 
+- **2026-12-02** [Claude Managed Agents をどこで動かすか](docs/dev-methods/managed-agents-hosting.md)を追加。12-01 の Amazon Bedrock 版（preview）と self-hosted 版（private beta）を受けて、運営・請求・記録の置き場所・ID・使えない機能を比較。
 - **2026-12-01** [Codex Cloud](docs/codex/cloud.md) の GitLab.com 対応、[OpenCode 2 の導入](docs/dev-methods/coding-agents.md)、[MCP Events](docs/dev-methods/mcp-events.md) の接続方式などを再確認し、19ページを更新。
 - **2026-11-30** [Claude Code がつながらないときの切り分け](docs/claude-code/connection-diagnostics.md)を追加。対象は11月23日・25日（UTC）公開の CLI 更新。
 - **2026-11-28** [Copilot Agents 一覧](docs/copilot/agents.md)を226件に更新。GEM Designer の削除と AI Team の3件の移行先を掲載。
@@ -161,6 +162,7 @@
 | **[Hermes Agent](docs/dev-methods/hermes-agent.md)** | 本ガイド | — | CLI / Cloud / Chat UI | 常駐して Telegram などへ連絡してくる OSS エージェント。置き場所・モデルの選び方・「変化があったときだけ知らせる」cron・費用の構造・公開前の最低ライン |
 | **[チームで常設するエージェント](docs/dev-methods/team-automations.md)** | 本ガイド | — | Cloud | Copilot Automations の personal / shared（名義・課金・承認）、Agentic Workflows との選び方、trigger と入力の信頼、費用の上限の止まり方、自己改善の改善案の判断、Agent Merge |
 | **[エージェントの周辺ツールが終わるとき](docs/dev-methods/tool-exit-plan.md)** | 本ガイド | — | CLI / Cloud | Conductor の終了を例に、期限までの書き出し・Git での持ち出し・認証の片づけ、周辺ツールに預けているものの層、退出しやすいツールの選び方 |
+| **[Claude Managed Agents をどこで動かすか](docs/dev-methods/managed-agents-hosting.md)** | 本ガイド | — | Cloud | Claude API・Claude Platform on AWS・Amazon Bedrock・self-hosted の運営・請求・記録の置き場所・ID・使えない機能、選ぶ前に決めること |
 | **[ループエンジニアリング](docs/dev-methods/loop-engineering.md)** | 本ガイド | — | CLI / Cloud | エージェントを目標へ向けて回すループの設計・停止条件・落とし穴 |
 | **[作業中のエージェントへの指示の出し分け](docs/dev-methods/agent-commands.md)** | 本ガイド | — | CLI | 実行中の steer / queue、サイドチャット（`/btw`・`/side`・`/ask`）、`/goal` の完了条件の書き方と Claude Code・Codex・Copilot CLI の差分 |
 | **[オントロジー](docs/dev-methods/ontology.md)** | 本ガイド | — | CLI / Cloud | 業務の意味（語彙・関係・規則）を定義してエージェントに渡す方法と実装例 |

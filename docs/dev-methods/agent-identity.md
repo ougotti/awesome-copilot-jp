@@ -208,6 +208,7 @@ Claude apps gateway では [2.1.312](https://github.com/anthropics/claude-code/r
 - [チームで常設するエージェント](team-automations.md) — 作った人ではなく Copilot の名義で動き、リポジトリの所有者に課金される shared automation の例
 - [共有したダッシュボードは誰のアクセスで動くか](../business/shared-data-access.md) — 見る人ではなく作った人のアクセスで問い合わせが動く Claude Data の live sharing の例
 - [AI エージェントの実行基盤（ハーネス）](harness.md) — 認証・権限を引き受ける control plane の層
+- [Claude Managed Agents をどこで動かすか](managed-agents-hosting.md) — Bedrock 版は IAM role だけで呼べ、self-hosted 版は 3 種類の資格情報を持つなど、置き場所で ID の持ち方が変わる例
 - [Skill / Plugin のセキュリティ](skill-security.md) — 導入前の確認手順、MCP allowlists による組織統制
 - [エージェントに外部操作を与える手段の選び方](tool-selection.md) — 読み取り／入力／送信・購入・削除で分ける承認境界
 
