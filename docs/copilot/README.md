@@ -1,6 +1,6 @@
 # GitHub Copilot ガイド
 
-> **対象ツール**: GitHub Copilot ｜ **実行環境**: Chat UI（github.com / Mobile）／ IDE（VS Code 等）／ CLI ／ Cloud（cloud agent） ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-11-28
+> **対象ツール**: GitHub Copilot ｜ **実行環境**: Chat UI（github.com / Mobile）／ IDE（VS Code 等）／ CLI ／ Cloud（cloud agent） ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-05
 
 GitHub Copilot は GitHub が提供するコーディングアシスタントで、IDE 内のインライン補完・チャットが中心です。このページでは、Copilot のカスタマイズの種類と設定方法、クイックスタートを解説します。
 
@@ -993,7 +993,13 @@ JetBrains Gateway / リモート開発環境では、inline chat とその入口
 | **managed default model** | enterprise 管理者が、新しい会話の既定モデルを設定できる | 利用者が明示的に別のモデルを選ぶことはできる。モデルの利用可否の制限ではない |
 | 診断からの Fix | intention menu の Fix から inline chat を開き、修正を依頼できる（使えれば agent mode、なければ ask mode） | agent mode では編集が伴うため、通常の承認の設定が適用されることを確認する |
 
-**JetBrains IDE 2025.1 のサポートは終了**し、2025.2 以降が必要になりました。古い IDE を固定している環境では、plugin の更新が止まる点に注意してください。
+この発表時点で、JetBrains IDE 2025.1 のサポートは終了しました。現在の最低対応版は次節を参照してください。
+
+### JetBrains（2026-11-30）— 定期実行と組み込み MCP
+
+[GitHub の公式発表](https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/)では、Copilot for JetBrains に定期タスクの作成・実行が **Preview** として加わりました。同じ発表で、組み込みの JetBrains MCP サーバー連携は **JetBrains IDE 2026.1 以降で GA** になりました。
+
+Copilot plugin 自体のサポートは **JetBrains IDE 2025.3 以降**です。2025.2 は対象外となり、最低対応版の 2025.3 と、組み込み MCP 連携が GA の 2026.1 を混同しないでください。定期タスクを設定するときは、[GitHub 上で動く Copilot Automations](../dev-methods/team-automations.md)と同じ実行条件だと想定せず、使う環境で初回の実行を確認してください。
 
 ---
 
