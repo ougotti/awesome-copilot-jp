@@ -1,6 +1,6 @@
 # GitHub Copilot ガイド
 
-> **対象ツール**: GitHub Copilot ｜ **実行環境**: Chat UI（github.com / Mobile）／ IDE（VS Code 等）／ CLI ／ Cloud（cloud agent） ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-05
+> **対象ツール**: GitHub Copilot ｜ **実行環境**: Chat UI（github.com / Mobile）／ IDE（VS Code 等）／ CLI ／ Cloud（cloud agent） ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-06
 
 GitHub Copilot は GitHub が提供するコーディングアシスタントで、IDE 内のインライン補完・チャットが中心です。このページでは、Copilot のカスタマイズの種類と設定方法、クイックスタートを解説します。
 
@@ -8,6 +8,10 @@ GitHub Copilot は GitHub が提供するコーディングアシスタントで
 
 | ドキュメント | 内容 |
 |-------------|------|
+| **[PR 指標の読み方](pr-metrics.md)** | ユーザー別の PR 集計で、作成・レビュー・マージの分母を選ぶ。 |
+| **[CLI でのモデル比較](blind-evaluation.md)** | `--blind` で候補名を隠し、同一条件で修正案を採点する。 |
+| **[依存関係の検査](dependency-scans.md)** | Preview で検査できる範囲と、社内の承認が必要な場面を分ける。 |
+| **[SDK のサーバー間認証](sdk-server-auth.md)** | GitHub App の短期トークンで認証し、組織課金と停止方法を確認する。 |
 | **[Instructions 一覧](instructions.md)** | ファイルパターンに応じてコーディング規約を自動適用するルールファイルの詳細解説 |
 | **[Agents 一覧](agents.md)** | Copilot を特定ドメインの専門家ペルソナとして振る舞わせるエージェント定義の詳細解説 |
 | **[MCP サーバーの Skill を使う](../dev-methods/use-mcp-skills.md)** | VS Code の Copilot でサーバーが配る Skill を見つけ、読み込みを承認する。 |
@@ -1483,7 +1487,7 @@ Enterprise の方針は、管理を **organization に委任する**か、**ente
 
 ## 組織の認証と複数 context の管理（2026-10-27〜10-28）
 
-以下は **提供元: Official / 状態: Preview**（SDK authentication / Projects は Public preview）です。2026-11-07 に公式発表を確認しました。実機・管理画面での試験は未実施です。
+以下は **2026-11-07 確認時点の記録**（提供元: Official / 当時の状態: Preview）です。SDK のサーバー間認証は **2026-12-03 に GA** になりました。[現在の設定と課金の確認手順](sdk-server-auth.md)を参照してください。実機・管理画面での試験は未実施です。
 
 | 入口 | 使いどころと条件 |
 |---|---|
