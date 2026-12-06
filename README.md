@@ -10,6 +10,7 @@
 
 ## 🆕 最近の更新
 
+- **2026-12-06** Copilot の実践ガイドを4本追加。[PR 指標の読み方](docs/copilot/pr-metrics.md)、[CLI でのモデル比較](docs/copilot/blind-evaluation.md)、[依存関係の検査](docs/copilot/dependency-scans.md)、[SDK のサーバー間認証](docs/copilot/sdk-server-auth.md)。
 - **2026-12-05** [11月28日〜12月5日の最新動向](docs/dev-methods/agent-updates-2026-12-05.md)を掲載。Claude Code の組織フックと MCP 登録先、Codex の非対話承認、Copilot for JetBrains の定期実行を整理。
 - **2026-12-03** [エージェントの統制ポリシーを公開する前に確かめること](docs/dev-methods/agent-policy-rollout.md)を追加。11月30日に一般提供になった Kiro Governance Language を例に、規則を1行足すと既定が拒否に変わる点や、Copilot・Claude Code との違いを整理。
 - **2026-12-03** [12月1日・2日のCLI更新](docs/dev-methods/agent-updates-2026-12-03.md)を掲載。Claude Code のフォルダ別レビュー基準、Codex の実行前チェック、Copilot の子プロセス制限と作業先変更を解説。
@@ -23,7 +24,6 @@
 -->
 
 - **2026-12-02** [Claude Managed Agents をどこで動かすか](docs/dev-methods/managed-agents-hosting.md)を追加。12-01 の Amazon Bedrock 版（preview）と self-hosted 版（private beta）を受けて、運営・請求・記録の置き場所・ID・使えない機能を比較。
-- **2026-12-01** [Codex Cloud](docs/codex/cloud.md) の GitLab.com 対応、[OpenCode 2 の導入](docs/dev-methods/coding-agents.md)、[MCP Events](docs/dev-methods/mcp-events.md) の接続方式などを再確認し、19ページを更新。
 
 **→ すべての更新は [更新履歴（CHANGELOG）](CHANGELOG.md) を参照**
 
