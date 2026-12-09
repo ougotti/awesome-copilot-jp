@@ -1554,6 +1554,7 @@ Copilot Business / Enterprise で、有料 Copilot ライセンスを持つメ�
 
 ## 関連ドキュメント
 
+- [使っているモデルが廃止されるとき](../dev-methods/model-retirement.md) — 12 月の廃止（12-14 の 6 モデル・12-18 の MAI-Code-1.1-Flash）と、custom agent・CI に書いたモデル名の探し方
 - [VS Code エディタウィンドウでの複数ルート運用](multi-root.md) — 複数フォルダを横断するエージェントセッションの設定と制約（Experimental）
 - ツール横断の開発手法: [superpowers](../dev-methods/superpowers.md) / [mattpocock/skills](../dev-methods/mattpocock-skills.md) / [AI-DLC ワークフロー](../dev-methods/aidlc-workflows.md) — GitHub Copilot（CLI・コーディングエージェント）にも対応した開発プロセス改善スキル
 - [ツール間の用語対照表](../../README.md#ツール間の用語対照表) — 「Skills」「Agents」がツールごとに何を指すかの整理
