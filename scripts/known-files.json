@@ -99,6 +99,7 @@
     "kubernetes-deployment-best-practices.instructions.md",
     "kubernetes-manifests.instructions.md",
     "langchain-python.instructions.md",
+    "legal-review-triggers.instructions.md",
     "localization.instructions.md",
     "lwc.instructions.md",
     "makefile.instructions.md",
