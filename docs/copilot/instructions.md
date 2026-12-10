@@ -1,8 +1,8 @@
 # Instructions 一覧と活用ガイド
 
-> **対象ツール**: GitHub Copilot ｜ **実行環境**: IDE（VS Code 等）／ CLI ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-11-17
+> **対象ツール**: GitHub Copilot ｜ **実行環境**: IDE（VS Code 等）／ CLI ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-10
 
-> [github/awesome-copilot](https://github.com/github/awesome-copilot) で公開されている **195 個の Instructions** を日本語で解説します。
+> [github/awesome-copilot](https://github.com/github/awesome-copilot) で公開されている **196 個の Instructions** を日本語で解説します。
 >
 > **2026-10-16 の点検**: upstream で統合・削除された `powershell-pester-5`（→ `powershell-pester-6`）と Java の移行 3 件（→ `java-upgrade`）を差し替え、掲載が漏れていた `ansible` を追加しました。
 
@@ -531,6 +531,13 @@ applyTo: "**/*.py"
 | [`update-code-from-shorthand.instructions.md`](https://github.com/github/awesome-copilot/blob/main/instructions/update-code-from-shorthand.instructions.md) | 短縮形からコード更新 | コード生成 |
 | [`update-docs-on-code-change.instructions.md`](https://github.com/github/awesome-copilot/blob/main/instructions/update-docs-on-code-change.instructions.md) | コード変更時のドキュメント更新 | ドキュメント同期 |
 | [`localization.instructions.md`](https://github.com/github/awesome-copilot/blob/main/instructions/localization.instructions.md) | ローカライゼーション | 多言語対応 |
+| [`legal-review-triggers.instructions.md`](https://github.com/github/awesome-copilot/blob/main/instructions/legal-review-triggers.instructions.md) | 法務レビューの候補となる変更を検出する指示。 | AI 提供元の切り替え、エージェントの操作権限、機微データの利用、未成年者の利用、トラッキング、課金などを変更するとき。 |
+
+#### 法務レビューが必要になり得る変更の確認
+
+`legal-review-triggers.instructions.md` は `applyTo: '**'` で全ファイルを対象にします。該当する変更があればその部分の作業を保留し、該当条件と理由を開発者に伝え、弁護士への相談を促して開発者の判断を待つよう Copilot に指示します。
+
+個別の条件に当てはまらない場合も、新しい種類の情報を収集するか、情報を新しい目的で使うか、ユーザーに代わって新しい種類の操作を行うかを確認します。
 
 ---
 
@@ -575,7 +582,7 @@ applyTo: "**/*.py"
 
 ## まとめ
 
-Instructions は **195 ファイル** あり、以下のカテゴリに分類されます：
+Instructions は **196 ファイル** あり、以下のカテゴリに分類されます：
 
 | カテゴリ | ファイル数 | 主な内容 |
 |---------|----------|---------|
