@@ -1,6 +1,6 @@
 # GitHub Copilot ガイド
 
-> **対象ツール**: GitHub Copilot ｜ **実行環境**: Chat UI（github.com / Mobile）／ IDE（VS Code 等）／ CLI ／ Cloud（cloud agent） ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-06
+> **対象ツール**: GitHub Copilot ｜ **実行環境**: Chat UI（github.com / Mobile）／ IDE（VS Code 等）／ CLI ／ Cloud（cloud agent） ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-11
 
 GitHub Copilot は GitHub が提供するコーディングアシスタントで、IDE 内のインライン補完・チャットが中心です。このページでは、Copilot のカスタマイズの種類と設定方法、クイックスタートを解説します。
 
@@ -8,6 +8,7 @@ GitHub Copilot は GitHub が提供するコーディングアシスタントで
 
 | ドキュメント | 内容 |
 |-------------|------|
+| **[Copilot CLI のツール呼び出しと PR 調査](programmatic-tool-calling.md)** | 同じ PR のチェック結果を使い、programmatic tool calling のオン・オフを比較する。 |
 | **[PR 指標の読み方](pr-metrics.md)** | ユーザー別の PR 集計で、作成・レビュー・マージの分母を選ぶ。 |
 | **[CLI でのモデル比較](blind-evaluation.md)** | `--blind` で候補名を隠し、同一条件で修正案を採点する。 |
 | **[依存関係の検査](dependency-scans.md)** | Preview で検査できる範囲と、社内の承認が必要な場面を分ける。 |
