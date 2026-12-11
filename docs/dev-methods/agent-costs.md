@@ -104,6 +104,7 @@ Codex は ChatGPT のプランに含まれ、**ChatGPT Work などと共通の�
 - [マルチエージェントを使う境界線](multi-agent.md) — 分けると文脈の数だけ費用がかかる
 - [ループエンジニアリング](loop-engineering.md) — 停止条件に費用の上限を入れる
 - [Hermes Agent](hermes-agent.md#7-費用の構造) — 自分で動かす常駐エージェントの費用の内訳
+- [使っているモデルが廃止されるとき](model-retirement.md) — 代替モデルへ移るときに費用と評価を確かめる
 
 ## 参考リンク
 

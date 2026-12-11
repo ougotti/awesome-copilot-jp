@@ -11,10 +11,10 @@
 ## 🆕 最近の更新
 
 - **2026-12-10** [法務レビューが必要になり得る変更の確認](docs/copilot/instructions.md#法務レビューが必要になり得る変更の確認)を Instructions 一覧に追加。
+- **2026-12-09** [使っているモデルが廃止されるとき](docs/dev-methods/model-retirement.md)を追加。12月11日・14日・18日の廃止を例に、モデル名を書いている場所の探し方、提供元ごとの告知期間、版を固定するか alias に任せるかを整理。
 - **2026-12-06** Copilot の実践ガイドを4本追加。[PR 指標の読み方](docs/copilot/pr-metrics.md)、[CLI でのモデル比較](docs/copilot/blind-evaluation.md)、[依存関係の検査](docs/copilot/dependency-scans.md)、[SDK のサーバー間認証](docs/copilot/sdk-server-auth.md)。
 - **2026-12-05** [11月28日〜12月5日の最新動向](docs/dev-methods/agent-updates-2026-12-05.md)を掲載。Claude Code の組織フックと MCP 登録先、Codex の非対話承認、Copilot for JetBrains の定期実行を整理。
 - **2026-12-03** [エージェントの統制ポリシーを公開する前に確かめること](docs/dev-methods/agent-policy-rollout.md)を追加。11月30日に一般提供になった Kiro Governance Language を例に、規則を1行足すと既定が拒否に変わる点や、Copilot・Claude Code との違いを整理。
-- **2026-12-03** [12月1日・2日のCLI更新](docs/dev-methods/agent-updates-2026-12-03.md)を掲載。Claude Code のフォルダ別レビュー基準、Codex の実行前チェック、Copilot の子プロセス制限と作業先変更を解説。
 
 <!--
   メンテナ向けの注記
@@ -161,6 +161,7 @@
 | **[チームで常設するエージェント](docs/dev-methods/team-automations.md)** | 本ガイド | — | Cloud | Copilot Automations の personal / shared（名義・課金・承認）、Agentic Workflows との選び方、trigger と入力の信頼、費用の上限の止まり方、自己改善の改善案の判断、Agent Merge |
 | **[エージェントの周辺ツールが終わるとき](docs/dev-methods/tool-exit-plan.md)** | 本ガイド | — | CLI / Cloud | Conductor の終了を例に、期限までの書き出し・Git での持ち出し・認証の片づけ、周辺ツールに預けているものの層、退出しやすいツールの選び方 |
 | **[Claude Managed Agents をどこで動かすか](docs/dev-methods/managed-agents-hosting.md)** | 本ガイド | — | Cloud | Claude API・Claude Platform on AWS・Amazon Bedrock・self-hosted の運営・請求・記録の置き場所・ID・使えない機能、選ぶ前に決めること |
+| **[使っているモデルが廃止されるとき](docs/dev-methods/model-retirement.md)** | 本ガイド | — | IDE / CLI / Cloud | Copilot・Claude・OpenAI の廃止の告知期間、custom agent・設定・CI に書いたモデル名の探し方、版の固定と alias の使い分け、代替モデルで確かめること |
 | **[ループエンジニアリング](docs/dev-methods/loop-engineering.md)** | 本ガイド | — | CLI / Cloud | エージェントを目標へ向けて回すループの設計・停止条件・落とし穴 |
 | **[作業中のエージェントへの指示の出し分け](docs/dev-methods/agent-commands.md)** | 本ガイド | — | CLI | 実行中の steer / queue、サイドチャット（`/btw`・`/side`・`/ask`）、`/goal` の完了条件の書き方と Claude Code・Codex・Copilot CLI の差分 |
 | **[オントロジー](docs/dev-methods/ontology.md)** | 本ガイド | — | CLI / Cloud | 業務の意味（語彙・関係・規則）を定義してエージェントに渡す方法と実装例 |

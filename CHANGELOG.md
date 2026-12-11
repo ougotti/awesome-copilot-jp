@@ -7,6 +7,11 @@
 
 - **2026-12-10** [Instructions 一覧](docs/copilot/instructions.md#法務レビューが必要になり得る変更の確認)に法務レビューの候補を検出する指示を追加し、追跡リストと掲載件数を196件に更新した（[#340](https://github.com/ougotti/awesome-copilot-jp/issues/340)）。
 
+- **2026-12-09** [使っているモデルが廃止されるとき](docs/dev-methods/model-retirement.md)を追加。
+  - OpenAI API の 12-11 の shutdown、Copilot の 12-14（6 モデル）と 12-18（MAI-Code-1.1-Flash）の廃止、11-30 の Claude Opus 4.8 (fast) の同日廃止を一覧にした。
+  - Anthropic（60 日前）・OpenAI（GA は 6 か月前）・Copilot（12 月の例は約 1 か月前）の告知期間の違い、custom agent の `model:`・Claude Code と Codex の設定・CI に書いたモデル名の探し方、版の固定と alias の使い分け、代替モデルで確かめることを整理した。OpenAI と SpaceX の Grok Build（旧 Cursor）をめぐる提供契約の経緯にも触れた。
+  - [Copilot ガイドのモデルの廃止](docs/copilot/README.md#関連ドキュメント)・[エージェントの費用管理](docs/dev-methods/agent-costs.md#関連ドキュメント)から誘導した。各社の公式資料は 2026-12-09 に確認した。実機・管理画面での検証は行っていない。
+
 - **2026-12-06** Copilot の実践ガイドを4本追加。[PR 指標の読み方](docs/copilot/pr-metrics.md)、[CLI でのモデル比較](docs/copilot/blind-evaluation.md)、[依存関係の検査](docs/copilot/dependency-scans.md)、[SDK のサーバー間認証](docs/copilot/sdk-server-auth.md)。 12月3日・4日の公式発表を基に、10月の SDK 認証の Preview 表記に GA への案内を追記。
 
 - **2026-12-05** [11月28日〜12月5日の最新動向](docs/dev-methods/agent-updates-2026-12-05.md)を追加。Claude Code の組織フック・MCP コネクタと Plugin、Codex CLI の非対話承認と署名検証、Copilot for JetBrains の定期実行と MCP の対応条件を掲載した（[#337](https://github.com/ougotti/awesome-copilot-jp/issues/337)）。
