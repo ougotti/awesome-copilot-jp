@@ -71,7 +71,7 @@
 リポジトリの中は、廃止されるモデルの名前で検索します。PowerShell で実行します。
 
 ```powershell
-git grep -n -i -E "fable[- ]?5([^.]|$)|haiku[- ]?4[.-]5|gemini[- ]?3\.8[- ]?flash|gemini[- ]?4[- ]?argon|grok[- ]?4\.6|kimi[- ]?k3|mai-code-1\.1|gpt-5([^.]|$)|(^|[^a-z0-9])o3(-pro)?([^a-z0-9.]|$)"
+git grep -n -i -E 'fable[- ]?5([^.]|$)|haiku[- ]?4[.-]5|gemini[- ]?3\.8[- ]?flash|gemini[- ]?4[- ]?argon|grok[- ]?4\.6|kimi[- ]?k3|mai-code-1\.1|gpt-5([^.]|$)|(^|[^a-z0-9])o3(-pro)?([^a-z0-9.]|$)'
 ```
 
 - **表記の揺れ**に注意します。同じモデルが `claude-haiku-4-5`・`Claude Haiku 4.5`・`haiku-4.5` のように書かれていることがあります。上の正規表現は例で、すべての書き方を拾える保証はありません。
