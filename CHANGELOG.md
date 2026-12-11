@@ -5,6 +5,8 @@
 2026-12
 -------
 
+- **2026-12-10** [Instructions 一覧](docs/copilot/instructions.md#法務レビューが必要になり得る変更の確認)に法務レビューの候補を検出する指示を追加し、追跡リストと掲載件数を196件に更新した（[#340](https://github.com/ougotti/awesome-copilot-jp/issues/340)）。
+
 - **2026-12-09** [使っているモデルが廃止されるとき](docs/dev-methods/model-retirement.md)を追加。
   - OpenAI API の 12-11 の shutdown、Copilot の 12-14（6 モデル）と 12-18（MAI-Code-1.1-Flash）の廃止、11-30 の Claude Opus 4.8 (fast) の同日廃止を一覧にした。
   - Anthropic（60 日前）・OpenAI（GA は 6 か月前）・Copilot（12 月の例は約 1 か月前）の告知期間の違い、custom agent の `model:`・Claude Code と Codex の設定・CI に書いたモデル名の探し方、版の固定と alias の使い分け、代替モデルで確かめることを整理した。OpenAI と SpaceX の Grok Build（旧 Cursor）をめぐる提供契約の経緯にも触れた。

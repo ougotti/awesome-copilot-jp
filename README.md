@@ -10,11 +10,11 @@
 
 ## 🆕 最近の更新
 
+- **2026-12-10** [法務レビューが必要になり得る変更の確認](docs/copilot/instructions.md#法務レビューが必要になり得る変更の確認)を Instructions 一覧に追加。
 - **2026-12-09** [使っているモデルが廃止されるとき](docs/dev-methods/model-retirement.md)を追加。12月11日・14日・18日の廃止を例に、モデル名を書いている場所の探し方、提供元ごとの告知期間、版を固定するか alias に任せるかを整理。
 - **2026-12-06** Copilot の実践ガイドを4本追加。[PR 指標の読み方](docs/copilot/pr-metrics.md)、[CLI でのモデル比較](docs/copilot/blind-evaluation.md)、[依存関係の検査](docs/copilot/dependency-scans.md)、[SDK のサーバー間認証](docs/copilot/sdk-server-auth.md)。
 - **2026-12-05** [11月28日〜12月5日の最新動向](docs/dev-methods/agent-updates-2026-12-05.md)を掲載。Claude Code の組織フックと MCP 登録先、Codex の非対話承認、Copilot for JetBrains の定期実行を整理。
 - **2026-12-03** [エージェントの統制ポリシーを公開する前に確かめること](docs/dev-methods/agent-policy-rollout.md)を追加。11月30日に一般提供になった Kiro Governance Language を例に、規則を1行足すと既定が拒否に変わる点や、Copilot・Claude Code との違いを整理。
-- **2026-12-03** [12月1日・2日のCLI更新](docs/dev-methods/agent-updates-2026-12-03.md)を掲載。Claude Code のフォルダ別レビュー基準、Codex の実行前チェック、Copilot の子プロセス制限と作業先変更を解説。
 
 <!--
   メンテナ向けの注記
@@ -114,7 +114,7 @@
 
 | ドキュメント | 提供元 | 状態 | 環境 | 内容 | 件数 |
 |-------------|-------|------|------|------|------|
-| **[Instructions 一覧](docs/copilot/instructions.md)** | Official | GA | IDE | ファイルパターン別に規約を自動適用するルール | 195 件 |
+| **[Instructions 一覧](docs/copilot/instructions.md)** | Official | GA | IDE | ファイルパターン別に規約を自動適用するルール | 196 件 |
 | **[Agents 一覧](docs/copilot/agents.md)** | Official | GA | IDE | 特定ドメインの専門家ペルソナ定義 | 226 件 |
 | **[Prompts / Skills 一覧](docs/copilot/prompts.md)** | Official | GA | IDE / CLI | `/` から呼ぶタスクテンプレートと Skills | 128 件 |
 | **[Plugins](docs/copilot/plugins.md)** | Official | GA | CLI / IDE | 拡張一式をまとめて配布する単位と Marketplace | — |

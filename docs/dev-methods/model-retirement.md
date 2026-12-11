@@ -28,7 +28,7 @@
 | Grok 4.6 | Grok 4.7 |
 | Kimi K3 | **未定**（告知時点で代替なし） |
 
-- **Claude Haiku 4.5 は、年額プランの個人の契約者には残ります。** 月額の個人契約の扱いは告知に書かれていません。
+- **Claude Haiku 4.5 は、年額プランの個人の契約者には残ります。** 告知で例外の対象として明記されているのは個人の年額契約です。
 - Copilot Business / Enterprise では、global default の model enablement が有効で、管理者が個別に無効にしていなければ、代替モデルが自動で有効になります。管理者側の確認は [Copilot ガイドの「管理者が確認すること」](../copilot/README.md#管理者が確認すること)にまとめています。
 - 告知は、期日までに**ワークフローと連携を対応モデルに更新する**よう求めています。custom agent や CLI の指定をどう直すかの説明はありません。
 - 2026-12-09 時点で、Copilot の [Supported AI models](https://docs.github.com/en/copilot/reference/ai-models/supported-models) の表には、まだ 6 つのモデルが載っていました。廃止の日付は changelog で確かめてください。
