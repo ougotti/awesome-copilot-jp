@@ -1,10 +1,14 @@
 # Agent Skills・MCP・GUI 自動化の最新動向
 
-> **対象ツール**: ツール横断 ｜ **実行環境**: IDE / CLI / Cloud / Chat UI ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-06
+> **対象ツール**: ツール横断 ｜ **実行環境**: IDE / CLI / Cloud / Chat UI ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-11
 
 > 新着記事には掲載日と取り上げた製品の公開日を記載します。過去の週次更新は、それぞれの対象期間に確認した提供状況を記録しています。
 
 ## 新着記事
+
+**2026-12-11 掲載**　[Copilot CLI のツール呼び出しと PR 調査](copilot/programmatic-tool-calling.md)。2026-12-10 発表の Public Preview を取り上げ、CI の判定を直接集計した結果と、オン・オフの比較手順を掲載しました。
+
+### 以前の掲載記事
 
 **2026-12-06 掲載**　GitHub Copilot の実践ガイド。括弧内は公式発表日です。
 
@@ -12,8 +16,6 @@
 - [モデル名を伏せて Copilot CLI の出力を比べる](copilot/blind-evaluation.md)（12月3日 UTC）— `--blind` で候補名を隠し、同一条件で修正案を採点する。
 - [Copilot のレビューで OSS ライセンス違反を見つけられるか](copilot/dependency-scans.md)（12月3日）— Preview で検査できる範囲と、社内の承認が必要な場面を分ける。
 - [個人のログインに依存せず Copilot SDK を動かす](copilot/sdk-server-auth.md)（12月3日）— GitHub App の短期トークンで認証し、組織課金と停止方法を確認する。
-
-### 以前の掲載記事
 
 **2026-12-05 掲載**　[11月28日〜12月5日の更新 — エージェントの接続先と承認](dev-methods/agent-updates-2026-12-05.md)。Claude Code の組織フックと MCP、Codex の非対話承認、JetBrains の定期実行と MCP の対応条件をまとめました。
 
