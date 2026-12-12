@@ -10,11 +10,11 @@
 
 ## 🆕 最近の更新
 
+- **2026-12-12** [12月5日〜12月12日の最新動向](docs/dev-methods/agent-updates-2026-12-12.md)を掲載。Codex CLI の Cloud 実行・プラグインフック、Claude Code の組織設定、VS Code の複数ルートを整理。
 - **2026-12-11** [Copilot CLI のツール呼び出しと PR 調査](docs/copilot/programmatic-tool-calling.md)を追加。12月10日公開の Preview を題材に、10件の PR の CI 判定、所要時間、モデル呼び出し回数を比較する手順を掲載。
 - **2026-12-10** [法務レビューが必要になり得る変更の確認](docs/copilot/instructions.md#法務レビューが必要になり得る変更の確認)を Instructions 一覧に追加。
 - **2026-12-09** [使っているモデルが廃止されるとき](docs/dev-methods/model-retirement.md)を追加。12月11日・14日・18日の廃止を例に、モデル名を書いている場所の探し方、提供元ごとの告知期間、版を固定するか alias に任せるかを整理。
 - **2026-12-06** Copilot の実践ガイドを4本追加。[PR 指標の読み方](docs/copilot/pr-metrics.md)、[CLI でのモデル比較](docs/copilot/blind-evaluation.md)、[依存関係の検査](docs/copilot/dependency-scans.md)、[SDK のサーバー間認証](docs/copilot/sdk-server-auth.md)。
-- **2026-12-05** [11月28日〜12月5日の最新動向](docs/dev-methods/agent-updates-2026-12-05.md)を掲載。Claude Code の組織フックと MCP 登録先、Codex の非対話承認、Copilot for JetBrains の定期実行を整理。
 
 <!--
   メンテナ向けの注記

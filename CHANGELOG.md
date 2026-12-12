@@ -5,6 +5,8 @@
 2026-12
 -------
 
+- **2026-12-12** [12月5日〜12月12日の最新動向](docs/dev-methods/agent-updates-2026-12-12.md)を追加。Codex CLI の Cloud 実行と Plugin フック、Claude Code の組織設定の適用、VS Code の Agents window での複数ルートを掲載した（[#344](https://github.com/ougotti/awesome-copilot-jp/issues/344)）。
+
 - **2026-12-11** [Copilot CLI のツール呼び出しと PR 調査](docs/copilot/programmatic-tool-calling.md)を追加。12月10日公開の Preview を題材に、10件の PR の CI 判定、所要時間、モデル呼び出し回数を比較する手順を掲載。
 
 - **2026-12-10** [Instructions 一覧](docs/copilot/instructions.md#法務レビューが必要になり得る変更の確認)に法務レビューの候補を検出する指示を追加し、追跡リストと掲載件数を196件に更新した（[#340](https://github.com/ougotti/awesome-copilot-jp/issues/340)）。
