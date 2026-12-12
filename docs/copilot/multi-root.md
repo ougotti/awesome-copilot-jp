@@ -1,8 +1,14 @@
 # VS Code エディタウィンドウでの複数ルート運用（Experimental）
 
-> **対象ツール**: VS Code 上の GitHub Copilot / Claude ｜ **実行環境**: IDE（VS Code） ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-01
+> **対象ツール**: VS Code 上の GitHub Copilot / Claude ｜ **実行環境**: IDE（VS Code） ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-12
 
 > VS Code 1.136（2026-09-02 公開）で、**エディタウィンドウの Chat view** にある Copilot / Claude のエージェントセッションが、multi-root workspace（複数フォルダを 1 つのワークスペースにまとめる構成）を **Experimental** としてサポートしました。複数リポジトリを横断して扱う際に、設定・適用範囲・hooks の読み込み元をどう判断するかをまとめます。
+
+## Agents window で複数ルートを使う（VS Code 1.150）
+
+Microsoft の [VS Code 1.150 リリースノート](https://code.visualstudio.com/updates/v1_150#_multi-root-workspace-support-experimental)（2026-12-09、Official / Experimental）では、**Agents window のローカルセッション**でも複数フォルダ・Git リポジトリを扱えるようになりました。セッションにフォルダを追加するだけなら設定は不要です。名前を付けて再利用するワークスペースには `sessions.workspaces.enabled` を使います。
+
+リモートホスト・Dev Containers・Cloud セッションは対象外です。`AGENTS.md` や `.github/copilot-instructions.md` などのカスタム指示はワークスペースの**既定フォルダからのみ**読み込まれ、差分や worktree は Git リポジトリごとに扱えます。この仕様を、以下のエディタウィンドウの Chat view における Hooks の読み込み規則と混同しないでください。
 
 ---
 
@@ -25,7 +31,7 @@
 | 項目 | 内容 |
 |------|------|
 | 提供元・状態 | Official（Microsoft）／**Experimental**（2026-09-02 公開、VS Code 1.136） |
-| 対象 | **エディタウィンドウの Chat view** にある Copilot / Claude のエージェントセッション。**Agents window は対象外**です（同じ挙動だと一般化しないでください。Agents window の複数フォルダの session は [VS Code 1.140 の別機能](#agents-window-の複数フォルダの-session-は別機能vs-code-1140)） |
+| 対象 | **エディタウィンドウの Chat view** にある Copilot / Claude のエージェントセッション。ここに記載した 1.136 の設定は **Agents window** には当てはまりません。 |
 | 設定 | `chat.agentHost.copilotAgent.multiRootEnabled` / `chat.agentHost.claudeAgent.multiRootEnabled` を settings.json、または VS Code の設定画面（Settings UI）で有効化する |
 
 > 前提となる拡張機能・認証の詳細は公式ページに明示的な記載がありません。導入前に手元の VS Code バージョンで [公式ページ](https://code.visualstudio.com/updates/v1_136#_multi-root-workspaces-in-editor-window-experimental) を確認してください。

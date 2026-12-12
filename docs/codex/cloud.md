@@ -1,6 +1,6 @@
 # Codex Cloud — 開発環境を再利用し、結果をレビューする
 
-> **対象ツール**: Codex Cloud・Daybreak Defense Factory（OpenAI） ｜ **実行環境**: Chat UI / Cloud ｜ **対象読者**: エンジニア・組織の導入担当 ｜ **最終更新**: 2026-12-01
+> **対象ツール**: Codex Cloud・Daybreak Defense Factory（OpenAI） ｜ **実行環境**: Chat UI / CLI / Cloud ｜ **対象読者**: エンジニア・組織の導入担当 ｜ **最終更新**: 2026-12-12
 
 端末を閉じた後もコードの調査・修正・テストを進めたいときは、Codex Cloud でタスクを始めます。環境選択に Default environment が表示されればすぐに開始でき、依存関係や接続設定を繰り返し使う場合は専用の環境を作成・公開します。環境にはリポジトリ、依存関係、ツール、アクセス設定をまとめ、各タスクは独立した作業領域で動きます。完了後は差分とテスト結果を確認して、コミットやPR作成へ進みます。
 
@@ -28,6 +28,12 @@
 6. **Start a new task** で目的を伝えます。結果の差分・テスト・残る課題を確認してから、コミットやPR作成へ進みます。
 
 既存の公開済み環境を使う場合は、環境を選んでタスクを始めます。モバイルからも利用できますが、環境の作成・公開はWebまたはdesktop appで済ませます。同じタスクを開けば作業を継続し、新しいタスクを作れば公開済みの環境から別の作業を始めます。詳しくは[Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)を参照してください。
+
+### CLI から Cloud タスクを実行する
+
+OpenAI の [Codex CLI 0.175.0 正式版](https://github.com/openai/codex/releases/tag/rust-v0.175.0)（2026-12-09 UTC）で、`codex exec --cloud` が非対話実行に対応しました。保存済みの ChatGPT 認証を使い、`--cloud-env` で保存済み環境を指定するか、作業ディレクトリの GitHub origin からプロジェクトを推定します。既存の Cloud スレッドは UUID で再開でき、`--json` でイベントを JSON Lines として受け取れます。
+
+旧 `codex cloud` と `codex apply` は削除されました。Cloud タスクをスクリプトで起動する場合は `codex exec --cloud` を使いますが、旧 `codex apply` のようにローカルへ差分を適用する操作の置き換えではありません。承認や追加の入力が必要になると CLI はエラー終了するため、スクリプトは終了コードを確認してください。[OpenAI の実装と試験条件](https://github.com/openai/codex/pull/65586)
 
 ## 3. Save・Publish・Republishで何が変わるか
 
