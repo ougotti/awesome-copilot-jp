@@ -1,10 +1,10 @@
 # 使っているモデルが廃止されるとき — 固定したモデル名の棚卸しと置き換え
 
-> **対象ツール**: ツール横断（GitHub Copilot・Claude Code・Codex・Claude API・OpenAI API） ｜ **実行環境**: IDE / CLI / Cloud ｜ **対象読者**: エージェントや自動化でモデル名を指定している開発者・モデルの許可範囲を管理する管理者 ｜ **最終更新**: 2026-12-09
+> **対象ツール**: ツール横断（GitHub Copilot・Claude Code・Codex・Claude API・OpenAI API） ｜ **実行環境**: IDE / CLI / Cloud ｜ **対象読者**: エージェントや自動化でモデル名を指定している開発者・モデルの許可範囲を管理する管理者 ｜ **最終更新**: 2026-12-12
 
-> 2026 年 12 月は、モデルの廃止が続きます。OpenAI API では 12-11 に GPT-5 系などが止まります。GitHub Copilot では 12-14 に 6 つのモデル、12-18 に MAI-Code-1.1-Flash が廃止されます。11-30 には、Copilot の Claude Opus 4.8 (fast) が告知と同じ日に廃止されました。
+> 2026 年 12 月は、モデルの廃止が続きます。OpenAI API の GPT-5 系などは、12-11 に shutdown の日を迎えました。GitHub Copilot では 12-14 に 6 つのモデル、12-18 に MAI-Code-1.1-Flash が廃止される予定です。11-30 には、Copilot の Claude Opus 4.8 (fast) が告知と同じ日に廃止されました。
 >
-> モデルピッカーで毎回選んでいる人は、困ることはほとんどありません。困るのは、**custom agent・設定ファイル・CI・スクリプトにモデル名を書いて、そのまま忘れている**場合です。このページは、そうしたモデル名の探し方、廃止の告知の読み方、置き換えるときに決めることをまとめます。記載は **2026-12-09 に確認した各社の公式の changelog と docs** に基づきます。実機での検証はしていません。「本記事の提案」「本記事の見立て」と書いた部分は、公式の説明ではなく本記事の判断です。
+> モデルピッカーで毎回選んでいる人は、困ることはほとんどありません。困るのは、**custom agent・設定ファイル・CI・スクリプトにモデル名を書いて、そのまま忘れている**場合です。このページは、そうしたモデル名の探し方、廃止の告知の読み方、置き換えるときに決めることをまとめます。記載は **2026-12-09 に確認した各社の公式の changelog と docs** に基づき、12 月の日程は 2026-12-12 に確認し直しました。実機での検証はしていません。「本記事の提案」「本記事の見立て」と書いた部分は、公式の説明ではなく本記事の判断です。
 
 ---
 
@@ -13,11 +13,30 @@
 | 日付 | 提供元・状態 | 何が止まるか | 告知 |
 |---|---|---|---|
 | 2026-11-30（実施済み） | GitHub / Official | Copilot の **Claude Opus 4.8 (fast)**。Anthropic がこのモデルの提供をやめたことに伴う。代替は最新の Claude Opus | [changelog](https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026/)（同日付） |
-| **2026-12-11** | OpenAI / Official | OpenAI API の **gpt-5・gpt-5-mini・gpt-5-nano・gpt-5-pro・o3・o3-pro** の shutdown | [Deprecations](https://developers.openai.com/api/docs/deprecations)（告知は 2026-06-11） |
-| **2026-12-14** | GitHub / Official | Copilot の **Claude Fable 5・Claude Haiku 4.5・Gemini 3.8 Flash・Gemini 4 Argon・Grok 4.6・Kimi K3**。Chat・インライン編集・ask / agent モード・コード補完のすべてが対象 | [changelog](https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/)（2026-11-13） |
-| **2026-12-18** | GitHub / Official | Copilot の **MAI-Code-1.1-Flash**（cloud model）。local model は残る | [changelog](https://github.blog/changelog/2026-11-17-upcoming-deprecation-of-mai-code-1-1-flash-in-december/)（2026-11-17） |
+| 2026-12-11（日付を過ぎた） | OpenAI / Official | OpenAI API の **gpt-5・gpt-5-mini・gpt-5-nano・gpt-5-pro・o3・o3-pro** の shutdown | [Deprecations](https://developers.openai.com/api/docs/deprecations)（告知は 2026-06-11） |
+| **2026-12-14**（予定） | GitHub / Official | Copilot の **Claude Fable 5・Claude Haiku 4.5・Gemini 3.8 Flash・Gemini 4 Argon・Grok 4.6・Kimi K3**。Chat・インライン編集・ask / agent モード・コード補完のすべてが対象 | [changelog](https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/)（2026-11-13） |
+| **2026-12-18**（予定） | GitHub / Official | Copilot の **MAI-Code-1.1-Flash**（cloud model）。local model は残る | [changelog](https://github.blog/changelog/2026-11-17-upcoming-deprecation-of-mai-code-1-1-flash-in-december/)（2026-11-17） |
 
-12-14 の告知の要点は次のとおりです。
+2026-12-12 の確認時点で、GitHub Changelog に 12-14・12-18 の日程を変える投稿はありませんでした。廃止の実施を告げる投稿が出たら、この表を更新します。
+
+### 12-11 の OpenAI API の shutdown
+
+OpenAI の [Deprecations](https://developers.openai.com/api/docs/deprecations) が挙げる移行先は次のとおりです。2026-12-12 の確認時点で、ページの表示は shutdown 日を 2026-12-11 とする「Deprecated」のままでした。公式の定義では、deprecated のモデルを使えるのは shutdown 日までです。
+
+| 止まったモデル | 公式が挙げる移行先 |
+|---|---|
+| gpt-5 | gpt-6.2-sol |
+| gpt-5-mini | gpt-6.1-terra |
+| gpt-5-nano | gpt-6-luna |
+| gpt-5-pro | Responses API の gpt-6.2-sol（`reasoning.mode: pro`） |
+| o3 | gpt-6.2-sol |
+| o3-pro | Responses API の gpt-6.2-sol（`reasoning.mode: pro`） |
+
+日付つきの名前（`gpt-5-2025-08-07` など）も同じ日に止まります。**12-11 以降に API の呼び出しが失敗し始めた**なら、まずコードや設定にこれらのモデル名が残っていないかを [3 節](#3-モデル名を書いている場所を探す)の方法で探します（本記事の提案）。
+
+### 12-14 の Copilot の廃止
+
+告知の要点は次のとおりです。
 
 | 廃止されるモデル | 公式が挙げる代替 |
 |---|---|
@@ -26,7 +45,7 @@
 | Gemini 3.8 Flash | Gemini 4 Hydrogen |
 | Gemini 4 Argon | Gemini 4 Carbon |
 | Grok 4.6 | Grok 4.7 |
-| Kimi K3 | **未定**（告知時点で代替なし） |
+| Kimi K3 | **未定**（2026-12-12 の確認時点でも発表なし） |
 
 - **Claude Haiku 4.5 は、年額プランの個人の契約者には残ります。** 告知で例外の対象として明記されているのは個人の年額契約です。
 - Copilot Business / Enterprise では、global default の model enablement が有効で、管理者が個別に無効にしていなければ、代替モデルが自動で有効になります。管理者側の確認は [Copilot ガイドの「管理者が確認すること」](../copilot/README.md#管理者が確認すること)にまとめています。
@@ -136,12 +155,12 @@ git grep -n -i -E 'fable[- ]?5([^.]|$)|haiku[- ]?4[.-]5|gemini[- ]?3\.8[- ]?flas
 
 ## 参考リンク
 
-- [Upcoming deprecation of selected GitHub Copilot models in December](https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/) — 12-14 に廃止される 6 モデルと代替、Haiku 4.5 の例外、管理者向けの扱い（GitHub 公式・2026-11-13 公開・2026-12-09 確認）
-- [Upcoming deprecation of MAI-Code-1.1-Flash in December](https://github.blog/changelog/2026-11-17-upcoming-deprecation-of-mai-code-1-1-flash-in-december/) — 12-18 の廃止（GitHub 公式・2026-11-17 公開・2026-12-09 確認）
+- [Upcoming deprecation of selected GitHub Copilot models in December](https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/) — 12-14 に廃止される 6 モデルと代替、Haiku 4.5 の例外、管理者向けの扱い（GitHub 公式・2026-11-13 公開・2026-12-12 確認）
+- [Upcoming deprecation of MAI-Code-1.1-Flash in December](https://github.blog/changelog/2026-11-17-upcoming-deprecation-of-mai-code-1-1-flash-in-december/) — 12-18 の廃止（GitHub 公式・2026-11-17 公開・2026-12-12 確認）
 - [Claude Opus 4.8 (fast) deprecated on November 30, 2026](https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026/) — 元の提供元の判断に伴う同日の廃止（GitHub 公式・2026-12-09 確認）
 - [Custom agents configuration](https://docs.github.com/en/copilot/reference/custom-agents-configuration) — custom agent の `model` プロパティ（GitHub 公式・2026-12-09 確認）
 - [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) — Anthropic のモデルの状態、60 日前の告知、Retired のモデルへの要求の扱い（Anthropic 公式・2026-12-09 確認）
 - [Model configuration](https://code.claude.com/docs/en/model-config) — Claude Code のモデルの優先順位、alias、版の固定、`availableModels`（Anthropic 公式・2026-12-09 確認）
-- [Deprecations](https://developers.openai.com/api/docs/deprecations) — OpenAI の告知期間と 12-11 の shutdown（OpenAI 公式・2026-12-09 確認）
+- [Deprecations](https://developers.openai.com/api/docs/deprecations) — OpenAI の告知期間、12-11 の shutdown と移行先（OpenAI 公式・2026-12-12 確認）
 - [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference) — Codex の `model` と profile（OpenAI 公式・2026-12-09 確認）
 - [Our decision on Cursor following its acquisition by SpaceX](https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/) — 8-28 の契約終了の告知、11-12 の延長、12-02 の合意（OpenAI 公式・2026-12-09 確認）
