@@ -5,6 +5,8 @@
 2026-12
 -------
 
+- **2026-12-12** [使っているモデルが廃止されるとき](docs/dev-methods/model-retirement.md)を更新。12-11 に shutdown 日を過ぎた OpenAI API の 6 モデルと公式の移行先を表にし、12-14・12-18 の Copilot の廃止は予定のまま変更がないこと、Kimi K3 の代替が未発表のままであることを 2026-12-12 に確認して反映した。
+
 - **2026-12-12** [12月5日〜12月12日の最新動向](docs/dev-methods/agent-updates-2026-12-12.md)を追加。Codex CLI の Cloud 実行と Plugin フック、Claude Code の組織設定の適用、VS Code の Agents window での複数ルートを掲載した（[#344](https://github.com/ougotti/awesome-copilot-jp/issues/344)）。
 
 - **2026-12-11** [Copilot CLI のツール呼び出しと PR 調査](docs/copilot/programmatic-tool-calling.md)を追加。12月10日公開の Preview を題材に、10件の PR の CI 判定、所要時間、モデル呼び出し回数を比較する手順を掲載。
