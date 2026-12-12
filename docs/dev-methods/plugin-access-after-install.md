@@ -4,11 +4,13 @@
 
 プラグインが一覧に出ること、接続先のデータを読めること、削除後に認証情報が使えなくなることは、それぞれ別の確認項目です。12月12日（日本時間）の更新を例に、導入から削除までの確認を整理します。
 
-| 公開日 | 提供元・配布状態 | 変わったこと |
-|---|---|---|
-| 2026-12-11 UTC | GitHub / Official / [Copilot CLI 1.0.125 正式版](https://github.com/github/copilot-cli/releases/tag/v1.0.125) | リポジトリのプラグインやプロジェクトエージェントに由来する MCP サーバーは、CLI に保存された MCP シークレットを利用できなくなりました。利用者自身が設定したサーバーのアクセスは維持されます。 |
-| 2026-12-11 UTC | Anthropic / Official / [Claude Code 2.1.346 正式版](https://github.com/anthropics/claude-code/releases/tag/v2.1.346) | ターミナルの `claude plugin uninstall` と対話画面の `/plugin` は、プラグインの設定値やシークレットが消去されなかった可能性があるときに警告し、次に取る操作を案内します。 |
-| 2026-12-11 UTC | OpenAI / Official / [Codex CLI 0.177.0 正式版](https://github.com/openai/codex/releases/tag/rust-v0.177.0) | Cloud セッションで、インストール済みの ChatGPT プラグインを `/plugins` から検索し、補完で指定できます。接続先を使えるかどうかは、別途ワークスペース設定と認証・権限で決まります。[プラグインの公式ガイド](https://learn.chatgpt.com/docs/plugins) |
+表の GA は CLI が正式版として配布されたことを示します。個別機能の提供状態や、すべての環境での利用可否を意味するものではありません。
+
+| 公開日 | 提供元 | 状態（CLI の配布） | 変わったこと |
+|---|---|---|---|
+| 2026-12-11 UTC | GitHub / Official | GA（[Copilot CLI 1.0.125](https://github.com/github/copilot-cli/releases/tag/v1.0.125)） | リポジトリのプラグインやプロジェクトエージェントに由来する MCP サーバーは、CLI に保存された MCP シークレットを利用できなくなりました。利用者自身が設定したサーバーのアクセスは維持されます。 |
+| 2026-12-11 UTC | Anthropic / Official | GA（[Claude Code 2.1.346](https://github.com/anthropics/claude-code/releases/tag/v2.1.346)） | ターミナルの `claude plugin uninstall` と対話画面の `/plugin` は、プラグインの設定値やシークレットが消去されなかった可能性があるときに警告し、次に取る操作を案内します。 |
+| 2026-12-11 UTC | OpenAI / Official | GA（[Codex CLI 0.177.0](https://github.com/openai/codex/releases/tag/rust-v0.177.0)） | Cloud セッションで、インストール済みの ChatGPT プラグインを `/plugins` から検索し、補完で指定できます。接続先を使えるかどうかは、別途ワークスペース設定と認証・権限で決まります。[プラグインの公式ガイド](https://learn.chatgpt.com/docs/plugins) |
 
 ## チームで切り分ける順番
 
