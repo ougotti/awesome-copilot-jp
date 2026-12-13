@@ -1,6 +1,6 @@
 # AI-DLC Workflows — 日本語で試すAI駆動開発ライフサイクル
 
-> **対象ツール**: AI-DLC Workflows（Codex・Claude Code・Kiro・Cursor・GitHub Copilotほか） ｜ **実行環境**: CLI / IDE ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-11-17
+> **対象ツール**: AI-DLC Workflows（Codex・Claude Code・Kiro・Cursor・GitHub Copilotほか） ｜ **実行環境**: CLI / IDE ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-13
 
 > [awslabs/aidlc-workflows](https://github.com/awslabs/aidlc-workflows) は、AWS Labsが公開するAI駆動開発ライフサイクルのOSS実装です。AWSのマネージドサービスではありません。
 
@@ -206,6 +206,7 @@ AWS Platform Agentやインフラ設計の工程が存在しても、すべて�
 
 ## 関連ドキュメント
 
+- [AI-DLC 2.12 で複数チーム・複数リポジトリの開発を進める](aidlc-teams.md)
 - [Power Apps PlansとAI-DLCの比較](ai-dlc-power-platform.md) — Power Platformで使う場合の役割と導入判断。
 - [AI-DLC・AI-PDLC・AI BPRの違い](ai-driven-lifecycle-terms.md) — 似た名前の対象と公開形態。
 - [仕様駆動開発（SDD）](spec-driven.md#ai-dlcは別系統のライフサイクル実装) — Spec Kitなどの仕様中心の選択肢とAI-DLCの境界。
