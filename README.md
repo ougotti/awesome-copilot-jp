@@ -10,11 +10,11 @@
 
 ## 🆕 最近の更新
 
+- **2026-12-13** [AI-DLC の成果物を要件からテストまで追う](docs/dev-methods/aidlc-artifacts.md)を追加。公式の成果物の所在と生成条件を整理し、経費精算の要件を設計・実装・テストと照合するレビュー例を載せる。
 - **2026-12-13** [AI-DLC で既存システムを改修する](docs/dev-methods/aidlc-brownfield.md)を追加。古い設計書と現行コードの差を調べ、仕様を業務担当者に確認してから変更範囲と回帰テストを決める例を掲載した。
 - **2026-12-13** [AI-DLC 2.12 で複数チーム・複数リポジトリの開発を進める](docs/dev-methods/aidlc-teams.md)を追加。経費精算の例で、Unitの依存関係、計画共有、引き受け、統合テスト、2.11系からの移行条件を説明した。
 - **2026-12-12** [使っているモデルが廃止されるとき](docs/dev-methods/model-retirement.md)を更新。12月11日に日付を過ぎた OpenAI API のモデルと移行先を追加し、Copilot の12月14日・18日の予定に変更がないことを確認。
 - **2026-12-12** [12月5日〜12月12日の最新動向](docs/dev-methods/agent-updates-2026-12-12.md)を掲載。Codex CLI の Cloud 実行・プラグインフック、Claude Code の組織設定、VS Code の複数ルートを整理。
-- **2026-12-11** [Copilot CLI のツール呼び出しと PR 調査](docs/copilot/programmatic-tool-calling.md)を追加。12月10日公開の Preview を題材に、10件の PR の CI 判定、所要時間、モデル呼び出し回数を比較する手順を掲載。
 
 <!--
   メンテナ向けの注記
@@ -147,6 +147,7 @@
 | **[mattpocock/skills](docs/dev-methods/mattpocock-skills.md)** | Community | GA | CLI | 要件整理〜仕様化〜TDD〜レビューの手順スキル |
 | **[superpowers](docs/dev-methods/superpowers.md)** | Community | GA | CLI | SDLC スキルフレームワーク（複数ツール対応） |
 | **[AI-DLC Workflows](docs/dev-methods/aidlc-workflows.md)** | Official（AWS Labs） | GA | CLI / IDE | 5 フェーズを対話で進める AI 駆動開発ライフサイクルと日本語での試し方 |
+| **[AI-DLC の成果物を要件からテストまで追う](docs/dev-methods/aidlc-artifacts.md)** | 本ガイド | — | CLI / IDE | 公式の成果物の所在と生成条件を整理し、経費精算の要件を設計・実装・テストと照合するレビュー例を載せる。 |
 | **[AI-DLC で既存システムを改修する](docs/dev-methods/aidlc-brownfield.md)** | 本ガイド | — | CLI / IDE | 古い設計書と現行コードの差を調べ、仕様を業務担当者に確認してから変更範囲と回帰テストを決める例を掲載する。 |
 | **[AI-DLC 2.12 で複数チーム・複数リポジトリの開発を進める](docs/dev-methods/aidlc-teams.md)** | 本ガイド | — | CLI / IDE | 経費精算の例で、Unitの依存関係、計画共有、引き受け、統合テスト、2.11系からの移行条件を説明する。 |
 | **[Power Apps Plans と AI-DLC の比較](docs/dev-methods/ai-dlc-power-platform.md)** | 本ガイド | — | Cloud / CLI / IDE | Microsoft Power Platform の Plans と AI-DLC の役割、併用案、選び方 |

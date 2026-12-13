@@ -206,6 +206,7 @@ AWS Platform Agentやインフラ設計の工程が存在しても、すべて�
 
 ## 関連ドキュメント
 
+- [AI-DLC の成果物を要件からテストまで追う](aidlc-artifacts.md)
 - [AI-DLC で既存システムを改修する](aidlc-brownfield.md)
 - [AI-DLC 2.12 で複数チーム・複数リポジトリの開発を進める](aidlc-teams.md)
 - [Power Apps PlansとAI-DLCの比較](ai-dlc-power-platform.md) — Power Platformで使う場合の役割と導入判断。
