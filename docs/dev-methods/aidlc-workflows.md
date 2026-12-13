@@ -81,7 +81,7 @@ AI-DLC [2.11.4](https://github.com/awslabs/aidlc-workflows/releases/tag/v2.11.4)
 
 Skill は AI-DLC の監査記録・状態・診断結果と、プロジェクトに関係する Kiro、Claude Code、Codex、Copilot の会話ログから、調査に必要な情報を集めます。氏名・組織名・パス・自由記述をラベルに置き換え、`aidlc/diagnostics/issue-reports/<時刻>/` に概要の `aidlc-issue-report.md` と `safe.json` を生成します。診断と原因の分析は受け取った側が行います。
 
-共有前に概要を読み、含めたくない情報があれば追加で伏せるよう依頼してください。Skill は検査を通過した報告書をローカルに用意します。確認後、利用者が共有先を決め、概要と `safe.json` を渡します。公式資料は2026-11-17に確認しました。
+共有前に概要を読み、含めたくない情報があれば追加で伏せるよう依頼してください。Skill は検査を通過した報告書をローカルに用意します。確認後、利用者が共有先を決め、概要と `safe.json` を渡します。公式資料は2026-12-13に確認しました。
 
 ## Windowsで試す最小手順
 
@@ -206,6 +206,7 @@ AWS Platform Agentやインフラ設計の工程が存在しても、すべて�
 
 ## 関連ドキュメント
 
+- [AI-DLC で既存システムを改修する](aidlc-brownfield.md)
 - [AI-DLC 2.12 で複数チーム・複数リポジトリの開発を進める](aidlc-teams.md)
 - [Power Apps PlansとAI-DLCの比較](ai-dlc-power-platform.md) — Power Platformで使う場合の役割と導入判断。
 - [AI-DLC・AI-PDLC・AI BPRの違い](ai-driven-lifecycle-terms.md) — 似た名前の対象と公開形態。
