@@ -5,6 +5,8 @@
 2026-12
 -------
 
+- **2026-12-14** [AI駆動開発のフレームワークとスキル集の選び方](docs/dev-methods/ai-development-workflows.md)を追加。pstackとgstackの試し方を紹介し、経費一覧のCSV出力を例に9つの手法で何を決め、どう検証するかを比較した（[#357](https://github.com/ougotti/awesome-copilot-jp/issues/357)）。
+
 - **2026-12-13** [AI-DLC の成果物を要件からテストまで追う](docs/dev-methods/aidlc-artifacts.md)を追加。公式の成果物の所在と生成条件を整理し、経費精算の要件を設計・実装・テストと照合するレビュー例を載せる。
 
 - **2026-12-13** [AI-DLC で既存システムを改修する](docs/dev-methods/aidlc-brownfield.md)を追加。古い設計書と現行コードの差を調べ、仕様を業務担当者に確認してから変更範囲と回帰テストを決める例を掲載した。

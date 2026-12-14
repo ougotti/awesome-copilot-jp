@@ -10,11 +10,11 @@
 
 ## 🆕 最近の更新
 
+- **2026-12-14** [AI駆動開発のフレームワークとスキル集の選び方](docs/dev-methods/ai-development-workflows.md)を追加。pstackとgstackの試し方を紹介し、経費一覧のCSV出力を例に9つの手法で何を決め、どう検証するかを比較した。
 - **2026-12-13** [AI-DLC の成果物を要件からテストまで追う](docs/dev-methods/aidlc-artifacts.md)を追加。公式の成果物の所在と生成条件を整理し、経費精算の要件を設計・実装・テストと照合するレビュー例を載せる。
 - **2026-12-13** [AI-DLC で既存システムを改修する](docs/dev-methods/aidlc-brownfield.md)を追加。古い設計書と現行コードの差を調べ、仕様を業務担当者に確認してから変更範囲と回帰テストを決める例を掲載した。
 - **2026-12-13** [AI-DLC 2.12 で複数チーム・複数リポジトリの開発を進める](docs/dev-methods/aidlc-teams.md)を追加。経費精算の例で、Unitの依存関係、計画共有、引き受け、統合テスト、2.11系からの移行条件を説明した。
 - **2026-12-12** [使っているモデルが廃止されるとき](docs/dev-methods/model-retirement.md)を更新。12月11日に日付を過ぎた OpenAI API のモデルと移行先を追加し、Copilot の12月14日・18日の予定に変更がないことを確認。
-- **2026-12-12** [12月5日〜12月12日の最新動向](docs/dev-methods/agent-updates-2026-12-12.md)を掲載。Codex CLI の Cloud 実行・プラグインフック、Claude Code の組織設定、VS Code の複数ルートを整理。
 
 <!--
   メンテナ向けの注記
@@ -58,7 +58,7 @@
 | **どのコーディングエージェントを使うか決める** | CLI / デスクトップ | [コーディングエージェントの選び方](docs/dev-methods/coding-agents.md) |
 | Skill を探して導入・更新する | CLI | [skills.sh ガイド](docs/dev-methods/skills-sh.md) ／ [Skills 最新動向](docs/trends.md) |
 | 自作 Skill を公開・共有する | CLI / Chat UI | [Skill の公開・共有](docs/dev-methods/skill-publishing.md) |
-| 開発プロセス（要件整理〜TDD〜レビュー）を改善する | CLI | [ツール横断の開発手法](#ツール横断の開発手法) |
+| 開発プロセス（要件整理〜TDD〜レビュー）を改善する | CLI / IDE | [AI駆動開発のフレームワークとスキル集の選び方](docs/dev-methods/ai-development-workflows.md) |
 | チーム・組織の標準を作る | Repository / Enterprise | [Instructions 一覧](docs/copilot/instructions.md) ／ [Plugins](docs/copilot/plugins.md) |
 | 導入してよい Skill かを見極める | IDE / CLI | [Skill / Plugin のセキュリティ](docs/dev-methods/skill-security.md) |
 | Plugin を他のエージェントへ持ち出せるか調べる | IDE / CLI | [プラグインの可搬性](docs/dev-methods/plugin-portability.md) |
@@ -142,6 +142,7 @@
 
 | ドキュメント | 提供元 | 状態 | 環境 | 内容 |
 |-------------|-------|------|------|------|
+| **[AI駆動開発のフレームワークとスキル集の選び方](docs/dev-methods/ai-development-workflows.md)** | 本ガイド | — | CLI / IDE | pstack・gstack・Superpowers・Spec Kit・AI-DLC などの使い分けと、CSV出力の依頼で比べる成果物・検証方法 |
 | **[コーディングエージェントの選び方](docs/dev-methods/coding-agents.md)** | 本ガイド | — | CLI / デスクトップ / IDE / Cloud | Claude Code・Codex・Qwen Code・OpenCode・Bionic の比較と選定軸。Jules・Antigravity との同期/非同期の軸 |
 | **[skills.sh ガイド](docs/dev-methods/skills-sh.md)** | Community | GA | CLI | Agent Skills の検索・導入ポータルと用途別の定番スキル |
 | **[mattpocock/skills](docs/dev-methods/mattpocock-skills.md)** | Community | GA | CLI | 要件整理〜仕様化〜TDD〜レビューの手順スキル |
