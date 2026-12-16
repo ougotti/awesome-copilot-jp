@@ -102,6 +102,7 @@ METR は、経験豊富なオープンソースの開発者が**自分のリポ�
 - [エージェントの費用管理](agent-costs.md) — 効果と並べて見る費用の設計
 - [AI 時代のコードレビュー](ai-code-review.md) — レビューの正しさの基準と AI レビュアーの精度
 - [GitHub Copilot ガイド](../copilot/README.md#agentic-cli-の-customization-利用指標) — usage metrics の項目と読み方
+- [Copilot の利用指標の数え方が変わるとき](../copilot/metrics-definition-changes.md) — 2026-12-10 の修正と 1 月の adoption phase の変更で、比較の区切りをどう扱うか
 
 ## 参考リンク
 
