@@ -5,6 +5,11 @@
 2026-12
 -------
 
+- **2026-12-16** [Copilot の利用指標の数え方が変わるとき](docs/copilot/metrics-definition-changes.md)を追加。
+  - 2026-12-11 の変更ログを受けて、12-10 の分から code review が cloud agent の利用として数えられなくなったこと、code review の `session_count` が 1 回のレビューを 1 と数えるようになったこと、過去の日は直されず 28 日の集計がしばらく混ざること、請求には影響しないことを整理した。
+  - 2027 年 1 月の AI adoption phases の変更（`ai_adoption_phase.version` が `v2`、「Agent first」が指す段階が入れ替わる）と、報告・比較の区切りの扱い方、1 日の report の保存のしかたを本記事の提案として載せた。
+  - [PR 指標の読み方](docs/copilot/pr-metrics.md#数字の読み違いを防ぐ)・[AI 導入の効果をどう測るか](docs/dev-methods/ai-adoption-metrics.md#関連ドキュメント)から誘導した。GitHub の公式資料は 2026-12-16 に確認した。実機・API・管理画面での検証は行っていない。
+
 - **2026-12-14** [AI駆動開発のフレームワークとスキル集の選び方](docs/dev-methods/ai-development-workflows.md)を追加。pstackとgstackの試し方を紹介し、経費一覧のCSV出力を例に9つの手法で何を決め、どう検証するかを比較した（[#357](https://github.com/ougotti/awesome-copilot-jp/issues/357)）。
 
 - **2026-12-13** [AI-DLC の成果物を要件からテストまで追う](docs/dev-methods/aidlc-artifacts.md)を追加。公式の成果物の所在と生成条件を整理し、経費精算の要件を設計・実装・テストと照合するレビュー例を載せる。

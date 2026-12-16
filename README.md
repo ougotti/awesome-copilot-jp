@@ -10,11 +10,11 @@
 
 ## 🆕 最近の更新
 
+- **2026-12-16** [Copilot の利用指標の数え方が変わるとき](docs/copilot/metrics-definition-changes.md)を追加。12-10 から code review が cloud agent として数えられなくなった修正と、1 月の adoption phase の定義の変更について、報告と比較の区切りの扱い方をまとめた。
 - **2026-12-14** [AI駆動開発のフレームワークとスキル集の選び方](docs/dev-methods/ai-development-workflows.md)を追加。pstackとgstackの試し方を紹介し、経費一覧のCSV出力を例に9つの手法で何を決め、どう検証するかを比較した。
 - **2026-12-13** [AI-DLC の成果物を要件からテストまで追う](docs/dev-methods/aidlc-artifacts.md)を追加。公式の成果物の所在と生成条件を整理し、経費精算の要件を設計・実装・テストと照合するレビュー例を載せる。
 - **2026-12-13** [AI-DLC で既存システムを改修する](docs/dev-methods/aidlc-brownfield.md)を追加。古い設計書と現行コードの差を調べ、仕様を業務担当者に確認してから変更範囲と回帰テストを決める例を掲載した。
 - **2026-12-13** [AI-DLC 2.12 で複数チーム・複数リポジトリの開発を進める](docs/dev-methods/aidlc-teams.md)を追加。経費精算の例で、Unitの依存関係、計画共有、引き受け、統合テスト、2.11系からの移行条件を説明した。
-- **2026-12-12** [使っているモデルが廃止されるとき](docs/dev-methods/model-retirement.md)を更新。12月11日に日付を過ぎた OpenAI API のモデルと移行先を追加し、Copilot の12月14日・18日の予定に変更がないことを確認。
 
 <!--
   メンテナ向けの注記
@@ -119,6 +119,7 @@
 | **[Prompts / Skills 一覧](docs/copilot/prompts.md)** | Official | GA | IDE / CLI | `/` から呼ぶタスクテンプレートと Skills | 128 件 |
 | **[Plugins](docs/copilot/plugins.md)** | Official | GA | CLI / IDE | 拡張一式をまとめて配布する単位と Marketplace | — |
 | **[VS Code エディタウィンドウでの複数ルート運用](docs/copilot/multi-root.md)** | 本ガイド | Experimental | IDE | 複数フォルダ（multi-root workspace）を横断するエージェントセッションの設定・hooks の読み込み元 | — |
+| **[利用指標の数え方が変わるとき](docs/copilot/metrics-definition-changes.md)** | 本ガイド | — | Cloud | 2026-12-10 の usage metrics の修正（過去の日は直さない）と 1 月の adoption phase の `v2`。報告・比較の区切りと保存のしかた | — |
 
 ### Claude Code
 
