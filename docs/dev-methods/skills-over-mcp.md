@@ -1,8 +1,8 @@
 # MCP Skills 拡張 — Skill を MCP server から配る
 
-> **対象ツール**: ツール横断（MCP server の開発者・MCP に対応したホスト） ｜ **実行環境**: CLI / IDE / Cloud / Chat UI ｜ **対象読者**: エンジニア・組織の導入担当 ｜ **最終更新**: 2026-11-28
+> **対象ツール**: ツール横断（MCP server の開発者・MCP に対応したホスト） ｜ **実行環境**: CLI / IDE / Cloud / Chat UI ｜ **対象読者**: エンジニア・組織の導入担当 ｜ **最終更新**: 2026-12-19
 
-> [MCP Skills 拡張](https://modelcontextprotocol.io/extensions/skills/overview)（`io.modelcontextprotocol/skills`、[SEP-2640](https://modelcontextprotocol.io/seps/2640-skills-extension)）は、`SKILL.md` を含む Skill のディレクトリを、**ファイルとしてではなく MCP の Resources として**届ける公式の拡張です。MCP server が自分の tool の使い方を Skill として一緒に配れるようになります。このページでは、ファイルで配る Skill との違い、仕組み、対応状況、ホストに課された承認とセキュリティの要件を整理します。内容は 2026-11-28 に一次資料で確認したもので、実機・SDK での検証は行っていません。
+> [MCP Skills 拡張](https://modelcontextprotocol.io/extensions/skills/overview)（`io.modelcontextprotocol/skills`、[SEP-2640](https://modelcontextprotocol.io/seps/2640-skills-extension)）は、`SKILL.md` を含む Skill のディレクトリを、**ファイルとしてではなく MCP の Resources として**届ける公式の拡張です。MCP server が自分の tool の使い方を Skill として一緒に配れるようになります。このページでは、ファイルで配る Skill との違い、仕組み、対応状況、ホストに課された承認とセキュリティの要件を整理します。初稿の一次資料確認は 2026-11-28、Claude Code の正式提供は 2026-12-19 に確認しました。実機・SDK での検証は行っていません。
 
 ---
 
@@ -114,7 +114,7 @@ skill://<Skill のパス>/<Skill 内のファイルパス>
 
 ## 3. 対応状況
 
-2026-11-28 に各製品の案内と [MCP 作業部会の実装一覧](https://github.com/modelcontextprotocol/ext-skills/blob/ba23984ab9859c88663d1ce1d93fa81942cae5a2/docs/implementations.md)を照合しました。実装一覧には各開発元の自己申告も含まれます。
+2026-11-28 に各製品の案内と [MCP 作業部会の実装一覧](https://github.com/modelcontextprotocol/ext-skills/blob/ba23984ab9859c88663d1ce1d93fa81942cae5a2/docs/implementations.md)を照合し、Claude Code の行を 2026-12-19 に更新しました。実装一覧には各開発元の自己申告も含まれます。
 
 Claude Code と VS Code の Copilot では、接続先の Skill をチャットから呼び出せます。利用条件と承認画面の読み方は[利用者向けの手順](use-mcp-skills.md)にまとめました。
 
@@ -122,7 +122,7 @@ Claude Code と VS Code の Copilot では、接続先の Skill をチャット�
 
 | ホスト | 提供元 | 状態 | 補足 |
 |--------|--------|------|------|
-| [Claude Code](https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers) | Official（Anthropic） | Preview | 対話型セッションでサーバー名付きの Skill を呼び出せる。 |
+| [Claude Code](https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers) | Official（Anthropic） | GA | [v2.1.353](https://github.com/anthropics/claude-code/releases/tag/v2.1.353)（2026-12-18 UTC）で製品機能が GA。拡張仕様そのものや他のホストの状態とは別。 |
 | [VS Code の Copilot](https://techcommunity.microsoft.com/blog/azuredevcommunityblog/skills-over-mcp-are-now-available-in-vs-code/4574580) | Official（Microsoft） | Preview | 1.147 以降の Copilot Agent Host セッションで発見・読み込みに対応。 |
 | ChatGPT・Codex | Official（OpenAI） | 計画段階 | 作業部会の実装一覧によると、ChatGPT の Plugin 申請時に Skill の写しを取り込む機能は2026年11月に取り下げられた。 |
 | [MCP Inspector](https://github.com/modelcontextprotocol/inspector) | Official（MCP） | 部分対応 | 2.6.0（2026-09-09）から。CLI で Skill を検証できる（[5 節](#5-server-を作る側の最小の確認)） |

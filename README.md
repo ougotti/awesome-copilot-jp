@@ -10,11 +10,11 @@
 
 ## 🆕 最近の更新
 
+- **2026-12-19** [12月12日〜12月19日の最新動向](docs/dev-methods/agent-updates-2026-12-19.md)を追加。Agent Plugins 1.1 の可搬フック、Claude Code の MCP Skills 正式提供、Copilot Cloud の dotfiles、Codex CLI の JSONL 出力を整理した。
 - **2026-12-16** [Copilot の利用指標の数え方が変わるとき](docs/copilot/metrics-definition-changes.md)を追加。12-10 から code review が cloud agent として数えられなくなった修正と、1 月の adoption phase の定義の変更について、報告と比較の区切りの扱い方をまとめた。
 - **2026-12-14** [AI駆動開発のフレームワークとスキル集の選び方](docs/dev-methods/ai-development-workflows.md)を追加。pstackとgstackの試し方を紹介し、経費一覧のCSV出力を例に9つの手法で何を決め、どう検証するかを比較した。
 - **2026-12-13** [AI-DLC の成果物を要件からテストまで追う](docs/dev-methods/aidlc-artifacts.md)を追加。公式の成果物の所在と生成条件を整理し、経費精算の要件を設計・実装・テストと照合するレビュー例を載せる。
 - **2026-12-13** [AI-DLC で既存システムを改修する](docs/dev-methods/aidlc-brownfield.md)を追加。古い設計書と現行コードの差を調べ、仕様を業務担当者に確認してから変更範囲と回帰テストを決める例を掲載した。
-- **2026-12-13** [AI-DLC 2.12 で複数チーム・複数リポジトリの開発を進める](docs/dev-methods/aidlc-teams.md)を追加。経費精算の例で、Unitの依存関係、計画共有、引き受け、統合テスト、2.11系からの移行条件を説明した。
 
 <!--
   メンテナ向けの注記
