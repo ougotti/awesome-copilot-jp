@@ -1,14 +1,16 @@
 # Agent Skills・MCP・GUI 自動化の最新動向
 
-> **対象ツール**: ツール横断 ｜ **実行環境**: IDE / CLI / Cloud / Chat UI ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-12
+> **対象ツール**: ツール横断 ｜ **実行環境**: IDE / CLI / Cloud / Chat UI ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-19
 
 > 新着記事には掲載日と取り上げた製品の公開日を記載します。過去の週次更新は、それぞれの対象期間に確認した提供状況を記録しています。
 
 ## 新着記事
 
-**2026-12-12 掲載**　[12月5日〜12月12日の更新 — Cloud 実行・組織設定・複数ルート](dev-methods/agent-updates-2026-12-12.md)。Codex CLI の移行先、Claude Code の組織設定が効く条件、VS Code が指示を読むフォルダをまとめました。
+**2026-12-19 掲載**　[12月12日〜12月19日の更新 — 可搬フック・MCP Skills・dotfiles・JSONL](dev-methods/agent-updates-2026-12-19.md)。何を他の環境へ持ち運べるか、何を利用環境ごとに確認するかをまとめました。
 
 ### 以前の掲載記事
+
+**2026-12-12 掲載**　[12月5日〜12月12日の更新 — Cloud 実行・組織設定・複数ルート](dev-methods/agent-updates-2026-12-12.md)。Codex CLI の移行先、Claude Code の組織設定が効く条件、VS Code が指示を読むフォルダをまとめました。
 
 **2026-12-11 掲載**　[Copilot CLI のツール呼び出しと PR 調査](copilot/programmatic-tool-calling.md)。2026-12-10 発表の Public Preview を取り上げ、CI の判定を直接集計した結果と、オン・オフの比較手順を掲載しました。
 
@@ -817,6 +819,8 @@ skills:
 
 ## 8. Agent Plugins 1.0.0 — マルチベンダー共通のエージェント設定標準
 
+> 以下は 1.0.0 を説明した記録です。2026-12-16 公開の 1.1.0 では、Skills と MCP に加えてルートの `hooks.json` が標準化されました。現行の判定手順は[プラグインの可搬性](dev-methods/plugin-portability.md)を参照してください。
+
 2026 年 8 月、Amazon・Anysphere（Cursor）・Microsoft・OpenAI・Vercel が共同で **Agent Plugins 1.0.0** を公開しました。GitHub は 2026-08-12 に、VS Code・Copilot CLI・Copilot SDK・Copilot アプリでの対応を一般提供しています（全 Copilot プラン）。
 
 Agent Plugins は、`SKILL.md`（スキル定義）と `mcp.json`（MCP サーバー設定）をひとつのパッケージにまとめ、**異なる AI エージェント間で同じ設定を共有できる共通フォーマット**です。
@@ -842,7 +846,7 @@ Agent Plugins は、`SKILL.md`（スキル定義）と `mcp.json`（MCP サー�
 
 ### パッケージの構成
 
-Agent Plugin パッケージの最小構成は `plugin.json`（メタデータ）と `skills/<スキル名>/SKILL.md`（スキル定義）です。**v1 が標準化する構成要素は Skills と MCP サーバーの 2 種類だけ**で、配置場所は固定です。マニフェストは 10 フィールドで閉じており、`$schema` は必須です。Agents・Hooks・LSP など v1 が扱わない要素は、`extensions` フィールドか逆ドメイン名の名前空間ディレクトリへ置きます。
+Agent Plugin パッケージの最小構成は `plugin.json`（メタデータ）と `skills/<スキル名>/SKILL.md`（スキル定義）です。**1.0.0 が標準化する構成要素は Skills と MCP サーバーの 2 種類だけ**で、配置場所は固定です。マニフェストは 10 フィールドで閉じており、`$schema` は必須です。Agents・Hooks・LSP など 1.0.0 が扱わない要素は、`extensions` フィールドか逆ドメイン名の名前空間ディレクトリへ置きます。
 
 ```text
 my-plugin/

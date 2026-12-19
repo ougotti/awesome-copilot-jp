@@ -1,8 +1,8 @@
 # プラグインの可搬性 — インストール前に `plugin.json` を見る
 
-> **対象ツール**: ツール横断（GitHub Copilot・Claude Code・Codex・Cursor・Kiro ほか） ｜ **実行環境**: IDE / CLI / Chat UI ｜ **対象読者**: エンジニア・組織の導入担当 ｜ **最終更新**: 2026-11-07
+> **対象ツール**: ツール横断（GitHub Copilot・Claude Code・Codex・Cursor・Kiro ほか） ｜ **実行環境**: IDE / CLI / Chat UI ｜ **対象読者**: エンジニア・組織の導入担当 ｜ **最終更新**: 2026-12-19
 
-> 「マルチエージェント対応」と書かれた Plugin が、実際に他のエージェントへ持っていけるとは限りません。ベンダー中立のオープン標準 **Agent Plugins 1.0.0** に乗っているかどうかは、`plugin.json` を 1 つ開けば判定できます。このページは、その判定手順と、判定した結果で何が変わるかを 1 か所にまとめた解説です。標準そのものの成り立ちと各ツールの対応状況は [Skills 最新動向 8 節](../trends.md#8-agent-plugins-100--マルチベンダー共通のエージェント設定標準)、Copilot での操作手順は [GitHub Copilot Plugins](../copilot/plugins.md) を参照してください。
+> 「マルチエージェント対応」と書かれた Plugin が、実際に他のエージェントへ持っていけるとは限りません。ベンダー中立のオープン標準 **Agent Plugins** を対象にしているかは、まずルートの `plugin.json` を見ます。このページでは、標準の版と、実際に持ち運べる構成要素を確認します。1.0.0 の経緯は [Skills 最新動向 8 節](../trends.md#8-agent-plugins-100--マルチベンダー共通のエージェント設定標準)、Copilot での操作手順は [GitHub Copilot Plugins](../copilot/plugins.md) を参照してください。
 
 自作 Skill を配布するための構成例と Codex の登録・導入・更新手順は [Skill の公開・共有](skill-publishing.md)を参照してください。
 
@@ -21,7 +21,7 @@ Plugin を入れる場面で、可搬性が問題になるのは次の 2 つの�
 
 ## `$schema` が切り替えスイッチ
 
-Agent Plugins 1.0.0 では、`plugin.json` の `$schema` フィールドが**必須**です。値は正式な識別子でなければなりません。
+Agent Plugins では、`plugin.json` の `$schema` フィールドが**必須**です。値には対象バージョンの正式な識別子を指定します（以下は 1.0.0 の例）。
 
 ```json
 {
@@ -36,20 +36,21 @@ Agent Plugins 1.0.0 では、`plugin.json` の `$schema` フィールドが**必
 
 ## 可搬形式が課す 3 つの制約
 
-### 1. 構成要素は Skills と MCP の 2 種類だけ
+### 1. 構成要素と配置場所は仕様の版で決まる
 
-v1 が標準化する構成要素はこの 2 つで、配置場所は固定です。`plugin.json` で場所を上書きすることはできません。
+標準の構成要素は配置場所が固定です。`plugin.json` で場所を上書きすることはできません。
 
 | 構成要素 | 固定の配置場所 |
 |---------|---------------|
 | Skills | `skills/` **直下**の各サブディレクトリの `SKILL.md` |
 | MCP サーバー | プラグインルートの `mcp.json` |
+| 可搬フック（1.1.0 で追加） | プラグインルートの `hooks.json` |
 
-`skills/` の直下より深い階層は探索されません。MCP 設定を `plugin.json` へ直接書くことも、`.mcp.json` のような別パスから読ませることもできません。Agents・Commands・Hooks・LSP は v1 の範囲外です。
+`skills/` の直下より深い階層は探索されません。MCP 設定を `plugin.json` へ直接書くことも、`.mcp.json` のような別パスから標準機能として読ませることもできません。1.0.0 は Skills と MCP のみ、1.1.0 は可搬フックも対象です。Agents・Commands・LSP は可搬な構成要素ではありません。
 
-### 2. マニフェストは 10 フィールドで閉じている
+### 2. マニフェストのフィールドにも版がある
 
-書ける最上位フィールドは `$schema` / `name` / `version` / `description` / `author` / `homepage` / `repository` / `license` / `keywords` / `extensions` の 10 個だけです。このうち**必須は `$schema` と `name` の 2 つ**です。
+1.0.0 の最上位フィールドは `$schema` / `name` / `version` / `description` / `author` / `homepage` / `repository` / `license` / `keywords` / `extensions` の 10 個です。1.1.0 は `displayName`、`privacyPolicyUrl`、`termsOfServiceUrl` を追加しました。**必須はどちらも `$schema` と `name` の 2 つ**です。
 
 `skills` や `mcpServers` のような構成要素を指すフィールドは**仕様に存在しません**。未知の最上位フィールドを書いた場合、クライアントはそれを報告したうえで無視し、読み込み自体は続行します（致命的エラーにはなりません）。一方、既定フィールドの型違反など、それ以外のスキーマ違反はプラグイン全体の拒否につながります。
 
@@ -79,10 +80,10 @@ v1 が標準化する構成要素はこの 2 つで、配置場所は固定で�
 | # | 見るもの | 可搬形式なら | 独自形式なら |
 |---|---------|-------------|-------------|
 | 1 | `plugin.json` の**場所** | プラグインルート直下にある | `.claude-plugin/` や `.github/plugin/` の下にしかない |
-| 2 | `$schema` フィールド | ある。値は `https://agent-plugins.org/schemas/1.0.0/plugin.schema.json` | ない、または別の値 |
-| 3 | 最上位フィールド | 10 個の範囲に収まっている | `skills` / `mcpServers` など構成要素を指す項目がある |
+| 2 | `$schema` フィールド | 対象版の正式な識別子（例: `https://agent-plugins.org/schemas/1.1.0/plugin.schema.json`） | ない、または標準とは別の値 |
+| 3 | 最上位フィールド | 宣言した版のスキーマに従っている | `skills` / `mcpServers` など構成要素の場所を指定する |
 | 4 | MCP 設定のパス | ルートの `mcp.json` | `.mcp.json` や `.github/mcp.json` |
-| 5 | `agents/` `hooks/` `commands/` `lsp.json` | ない（`extensions` か逆ドメイン名ディレクトリへ逃がしている） | ルート直下にそのまま置かれている |
+| 5 | フックの設定 | 1.1.0 のルート `hooks.json` がフック用スキーマに従っている | `plugin.json` の `hooks` やクライアント固有の定義で指定する |
 
 **1 と 2 で決まり、3 〜 5 は裏づけ**です。1 か 2 のどちらかを満たさない時点で、そのパッケージは可搬形式ではありません。
 
@@ -109,7 +110,7 @@ v1 が標準化する構成要素はこの 2 つで、配置場所は固定で�
 
 Microsoft の 2 つは、README に Claude Code と GitHub Copilot の両方が挙がっていても、パッケージとしては Claude Code 独自形式です。とくに `azure` の `skills` / `mcpServers` / `hooks` は、**仕様が「構成要素を指すフィールドは存在しない」と定めているもの**にあたります（判定手順の 3）。
 
-**これは欠陥ではなく選択です** — Agents・Hooks・MCP を含む構成は v1 の範囲に収まらないため、可搬形式に寄せれば機能を落とすことになります。読者にとって重要なのは優劣ではなく、**「両対応」と書いてあっても可搬とは限らない**という事実のほうです。
+**これは欠陥ではなく選択です** — 1.1.0 でも、既存の独自フックが自動変換されたり、custom agent が標準で配布できたりするわけではありません。読者にとって重要なのは優劣ではなく、**「両対応」と書いてあっても可搬とは限らない**という事実のほうです。
 
 > [google/skills](https://github.com/google/skills) には、従来どおり `skills/` 配下で `SKILL.md` を直接配る入口と、`plugins/` 配下で SkillsとMCPを束ねる入口の**両方**があります。前者のSkill単体にはこの判定表を使いません。後者は各プラグインのルート `plugin.json` を個別に確認します。
 
@@ -209,6 +210,7 @@ Copilot CLI でも、1.0.94 の discovery 前の MCP enable / disable、1.0.95 �
 
 ## 参考リンク
 
+- [Agent Plugins Specification 1.1.0](https://agent-plugins.org/specification) — 2026-12-16 公開（Published）。可搬フックと版ごとのマニフェストを規定
 - [Agent Plugins Specification 1.0.0](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.0.0.md) — 仕様本文。マニフェスト・固定配置・クライアント拡張の規定（公式）
 - [agentplugins/agent-plugins-spec](https://github.com/agentplugins/agent-plugins-spec) — 仕様リポジトリ（公式）
 - [Future Considerations](https://github.com/agentplugins/agent-plugins-spec/blob/main/FUTURE_CONSIDERATIONS.md) — v1.0.0 が扱わない領域（公式）

@@ -5,6 +5,8 @@
 2026-12
 -------
 
+- **2026-12-19** [12月12日〜12月19日の最新動向](docs/dev-methods/agent-updates-2026-12-19.md)を追加。Agent Plugins 1.1 と Copilot CLI の可搬フック、Claude Code の MCP Skills 正式提供、Copilot Cloud の dotfiles、Codex CLI 0.178.0 の JSONL 出力を掲載。[プラグインの可搬性](docs/dev-methods/plugin-portability.md)と[MCP Skills の利用手順](docs/dev-methods/use-mcp-skills.md)も更新した（[#360](https://github.com/ougotti/awesome-copilot-jp/issues/360)）。
+
 - **2026-12-16** [Copilot の利用指標の数え方が変わるとき](docs/copilot/metrics-definition-changes.md)を追加。
   - 2026-12-11 の変更ログを受けて、12-10 の分から code review が cloud agent の利用として数えられなくなったこと、code review の `session_count` が 1 回のレビューを 1 と数えるようになったこと、過去の日は直されず 28 日の集計がしばらく混ざること、請求には影響しないことを整理した。
   - 2027 年 1 月の AI adoption phases の変更（`ai_adoption_phase.version` が `v2`、「Agent first」が指す段階が入れ替わる）と、報告・比較の区切りの扱い方、1 日の report の保存のしかたを本記事の提案として載せた。

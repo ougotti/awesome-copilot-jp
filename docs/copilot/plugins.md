@@ -1,6 +1,6 @@
 # GitHub Copilot Plugins
 
-> **対象ツール**: GitHub Copilot（Copilot アプリ / CLI / VS Code） ｜ **実行環境**: Chat UI（Copilot アプリ）／ CLI（ターミナル）／ IDE（VS Code） ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-11-21
+> **対象ツール**: GitHub Copilot（Copilot アプリ / CLI / VS Code） ｜ **実行環境**: Chat UI（Copilot アプリ）／ CLI（ターミナル）／ IDE（VS Code） ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-19
 
 Plugin は、Custom Agents・Skills・Hooks・MCP サーバー設定・LSP サーバー設定を **1 つの配布単位** にまとめる仕組みです。Skill を 1 個ずつ配る代わりに、チームやプロジェクトに必要な拡張一式をまとめて配布・更新できます。
 
@@ -14,16 +14,17 @@ Plugin は、Custom Agents・Skills・Hooks・MCP サーバー設定・LSP サ�
 
 **場所も条件です。** 標準が見るのは**ルート直下の `plugin.json` だけ**で、Copilot ではこれが他の場所のマニフェストより優先されます。`.plugin/plugin.json` などに置いた場合は、`$schema` を書いても可搬にはなりません。
 
-Copilot CLI が認識する `$schema` は 1.0.0 と 1.1.0 の 2 つです（2026-10-16 確認。1.1.0 の仕様はまだ Working Draft）。**対応していない版を書くとエラーになり、従来形式として読み直してはくれません。**
+Copilot CLI が認識する `$schema` は 1.0.0 と 1.1.0 です。[Agent Plugins 1.1.0](https://agent-plugins.org/specification) は 2026-12-16 に正式公開され、[Copilot CLI 1.0.128](https://github.com/github/copilot-cli/releases/tag/v1.0.128) が可搬フックを含む 1.1 に対応しました。**対応していない版を書くとエラーになり、従来形式として読み直してはくれません。**
 
 | | 可搬形式（Agent Plugins） | Copilot 独自形式（legacy） |
 |--|-------------------------|---------------------------|
 | Skills | `skills/<名前>/SKILL.md`（固定） | 既定は `skills/`。マニフェストで場所を変えられる |
 | MCP | ルートの `mcp.json`（`plugin.json` と同じ版の `$schema` が必要） | `.mcp.json` など。マニフェストで変えられる |
-| Agents / Commands / Hooks / LSP / rules / extensions | **`com.github.copilot/` の下**に置けば使える（Copilot 以外のツールは無視する） | ルート直下など。マニフェストで変えられる |
+| 可搬フック（1.1.0） | ルートの `hooks.json` | 標準の可搬フックではない |
+| Copilot 固有の Agents / Commands / Hooks / LSP / rules / extensions | **`com.github.copilot/` の下**に置けば使える（他のツールでは読み込まれない） | ルート直下など。マニフェストで変えられる |
 | 配置場所の上書き | できない | できる |
 
-標準として**他のツールへ持ち出せるのは Skills と MCP だけ**です（[プラグインの可搬性](../dev-methods/plugin-portability.md#標準が用意した逃げ道)）。ただし Copilot は、標準が用意した名前空間 `com.github.copilot/` に置いた固有の要素も読むため、可搬形式を選んでも Agents や Hooks を諦める必要はありません。公式は、**配置場所を変える必要がなければ、新しく作る Plugin には Agent Plugins 1.0 を勧めています**。既存の Plugin を移行する必要はありません。
+持ち出せる標準の構成要素は、1.0.0 では Skills と MCP、1.1.0 では可搬フックも含みます。移行先クライアントが宣言した版と必要なイベントに対応しているか確認してください。Copilot 固有の要素を併用する方法は[プラグインの可搬性](../dev-methods/plugin-portability.md#標準が用意した逃げ道)を参照してください。既存の Plugin を一律に移行する必要はありません。
 
 | 判断 | 選ぶ形式 |
 |------|---------|

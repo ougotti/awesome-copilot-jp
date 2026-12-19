@@ -1,12 +1,12 @@
 # MCP サーバーの Skill を Claude Code・VS Code で使う
 
-> **対象ツール**: Claude Code・GitHub Copilot（VS Code） ｜ **実行環境**: CLI / IDE ｜ **対象読者**: MCP サーバーを使う開発者・チーム管理者 ｜ **最終更新**: 2026-11-28
+> **対象ツール**: Claude Code・GitHub Copilot（VS Code） ｜ **実行環境**: CLI / IDE ｜ **対象読者**: MCP サーバーを使う開発者・チーム管理者 ｜ **最終更新**: 2026-12-19
 
 たとえば、社内の文書サーバーが検索ツールと「週報を作る」Skill を一緒に配っていれば、利用者は週報のテンプレートを各リポジトリにコピーせずに済みます。サーバーが **Skills over MCP** に対応していると、チャットの入力欄で提供元を確認し、その手順を呼び出せます。
 
 | 使う環境 | 提供元・状態 | 始める前に確認すること |
 |---|---|---|
-| Claude Code の対話型ターミナル | Anthropic / Official / Preview（公開ベータ） | 公式ガイドの要件は v2.1.331 以降。ターミナルで `claude --version` を確認する。Anthropic への直接接続、対応モデル、サインイン方法に応じた提供条件がある。[対応環境](https://code.claude.com/docs/en/mcp#where-mcp-skills-are-supported) |
+| Claude Code の対話型ターミナル | Anthropic / Official / GA（v2.1.353、2026-12-18 UTC） | `claude --version` でバージョンを確認する。対応モデル、接続方法、サインインと組織設定に応じた提供条件がある。[対応環境](https://code.claude.com/docs/en/mcp#where-mcp-skills-are-supported) |
 | VS Code の Copilot Agent Host セッション | Microsoft / Official / Preview | VS Code 1.147 以降。設定で `chat.agentHost.mcpSkills.enabled` が有効か確認し、Copilot の新しいチャットを開く。[Microsoft の利用例](https://techcommunity.microsoft.com/blog/azuredevcommunityblog/skills-over-mcp-are-now-available-in-vs-code/4574580) |
 
 ## 接続済みのサーバーで一つ試す
@@ -29,8 +29,8 @@
 
 | 環境 | 確認する場所 |
 |---|---|
-| Claude Code のターミナル | `/mcp` で接続先と Protocol を確認する。サーバー側で MCP `2026-07-28` 以降と Skills 拡張に対応しているかを確かめる。クラウドセッションや `claude -p` はこのベータの対象外。 |
-| Claude Team / Enterprise の利用者 | `/login` で利用する場合、既定はオフ。コネクタ経由なら管理者が組織の Skills と Connectors の **Skills over MCP** を確認する。それ以外のサーバーなら、管理設定の `disableDirectMcpSkills` が `false` かを確認する。 |
+| Claude Code のターミナル | `/mcp` で接続先と Protocol を確認する。サーバー側で MCP `2026-07-28` 以降と Skills 拡張に対応しているかを確かめる。`claude -p`・Agent SDK・GitHub Actions は対象外。一部の Cloud セッションは対応するが `claude --cloud` は対象外。[対応環境](https://code.claude.com/docs/en/mcp#where-mcp-skills-are-supported) |
+| Claude Team / Enterprise の利用者 | 2026-12-19 時点では `/login` で利用する場合、既定はオフ。コネクタ経由なら管理者が組織の Skills と Connectors の **Skills over MCP** を確認する。それ以外のサーバーなら、管理設定の `disableDirectMcpSkills` が `false` かを確認する。[提供条件](https://code.claude.com/docs/en/mcp#mcp-skill-availability) |
 | VS Code の Copilot | Agent Host 用の MCP 設定にサーバーがあるかを確認する。機能を有効にした後の新しいセッションで、Skills ページの **Skills from …** に配布元が出るかを見る。 |
 
-公開ベータの利用条件は2026-11-28に公式資料で確認しました。本記事の手順は実機未検証です。[Anthropic のトラブルシューティング](https://code.claude.com/docs/en/mcp#troubleshoot-mcp-skills) ／ [VS Code の実装と確認手順](https://github.com/microsoft/vscode/pull/345956)
+Claude Code の提供条件は 2026-12-19 に公式資料で確認しました。本記事の手順は実機未検証です。[Claude Code v2.1.353](https://github.com/anthropics/claude-code/releases/tag/v2.1.353) ／ [Anthropic のトラブルシューティング](https://code.claude.com/docs/en/mcp#troubleshoot-mcp-skills) ／ [VS Code の実装と確認手順](https://github.com/microsoft/vscode/pull/345956)
