@@ -2,7 +2,7 @@
 
 > **対象ツール**: ツール横断（MCP server の開発者・MCP に対応したホスト） ｜ **実行環境**: CLI / IDE / Cloud / Chat UI ｜ **対象読者**: エンジニア・組織の導入担当 ｜ **最終更新**: 2026-12-19
 
-> [MCP Skills 拡張](https://modelcontextprotocol.io/extensions/skills/overview)（`io.modelcontextprotocol/skills`、[SEP-2640](https://modelcontextprotocol.io/seps/2640-skills-extension)）は、`SKILL.md` を含む Skill のディレクトリを、**ファイルとしてではなく MCP の Resources として**届ける公式の拡張です。MCP server が自分の tool の使い方を Skill として一緒に配れるようになります。このページでは、ファイルで配る Skill との違い、仕組み、対応状況、ホストに課された承認とセキュリティの要件を整理します。内容は 2026-11-28 に一次資料で確認したもので、実機・SDK での検証は行っていません。
+> [MCP Skills 拡張](https://modelcontextprotocol.io/extensions/skills/overview)（`io.modelcontextprotocol/skills`、[SEP-2640](https://modelcontextprotocol.io/seps/2640-skills-extension)）は、`SKILL.md` を含む Skill のディレクトリを、**ファイルとしてではなく MCP の Resources として**届ける公式の拡張です。MCP server が自分の tool の使い方を Skill として一緒に配れるようになります。このページでは、ファイルで配る Skill との違い、仕組み、対応状況、ホストに課された承認とセキュリティの要件を整理します。初稿の一次資料確認は 2026-11-28、Claude Code の正式提供は 2026-12-19 に確認しました。実機・SDK での検証は行っていません。
 
 ---
 
@@ -114,7 +114,7 @@ skill://<Skill のパス>/<Skill 内のファイルパス>
 
 ## 3. 対応状況
 
-2026-11-28 に各製品の案内と [MCP 作業部会の実装一覧](https://github.com/modelcontextprotocol/ext-skills/blob/ba23984ab9859c88663d1ce1d93fa81942cae5a2/docs/implementations.md)を照合しました。実装一覧には各開発元の自己申告も含まれます。
+2026-11-28 に各製品の案内と [MCP 作業部会の実装一覧](https://github.com/modelcontextprotocol/ext-skills/blob/ba23984ab9859c88663d1ce1d93fa81942cae5a2/docs/implementations.md)を照合し、Claude Code の行を 2026-12-19 に更新しました。実装一覧には各開発元の自己申告も含まれます。
 
 Claude Code と VS Code の Copilot では、接続先の Skill をチャットから呼び出せます。利用条件と承認画面の読み方は[利用者向けの手順](use-mcp-skills.md)にまとめました。
 
