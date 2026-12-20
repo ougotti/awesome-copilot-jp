@@ -1,6 +1,6 @@
 # コーディングエージェントの選び方
 
-> **対象ツール**: ツール横断（Claude Code・Codex・Qwen Code・OpenCode・Bionic・Jules・Antigravity） ｜ **実行環境**: CLI / デスクトップ / IDE / Cloud ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-01
+> **対象ツール**: ツール横断（Claude Code・Codex・Qwen Code・OpenCode・Bionic・Jules・Antigravity） ｜ **実行環境**: CLI / デスクトップ / IDE / Cloud ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-21
 
 > ターミナルやデスクトップで動く「コーディングエージェント」は、2026 年時点で選択肢が増えました。よく「Claude Code は Claude 中心、Codex は OpenAI 中心」のようにモデル系列で語られますが、**その分類は実態を半分しか説明していません**。本ページでは、何が本当に違うのかを整理します。
 
@@ -177,13 +177,15 @@ LM Studio が 2026-07-16 に公開した、**オープンモデル向けのデ�
 
 **非同期・クラウド型**を選ぶときは、タスクを渡す入口と結果をレビューする時点も確認します。
 
-**Jules**（Google Labs、Official／`状態`: GA）は、GitHub のリポジトリと issue（または Web 画面）からタスクを渡すと、リポジトリを **Google Cloud VM へ clone**し、計画を立てて複数ファイルの変更を行い、テストを実行して PR を作成します。IDE 統合を持たず、**その場で対話するのではなく「投げて後で確認する」**運用が前提です。承認ゲートは計画時と PR レビュー時の 2 か所にあります。
+**Jules**（Google Labs、Official）は、**2026-11-11 から読み取り専用になり、2026-12-31 に終了します**（2026-10-29 告知）。以下は提供中の説明として残します。書き出しの手順と乗り換え先の比較は **[Jules が終わるとき](jules-migration.md)** にまとめました。
+
+Jules は、GitHub のリポジトリと issue（または Web 画面）からタスクを渡すと、リポジトリを **Google Cloud VM へ clone**し、計画を立てて複数ファイルの変更を行い、テストを実行して PR を作成するエージェントでした。IDE 統合を持たず、**その場で対話するのではなく「投げて後で確認する」**運用が前提で、承認ゲートは計画時と PR レビュー時の 2 か所にありました。
 
 **Antigravity**（Google）の以下の説明は、2025-11-20 の Preview 発表時点のものです。現行の製品には IDE のほか CLI と SDK もあります。[現在の製品一覧](https://antigravity.google/)
 
 発表時の IDE では、**Manager View** で複数エージェントを別ワークスペースで並行して走らせ、状態・生成物（Artifacts：計画・パッチ・ログ・スクリーンショット）・承認待ちの項目を 1 つの画面から確認します。発表時の対応モデルは Gemini 3 Pro・Claude Sonnet 4.5・GPT-OSS でした。
 
-| 軸 | 対話・同期型（Claude Code / Codex / Qwen Code / OpenCode / Bionic） | 投げてレビュー（Jules） | 並行監視（Antigravity の Manager View） |
+| 軸 | 対話・同期型（Claude Code / Codex / Qwen Code / OpenCode / Bionic） | 投げてレビュー（Jules。2026-12-31 終了） | 並行監視（Antigravity の Manager View） |
 |----|---|---|---|
 | 主な使い方 | その場で指示し、応答を見ながら進める | タスクを渡し、後で PR を確認する | 複数タスクを並行して投げ、1 画面で監視する |
 | 実行場所 | 手元の端末（ローカルまたは自分のクラウド） | Google Cloud VM（提供元管理） | エディタから起動し、バックグラウンドで実行 |
@@ -210,6 +212,7 @@ LM Studio が 2026-07-16 に公開した、**オープンモデル向けのデ�
 - [Introducing LM Studio Bionic](https://lmstudio.ai/blog/introducing-lm-studio-bionic) — Bionic の発表記事（公式・2026-07-16）
 - [Claude Code 公式ドキュメント](https://code.claude.com/docs/) ／ [Codex 公式ドキュメント](https://developers.openai.com/codex/cli)
 - [Jules](https://jules.google/) — Google Labs の公式サイト（ワークフロー・利用方法）
+- [Jules Turndown](https://jules.google/docs/changelog/2026-10-29) — 終了の告知（Google 公式・2026-10-29）
 - [Build with Google Antigravity](https://developers.googleblog.com/build-with-google-antigravity-our-new-agentic-development-platform/) — 公開時の発表記事（公式・2025-11-20）
 
 ---
