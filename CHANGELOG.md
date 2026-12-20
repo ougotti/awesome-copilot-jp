@@ -5,6 +5,11 @@
 2026-12
 -------
 
+- **2026-12-20** upstream の更新通知 2 件に対応した。
+  - [Agents 一覧](docs/copilot/agents.md)から `sap-integration-suite-copilot` を外し、225 件にした。2026-12-07 に、作者が管理する外部の Plugin（rameshvaranganti/sap-integration-suite-copilot）へ移ったための削除で、移行先を点検の注記に載せた（[#355](https://github.com/ougotti/awesome-copilot-jp/issues/355)）。
+  - [Codex カタログ](docs/codex/catalog.md#api-key-向けのカタログに加わった-plugin2026-12)に、`openai/plugins` の API key 向けカタログ（`api_marketplace.json`）に加わった `daybreak-red-team`・`sofa` と、通知の後に加わった `defense-factory` を、必要なアカウントと導入前に確かめることとともに追加した（[#356](https://github.com/ougotti/awesome-copilot-jp/issues/356)）。
+  - `scripts/known-files.json` を upstream の現状に合わせた。各 Plugin の `plugin.json`・README・Skill は 2026-12-20 に確認した。実機での導入は行っていない。
+
 - **2026-12-19** [12月12日〜12月19日の最新動向](docs/dev-methods/agent-updates-2026-12-19.md)を追加。Agent Plugins 1.1 と Copilot CLI の可搬フック、Claude Code の MCP Skills 正式提供、Copilot Cloud の dotfiles、Codex CLI 0.178.0 の JSONL 出力を掲載。[プラグインの可搬性](docs/dev-methods/plugin-portability.md)と[MCP Skills の利用手順](docs/dev-methods/use-mcp-skills.md)も更新した（[#360](https://github.com/ougotti/awesome-copilot-jp/issues/360)）。
 
 - **2026-12-16** [Copilot の利用指標の数え方が変わるとき](docs/copilot/metrics-definition-changes.md)を追加。

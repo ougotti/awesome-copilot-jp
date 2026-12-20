@@ -1,12 +1,14 @@
 # Agents 一覧と活用ガイド
 
-> **対象ツール**: GitHub Copilot ｜ **実行環境**: IDE（VS Code 等）／ CLI ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-11-28
+> **対象ツール**: GitHub Copilot ｜ **実行環境**: IDE（VS Code 等）／ CLI ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-20
 
-> [github/awesome-copilot](https://github.com/github/awesome-copilot) で公開されている **226 個の Agents** を日本語で解説します。
+> [github/awesome-copilot](https://github.com/github/awesome-copilot) で公開されている **225 個の Agents** を日本語で解説します。
 >
 > **2026-10-16 の点検**: upstream で 2026-03〜08 に削除された 22 件（`polyglot-test-*` の 8 件、Beast モード系 4 件、`semantic-kernel-*`・`microsoft-agent-framework-*` の 4 件、`winui3-expert`・`modernize-java`・`gem-critic`・`gem-*-mobile` など）を一覧から外しました。外部 Plugin への置き換えや重複整理によるもので、同じ用途は [Copilot Plugins](plugins.md) や Skills で探せる場合があります。
 
 > **2026-11-28 の点検**　GEM チームの定義整理で `gem-designer` が削除されました。AI Team の開発・進行管理・QA は、作者が管理する外部プラグインで引き続き利用できます。[GEM の変更履歴](https://github.com/github/awesome-copilot/commit/42477fef1c9d66efc882b4c91b3ff3b340f1724c) ／ [AI Team の移行記録](https://github.com/github/awesome-copilot/pull/6575) ／ [移行先の Agents](https://github.com/denis-a-evdokimov/ai-team-orchestration/tree/main/plugins/ai-team-orchestration/com.github.copilot/agents)
+
+> **2026-12-20 の点検**　`sap-integration-suite-copilot` と、それが使う `sap-cloud-integration` Skill が 2026-12-07 に削除されました。作者が管理する外部の Plugin（[rameshvaranganti/sap-integration-suite-copilot](https://github.com/rameshvaranganti/sap-integration-suite-copilot)、Community・MIT License）へ移ったためで、SAP Integration Suite（iFlow・Groovy・マッピング）の開発支援は引き続きそちらで使えます。中身は作者のリポジトリで更新されるため、導入前に同梱物を確かめてください（[Skill / Plugin のセキュリティ](../dev-methods/skill-security.md#2-導入前に何を確認するか)）。[削除の commit](https://github.com/github/awesome-copilot/commit/506f747d8a)
 
 ## Agents とは
 
@@ -558,7 +560,6 @@ Copilot Chat のエージェント選択で、ビルトインエージェント�
 | [`new-relic-apm.agent.md`](https://github.com/github/awesome-copilot/blob/main/agents/new-relic-apm.agent.md) | New Relic APM 調査 | 設定済みの New Relic MCP でエラー、遅延、トランザクション、デプロイ影響を調査 |
 | [`new-relic-finops.agent.md`](https://github.com/github/awesome-copilot/blob/main/agents/new-relic-finops.agent.md) | New Relic FinOps 分析 | New Relic MCP と Cloud Cost Intelligence のデータで支出、異常、予算、配賦を分析 |
 | [`new-relic-kubernetes.agent.md`](https://github.com/github/awesome-copilot/blob/main/agents/new-relic-kubernetes.agent.md) | New Relic Kubernetes 診断 | New Relic MCP と取り込み済みの Kubernetes テレメトリで Pod 障害やスケジューリングを調査 |
-| [`sap-integration-suite-copilot.agent.md`](https://github.com/github/awesome-copilot/blob/main/agents/sap-integration-suite-copilot.agent.md) | SAP Integration Suite 開発支援 | iFlow、Groovy、マッピングの設計・調査。Cloud Integration では `sap-cloud-integration` Skill と参照資料が必要 |
 
 ---
 
@@ -612,7 +613,7 @@ Copilot Chat のエージェント選択で、ビルトインエージェント�
 
 ## まとめ
 
-Agents は **226 ファイル** あり、以下のカテゴリに分類されます：
+Agents は **225 ファイル** あり、以下のカテゴリに分類されます：
 
 | カテゴリ | ファイル数 | 主な用途 |
 |---------|----------|---------|

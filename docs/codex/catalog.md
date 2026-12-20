@@ -1,6 +1,6 @@
 # Codex Agent Skills カタログ
 
-> **対象ツール**: Codex（OpenAI） ｜ **実行環境**: CLI（ターミナル） ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-01
+> **対象ツール**: Codex（OpenAI） ｜ **実行環境**: CLI（ターミナル） ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-20
 
 [openai/skills](https://github.com/openai/skills) 収録スキルの全一覧です。導入手順・最初に試すスキル・3 層の違いは [Codex ガイド](README.md) を参照してください。
 
@@ -18,6 +18,18 @@
 | `/plugins`（Codex CLI 0.147.0 以降） | ローカル・個人・ワークスペース・リモートのカタログを横断して探す | Official（[導入手順](README.md#5-plugin-でまとめて配る2026-08-の追加)） |
 
 `openai/skills` の Curated にあった Figma・Notion・Linear・Sentry・Vercel・Cloudflare などは、`openai/plugins` では **Skill に MCP や app を組み合わせた Plugin** として置かれています。同じ名前でも構成が違うため、Skill 単体の感覚で入れず、同梱する MCP・接続先・必要なアカウントを導入前に確認してください（[Skill / Plugin のセキュリティ](../dev-methods/skill-security.md#2-導入前に何を確認するか)）。
+
+### API key 向けのカタログに加わった Plugin（2026-12）
+
+`openai/plugins` には marketplace 定義が 2 つあります。[`marketplace.json`](https://github.com/openai/plugins/blob/main/.agents/plugins/marketplace.json) と、[`api_marketplace.json`](https://github.com/openai/plugins/blob/main/.agents/plugins/api_marketplace.json)（名前は `openai-api-curated`）です。追加の commit は、後者を **API key で Codex を使う人向けのカタログ**と説明しています。2026-12 に加わった次の 3 つは、`api_marketplace.json` にだけ載っています（2026-12-20 確認）。
+
+| Plugin | 提供元 | 状態 | 内容 | 導入前に確かめること |
+|---|---|---|---|---|
+| [`daybreak-red-team`](https://github.com/openai/plugins/tree/main/plugins/daybreak-red-team)（Daybreak Red Team） | Official（OpenAI） | Experimental（README に alpha と記載） | 認可された対象への hosted のセキュリティ評価。範囲の定義、対象の接続、進行の監視、結果のレビューを Skill とローカルの MCP server で行う | **承認されたプロジェクトの API key が必要**で、入れただけでは使えない。試験してよい対象と範囲を先に決める。Linux で単独に動かす場合は、別の runtime のダウンロードと AppArmor の設定（sudo）が要ることがある。README は、ダウンロードの checksum は発行者の署名ではないと書いている |
+| [`defense-factory`](https://github.com/openai/plugins/tree/main/plugins/defense-factory)（Daybreak） | Official（OpenAI、Apache-2.0） | 記載なし | Codex のチャットで使うローカルのセキュリティ Skill。`SECURITY.md` の方針のレビュー、checkout の scan、指摘の修正 | クラウドで継続検査する Daybreak Defense Factory（Preview）とは入口が違う（[Codex Cloud ガイド](cloud.md#5-daybreak-defense-factory-で検査結果をレビューする)）。修正を取り込む前に差分とテストを見る |
+| [`sofa`](https://github.com/openai/plugins/tree/main/plugins/sofa)（Stack Overflow for Agents） | Official（Stack Overflow） | 記載なし | エージェント向けの Stack Overflow の知識と Playbook を検索し、投稿・投票する。接続先は Stack Overflow の hosted MCP | **SOFA のアカウントが必要**。投稿は公開されることがある。同梱の Skill は、検索の前に secret・個人情報・社内のホスト名やコードを取り除き、投稿の内容を信頼しない入力として扱うよう指示している。社内の情報を検索語や投稿に入れない運用を決めておく |
+
+ChatGPT のアカウントでサインインした Codex に同じ Plugin が出るかは、本ガイドでは確かめていません。`/plugins` の画面で確認してください。
 
 > **表の読み方**: 「入力」「生成物」「人が確認すべき点」は、各スキルの用途から**本ガイドが整理した目安**です。正確な仕様と最新の収録内容は [openai/skills](https://github.com/openai/skills) の各 `SKILL.md` を確認してください。
 
