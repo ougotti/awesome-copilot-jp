@@ -5,6 +5,11 @@
 2026-12
 -------
 
+- **2026-12-21** [サブエージェントがさらにサブエージェントを起動するとき](docs/dev-methods/nested-subagents.md)を追加。
+  - Claude Code（既定で main の下に 3 層）と OpenCode v2.6.0（2026-12-17、既定で 2 層）の入れ子の委任について、深さの設定、子を起動できる役の絞り方、tool・権限のモード・MCP・モデルの引き継ぎ、止め方を整理した。Codex のサブエージェントが親の sandbox と承認を受け継ぐこと、Copilot CLI のサブエージェントが既定でリポジトリの custom instructions を読まないことも載せた。
+  - 入れ子で起きやすいこと（費用の掛け算、依頼の意図の薄まり、権限の広がり）と、使う前に決めることを本記事の提案として分けた。OpenCode の changelog とドキュメントの食い違いは未解決のまま記載した。Hacker News の議論は「コミュニティの見方」として分けた。
+  - [マルチエージェントを使う境界線](docs/dev-methods/multi-agent.md#8-通信コンテキストコスト権限停止条件)から誘導した。各ツールの公式資料は 2026-12-21 に確認した。実機での検証は行っていない。
+
 - **2026-12-20** upstream の更新通知 2 件に対応した。
   - [Agents 一覧](docs/copilot/agents.md)から `sap-integration-suite-copilot` を外し、225 件にした。2026-12-07 に、作者が管理する外部の Plugin（rameshvaranganti/sap-integration-suite-copilot）へ移ったための削除で、移行先を点検の注記に載せた（[#355](https://github.com/ougotti/awesome-copilot-jp/issues/355)）。
   - [Codex カタログ](docs/codex/catalog.md#api-key-向けのカタログに加わった-plugin2026-12)に、`openai/plugins` の API key 向けカタログ（`api_marketplace.json`）に加わった `daybreak-red-team`・`sofa` と、通知の後に加わった `defense-factory` を、必要なアカウントと導入前に確かめることとともに追加した（[#356](https://github.com/ougotti/awesome-copilot-jp/issues/356)）。
