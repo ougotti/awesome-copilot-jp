@@ -10,11 +10,11 @@
 
 ## 🆕 最近の更新
 
+- **2026-12-21** [Jules が終わるとき](docs/dev-methods/jules-migration.md)を追加。12-31 の終了までに書き出すもの、Jules を呼んでいる script や CI の探し方、Antigravity へ移るときに置き換えがない機能、Copilot・Codex・Claude Code のクラウドで動くエージェントとの比べ方をまとめた。
 - **2026-12-20** [Codex カタログ](docs/codex/catalog.md#api-key-向けのカタログに加わった-plugin2026-12)に、API key 向けのカタログに加わった Daybreak Red Team・Daybreak・Stack Overflow for Agents を追加。[Agents 一覧](docs/copilot/agents.md)から外部の Plugin へ移った SAP Integration Suite の Agent を外し、225 件にした。
 - **2026-12-19** [12月12日〜12月19日の最新動向](docs/dev-methods/agent-updates-2026-12-19.md)を追加。Agent Plugins 1.1 の可搬フック、Claude Code の MCP Skills 正式提供、Copilot Cloud の dotfiles、Codex CLI の JSONL 出力を整理した。
 - **2026-12-16** [Copilot の利用指標の数え方が変わるとき](docs/copilot/metrics-definition-changes.md)を追加。12-10 から code review が cloud agent として数えられなくなった修正と、1 月の adoption phase の定義の変更について、報告と比較の区切りの扱い方をまとめた。
 - **2026-12-14** [AI駆動開発のフレームワークとスキル集の選び方](docs/dev-methods/ai-development-workflows.md)を追加。pstackとgstackの試し方を紹介し、経費一覧のCSV出力を例に9つの手法で何を決め、どう検証するかを比較した。
-- **2026-12-13** [AI-DLC の成果物を要件からテストまで追う](docs/dev-methods/aidlc-artifacts.md)を追加。公式の成果物の所在と生成条件を整理し、経費精算の要件を設計・実装・テストと照合するレビュー例を載せる。
 
 <!--
   メンテナ向けの注記
@@ -144,7 +144,7 @@
 | ドキュメント | 提供元 | 状態 | 環境 | 内容 |
 |-------------|-------|------|------|------|
 | **[AI駆動開発のフレームワークとスキル集の選び方](docs/dev-methods/ai-development-workflows.md)** | 本ガイド | — | CLI / IDE | pstack・gstack・Superpowers・Spec Kit・AI-DLC などの使い分けと、CSV出力の依頼で比べる成果物・検証方法 |
-| **[コーディングエージェントの選び方](docs/dev-methods/coding-agents.md)** | 本ガイド | — | CLI / デスクトップ / IDE / Cloud | Claude Code・Codex・Qwen Code・OpenCode・Bionic の比較と選定軸。Jules・Antigravity との同期/非同期の軸 |
+| **[コーディングエージェントの選び方](docs/dev-methods/coding-agents.md)** | 本ガイド | — | CLI / デスクトップ / IDE / Cloud | Claude Code・Codex・Qwen Code・OpenCode・Bionic の比較と選定軸。Jules（2026-12-31 終了）・Antigravity との同期/非同期の軸 |
 | **[skills.sh ガイド](docs/dev-methods/skills-sh.md)** | Community | GA | CLI | Agent Skills の検索・導入ポータルと用途別の定番スキル |
 | **[mattpocock/skills](docs/dev-methods/mattpocock-skills.md)** | Community | GA | CLI | 要件整理〜仕様化〜TDD〜レビューの手順スキル |
 | **[superpowers](docs/dev-methods/superpowers.md)** | Community | GA | CLI | SDLC スキルフレームワーク（複数ツール対応） |
@@ -165,6 +165,7 @@
 | **[Hermes Agent](docs/dev-methods/hermes-agent.md)** | 本ガイド | — | CLI / Cloud / Chat UI | 常駐して Telegram などへ連絡してくる OSS エージェント。置き場所・モデルの選び方・「変化があったときだけ知らせる」cron・費用の構造・公開前の最低ライン |
 | **[チームで常設するエージェント](docs/dev-methods/team-automations.md)** | 本ガイド | — | Cloud | Copilot Automations の personal / shared（名義・課金・承認）、Agentic Workflows との選び方、trigger と入力の信頼、費用の上限の止まり方、自己改善の改善案の判断、Agent Merge |
 | **[エージェントの周辺ツールが終わるとき](docs/dev-methods/tool-exit-plan.md)** | 本ガイド | — | CLI / Cloud | Conductor の終了を例に、期限までの書き出し・Git での持ち出し・認証の片づけ、周辺ツールに預けているものの層、退出しやすいツールの選び方 |
+| **[Jules が終わるとき](docs/dev-methods/jules-migration.md)** | 本ガイド | — | Cloud / CLI | 12-31 の終了までの書き出しと片づけ、Antigravity で置き換えがない機能、Copilot・Codex・Claude Code のクラウドで動くエージェントの始め方・動く場所・人が確かめる時点の比較 |
 | **[Claude Managed Agents をどこで動かすか](docs/dev-methods/managed-agents-hosting.md)** | 本ガイド | — | Cloud | Claude API・Claude Platform on AWS・Amazon Bedrock・self-hosted の運営・請求・記録の置き場所・ID・使えない機能、選ぶ前に決めること |
 | **[使っているモデルが廃止されるとき](docs/dev-methods/model-retirement.md)** | 本ガイド | — | IDE / CLI / Cloud | Copilot・Claude・OpenAI の廃止の告知期間、custom agent・設定・CI に書いたモデル名の探し方、版の固定と alias の使い分け、代替モデルで確かめること |
 | **[ループエンジニアリング](docs/dev-methods/loop-engineering.md)** | 本ガイド | — | CLI / Cloud | エージェントを目標へ向けて回すループの設計・停止条件・落とし穴 |
