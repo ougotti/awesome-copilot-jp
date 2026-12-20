@@ -10,11 +10,11 @@
 
 ## 🆕 最近の更新
 
+- **2026-12-21** [サブエージェントがさらにサブエージェントを起動するとき](docs/dev-methods/nested-subagents.md)を追加。Claude Code の 3 層、OpenCode v2.6.0 の 2 層の入れ子について、深さの設定、権限・モデルの引き継ぎ、止め方、使う前に決めることをまとめた。
 - **2026-12-21** [Jules が終わるとき](docs/dev-methods/jules-migration.md)を追加。12-31 の終了までに書き出すもの、Jules を呼んでいる script や CI の探し方、Antigravity へ移るときに置き換えがない機能、Copilot・Codex・Claude Code のクラウドで動くエージェントとの比べ方をまとめた。
 - **2026-12-20** [Codex カタログ](docs/codex/catalog.md#api-key-向けのカタログに加わった-plugin2026-12)に、API key 向けのカタログに加わった Daybreak Red Team・Daybreak・Stack Overflow for Agents を追加。[Agents 一覧](docs/copilot/agents.md)から外部の Plugin へ移った SAP Integration Suite の Agent を外し、225 件にした。
 - **2026-12-19** [12月12日〜12月19日の最新動向](docs/dev-methods/agent-updates-2026-12-19.md)を追加。Agent Plugins 1.1 の可搬フック、Claude Code の MCP Skills 正式提供、Copilot Cloud の dotfiles、Codex CLI の JSONL 出力を整理した。
 - **2026-12-16** [Copilot の利用指標の数え方が変わるとき](docs/copilot/metrics-definition-changes.md)を追加。12-10 から code review が cloud agent として数えられなくなった修正と、1 月の adoption phase の定義の変更について、報告と比較の区切りの扱い方をまとめた。
-- **2026-12-14** [AI駆動開発のフレームワークとスキル集の選び方](docs/dev-methods/ai-development-workflows.md)を追加。pstackとgstackの試し方を紹介し、経費一覧のCSV出力を例に9つの手法で何を決め、どう検証するかを比較した。
 
 <!--
   メンテナ向けの注記
@@ -183,6 +183,7 @@
 | **[MCP Skills 拡張 — Skill を MCP server から配る](docs/dev-methods/skills-over-mcp.md)** | 本ガイド | — | CLI / IDE / Cloud / Chat UI | SEP-2640 の `skill://` と `skills/list`、対応状況、出所表示・内容に結びついた承認などホストの要件、Inspector での検証 |
 | **[AIエージェントのID・認可・委任権限](docs/dev-methods/agent-identity.md)** | 本ガイド | — | CLI / IDE / Cloud | エージェント固有ID・OAuth scope/token audience・委任権限・control planeの設計 |
 | **[マルチエージェントを使う境界線](docs/dev-methods/multi-agent.md)** | 本ガイド | — | CLI / IDE / Cloud | agent-as-tool・supervisor・peer/teamの使い分け、向く仕事・向かない仕事、導入判断フローチャート |
+| **[サブエージェントがさらにサブエージェントを起動するとき](docs/dev-methods/nested-subagents.md)** | 本ガイド | — | CLI / IDE | Claude Code・OpenCode・Codex・Copilot CLI の入れ子の委任の深さ、tool・権限・モデルの引き継ぎ、止め方、使う前に決めること |
 | **[長時間タスクの信頼性設計](docs/dev-methods/agent-reliability.md)** | 本ガイド | — | CLI / Cloud | time horizonと実行時間の違い、checkpoint・retry・冪等性・reliability budgetの設計、最小テストシナリオ |
 | **[Skill の公開・共有](docs/dev-methods/skill-publishing.md)** | 本ガイド | — | CLI / Chat UI | 共有方法の選び方、Codex 向け Plugin の作成・GitHub 配布・導入・更新。 |
 | **[プラグインの可搬性](docs/dev-methods/plugin-portability.md)** | 本ガイド | — | IDE / CLI | `plugin.json` を見て、他のエージェントへ持ち出せる Plugin かを判定する手順 |

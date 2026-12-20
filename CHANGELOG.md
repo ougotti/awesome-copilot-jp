@@ -5,6 +5,11 @@
 2026-12
 -------
 
+- **2026-12-21** [サブエージェントがさらにサブエージェントを起動するとき](docs/dev-methods/nested-subagents.md)を追加。
+  - Claude Code（既定で main の下に 3 層）と OpenCode v2.6.0（2026-12-17、既定で 2 層）の入れ子の委任について、深さの設定、子を起動できる役の絞り方、tool・権限のモード・MCP・モデルの引き継ぎ、止め方を整理した。Codex のサブエージェントが親の sandbox と承認を受け継ぐこと、Copilot CLI のサブエージェントが既定でリポジトリの custom instructions を読まないことも載せた。
+  - 入れ子で起きやすいこと（費用の掛け算、依頼の意図の薄まり、権限の広がり）と、使う前に決めることを本記事の提案として分けた。OpenCode の changelog とドキュメントの食い違いは未解決のまま記載した。Hacker News の議論は「コミュニティの見方」として分けた。
+  - [マルチエージェントを使う境界線](docs/dev-methods/multi-agent.md#8-通信コンテキストコスト権限停止条件)から誘導した。各ツールの公式資料は 2026-12-21 に確認した。実機での検証は行っていない。
+
 - **2026-12-21** [Jules が終わるとき](docs/dev-methods/jules-migration.md)を追加。
   - 2026-10-29 の告知を受けて、11-11 からの読み取り専用と 12-31 の終了、Jules Tools での書き出しの中身、書き出した環境変数と patch の扱い、Jules を呼んでいる script や CI の探し方、GitHub App の外し方を整理した。
   - Antigravity の移行ページの対応表と、引き継がれない機能（issue の label による起動・PR のコメントへの返信・CI Fixer など）、Remote Agents の permission の既定が確認なしで進む設定であることを載せた。Antigravity・Copilot・Codex Cloud・Claude Code のクラウドの session を、始め方・動く場所・人が確かめる時点で比べた。Hacker News の議論は「コミュニティの見方」として分けた。
