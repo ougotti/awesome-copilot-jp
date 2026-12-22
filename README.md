@@ -10,11 +10,11 @@
 
 ## 🆕 最近の更新
 
+- **2026-12-22** [superpowers](docs/dev-methods/superpowers.md#最近の動き)に「最近の動き」を追加。v6.4.1〜v7.1.0（2026-09〜12）の brainstorming の作り直しと質問の減らし方、計画を決めたことだけで書く形、Native 実行、main への無断コミットと未コミットのファイルの削除を防ぐ変更をまとめ、古くなっていたワークフローの順序とスキルの説明を直した。
 - **2026-12-21** [サブエージェントがさらにサブエージェントを起動するとき](docs/dev-methods/nested-subagents.md)を追加。Claude Code の 3 層、OpenCode v2.6.0 の 2 層の入れ子について、深さの設定、権限・モデルの引き継ぎ、止め方、使う前に決めることをまとめた。
 - **2026-12-21** [Jules が終わるとき](docs/dev-methods/jules-migration.md)を追加。12-31 の終了までに書き出すもの、Jules を呼んでいる script や CI の探し方、Antigravity へ移るときに置き換えがない機能、Copilot・Codex・Claude Code のクラウドで動くエージェントとの比べ方をまとめた。
 - **2026-12-20** [Codex カタログ](docs/codex/catalog.md#api-key-向けのカタログに加わった-plugin2026-12)に、API key 向けのカタログに加わった Daybreak Red Team・Daybreak・Stack Overflow for Agents を追加。[Agents 一覧](docs/copilot/agents.md)から外部の Plugin へ移った SAP Integration Suite の Agent を外し、225 件にした。
 - **2026-12-19** [12月12日〜12月19日の最新動向](docs/dev-methods/agent-updates-2026-12-19.md)を追加。Agent Plugins 1.1 の可搬フック、Claude Code の MCP Skills 正式提供、Copilot Cloud の dotfiles、Codex CLI の JSONL 出力を整理した。
-- **2026-12-16** [Copilot の利用指標の数え方が変わるとき](docs/copilot/metrics-definition-changes.md)を追加。12-10 から code review が cloud agent として数えられなくなった修正と、1 月の adoption phase の定義の変更について、報告と比較の区切りの扱い方をまとめた。
 
 <!--
   メンテナ向けの注記

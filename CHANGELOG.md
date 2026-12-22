@@ -5,6 +5,11 @@
 2026-12
 -------
 
+- **2026-12-22** [superpowers](docs/dev-methods/superpowers.md#最近の動き)に「最近の動き」の節を追加した。
+  - v6.4.1〜v7.1.0（2026-09-19〜12-12）のリリースノートから、brainstorming の作り直し（v7.0.0）と質問を減らす 3 回の調整、v7.1.0 の小さな修正の近道、計画に決めたことだけを書く形（v6.4.2）、`executing-plans` の Native 実行、main への無断コミットと未コミットのファイルの削除を防ぐ変更を整理した。Claude Code の圧縮でスキルが 20,000 文字で切れる件、Windows のフックの修正、agent 製の PR の受け付け方針も載せた。
+  - 古くなっていた説明を直した。ワークフローの順序（worktree の準備は計画の承認後）、brainstorming・writing-plans・executing-plans・requesting-code-review・finishing-a-development-branch・test-driven-development の説明、対応ツール、Qwen Code の導入手順。
+  - 更新するときに確かめることを本記事の提案として分け、Hacker News の議論は「コミュニティの見方」として分けた。リリースノートと README は 2026-12-22 に確認した。実機での検証は行っていない。
+
 - **2026-12-21** [サブエージェントがさらにサブエージェントを起動するとき](docs/dev-methods/nested-subagents.md)を追加。
   - Claude Code（既定で main の下に 3 層）と OpenCode v2.6.0（2026-12-17、既定で 2 層）の入れ子の委任について、深さの設定、子を起動できる役の絞り方、tool・権限のモード・MCP・モデルの引き継ぎ、止め方を整理した。Codex のサブエージェントが親の sandbox と承認を受け継ぐこと、Copilot CLI のサブエージェントが既定でリポジトリの custom instructions を読まないことも載せた。
   - 入れ子で起きやすいこと（費用の掛け算、依頼の意図の薄まり、権限の広がり）と、使う前に決めることを本記事の提案として分けた。OpenCode の changelog とドキュメントの食い違いは未解決のまま記載した。Hacker News の議論は「コミュニティの見方」として分けた。
