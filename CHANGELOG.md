@@ -5,6 +5,11 @@
 2026-12
 -------
 
+- **2026-12-22** [mattpocock/skills](docs/dev-methods/mattpocock-skills.md#最近の動き)に「最近の動き」の節を追加した。
+  - v1.3.0〜v1.3.2（2026-10）と、その後の未リリースの変更を整理した。用語集の `CONTEXT.md` から `GLOSSARY.md` への改名、Skill の呼び出し方の統一、サブエージェントの始め方、`code-review` と `implement` の直し、`setup-pre-commit` の削除、試験中の Skill を載せた。
+  - Claude Code の公式マーケットプレイスが指すのは 2026-10-09 のコミットで、v1.3.2 の一部と以後の変更がまだ入らないことを、導入方法ごとの違いとして載せた。`/code-review` の名前の重なりと、サブエージェントが増え続ける既知の問題も載せた。
+  - 残っていた `CONTEXT.md` の記述を直し、GitHub Copilot のプラグインと、コミットを固定する導入手順を追加した。更新するときに確かめることは本記事の提案、Hacker News の議論は「コミュニティの見方」として分けた。upstream は 2026-12-22 に確認した。実機での検証は行っていない。
+
 - **2026-12-22** [superpowers](docs/dev-methods/superpowers.md#最近の動き)に「最近の動き」の節を追加した。
   - v6.4.1〜v7.1.0（2026-09-19〜12-12）のリリースノートから、brainstorming の作り直し（v7.0.0）と質問を減らす 3 回の調整、v7.1.0 の小さな修正の近道、計画に決めたことだけを書く形（v6.4.2）、`executing-plans` の Native 実行、main への無断コミットと未コミットのファイルの削除を防ぐ変更を整理した。Claude Code の圧縮でスキルが 20,000 文字で切れる件、Windows のフックの修正、agent 製の PR の受け付け方針も載せた。
   - 古くなっていた説明を直した。ワークフローの順序（worktree の準備は計画の承認後）、brainstorming・writing-plans・executing-plans・requesting-code-review・finishing-a-development-branch・test-driven-development の説明、対応ツール、Qwen Code の導入手順。
