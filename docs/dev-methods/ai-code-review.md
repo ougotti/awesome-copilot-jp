@@ -242,6 +242,7 @@ npm run judge -- --candidate ./findings --provider openai --model <model-id> \
 
 ## 関連ドキュメント
 
+- [デジタル庁「AI駆動開発実践ガイドブック」を自分のチームで使う](digital-agency-ai-dev-guidebook.md) — 政府の指針から、テストの守り方・指示ファイル・権限の設定を取り入れる
 - [人の仕事はどこに移るか](human-role.md) — レビューが律速になるときの対策と、人が持ち続ける仕事
 - [AI コードレビューはどの指示を読むか](review-instructions.md) — 指示ファイルの参照元（head / base）、レビュー基準の更新・検証・CODEOWNERS での承認
 - [AI に PR の承認を任せる前に決めること](ai-pr-approvals.md) — Claude Approvals・Copilot approvals で任せる範囲、方針の変更権限、ブランチ保護との組み合わせ
