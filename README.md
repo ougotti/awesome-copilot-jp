@@ -10,11 +10,11 @@
 
 ## 🆕 最近の更新
 
+- **2026-12-23** [Claude の組織プランで既定がオンに変わるとき](docs/claude-code/default-changes-2027-01.md)を追加。2027-01-06〜01-21 に Claude Motion・Web 検索・サインインコードの検索・MCP サーバーの Skill の既定がオンに変わる前に、オフのまま残す操作と期限、残すかどうかの決め方をまとめた。
 - **2026-12-22** [mattpocock/skills](docs/dev-methods/mattpocock-skills.md#最近の動き)に「最近の動き」を追加。用語集の `GLOSSARY.md` への改名、導入方法による中身の新しさの違い、未リリースの変更、`/code-review` の名前の重なりなどの既知の問題をまとめ、GitHub Copilot への導入手順を足した。
 - **2026-12-22** [superpowers](docs/dev-methods/superpowers.md#最近の動き)に「最近の動き」を追加。v6.4.1〜v7.1.0（2026-09〜12）の brainstorming の作り直しと質問の減らし方、計画を決めたことだけで書く形、Native 実行、main への無断コミットと未コミットのファイルの削除を防ぐ変更をまとめ、古くなっていたワークフローの順序とスキルの説明を直した。
 - **2026-12-21** [サブエージェントがさらにサブエージェントを起動するとき](docs/dev-methods/nested-subagents.md)を追加。Claude Code の 3 層、OpenCode v2.6.0 の 2 層の入れ子について、深さの設定、権限・モデルの引き継ぎ、止め方、使う前に決めることをまとめた。
 - **2026-12-21** [Jules が終わるとき](docs/dev-methods/jules-migration.md)を追加。12-31 の終了までに書き出すもの、Jules を呼んでいる script や CI の探し方、Antigravity へ移るときに置き換えがない機能、Copilot・Codex・Claude Code のクラウドで動くエージェントとの比べ方をまとめた。
-- **2026-12-20** [Codex カタログ](docs/codex/catalog.md#api-key-向けのカタログに加わった-plugin2026-12)に、API key 向けのカタログに加わった Daybreak Red Team・Daybreak・Stack Overflow for Agents を追加。[Agents 一覧](docs/copilot/agents.md)から外部の Plugin へ移った SAP Integration Suite の Agent を外し、225 件にした。
 
 <!--
   メンテナ向けの注記
@@ -126,6 +126,7 @@
 | ドキュメント | 提供元 | 状態 | 環境 | 内容 |
 |-------------|-------|------|------|------|
 | **[Claude Code の接続診断](docs/claude-code/connection-diagnostics.md)** | 本ガイド | — | CLI | API の応答と claude.ai のログイン情報の保存結果を確認する手順 |
+| **[Claude の組織プランで既定がオンに変わるとき](docs/claude-code/default-changes-2027-01.md)** | 本ガイド | — | Chat UI / CLI / IDE | 2027 年 1 月に既定が変わる 4 機能の期限、オフのまま残す操作、残すかどうかの決め方 |
 | **[Claude Code のカスタマイズ機能](docs/claude-code/basics.md)** | Official | GA | CLI / Chat UI | CLAUDE.md、Agent Skills、フック、MCP と使い分け |
 | **[Claude Code の Mods](docs/claude-code/mods.md)** | Official | — | CLI | Claude Code の内部で動くプラグイン。フックとの違い、導入前の確認、組織での止め方 |
 | **[コマンド一覧（付録）](docs/claude-code/commands.md)** | Official | GA | CLI / Chat UI | 組み込みコマンドとショートカットのスナップショット |

@@ -30,7 +30,7 @@
 | 環境 | 確認する場所 |
 |---|---|
 | Claude Code のターミナル | `/mcp` で接続先と Protocol を確認する。サーバー側で MCP `2026-07-28` 以降と Skills 拡張に対応しているかを確かめる。`claude -p`・Agent SDK・GitHub Actions は対象外。一部の Cloud セッションは対応するが `claude --cloud` は対象外。[対応環境](https://code.claude.com/docs/en/mcp#where-mcp-skills-are-supported) |
-| Claude Team / Enterprise の利用者 | 2026-12-19 時点では `/login` で利用する場合、既定はオフ。コネクタ経由なら管理者が組織の Skills と Connectors の **Skills over MCP** を確認する。それ以外のサーバーなら、管理設定の `disableDirectMcpSkills` が `false` かを確認する。[提供条件](https://code.claude.com/docs/en/mcp#mcp-skill-availability) |
+| Claude Team / Enterprise の利用者 | 2026-12-19 時点では `/login` で利用する場合、既定はオフ。コネクタ経由なら管理者が組織の Skills と Connectors の **Skills over MCP** を確認する。それ以外のサーバーなら、管理設定の `disableDirectMcpSkills` が `false` かを確認する。[提供条件](https://code.claude.com/docs/en/mcp#mcp-skill-availability)。2027-01-21 に既定がオンへ変わる予定で、オフのまま残す操作は[組織プランで既定がオンに変わるとき](../claude-code/default-changes-2027-01.md#mcp-サーバーの-skill-は-2-か所を変える)にまとめた。 |
 | VS Code の Copilot | Agent Host 用の MCP 設定にサーバーがあるかを確認する。機能を有効にした後の新しいセッションで、Skills ページの **Skills from …** に配布元が出るかを見る。 |
 
 Claude Code の提供条件は 2026-12-19 に公式資料で確認しました。本記事の手順は実機未検証です。[Claude Code v2.1.353](https://github.com/anthropics/claude-code/releases/tag/v2.1.353) ／ [Anthropic のトラブルシューティング](https://code.claude.com/docs/en/mcp#troubleshoot-mcp-skills) ／ [VS Code の実装と確認手順](https://github.com/microsoft/vscode/pull/345956)

@@ -175,6 +175,7 @@ Copilot と Claude Code の列は、本ガイドの既存ページの記載を�
 - [AI エージェントの実行基盤（ハーネス）](harness.md) — Kiro Crew の構成と、Kiro の利用状況の OpenTelemetry 送信
 - [エージェントの費用管理](agent-costs.md) — 上限と配分の設計
 - [Claude Code のカスタマイズ機能](../claude-code/basics.md) — managed settings の版ごとの変更
+- [Claude の組織プランで既定がオンに変わるとき](../claude-code/default-changes-2027-01.md) — 未設定のままだと既定がオンに変わる機能と、オフのまま残す操作
 
 ## 参考リンク
 
