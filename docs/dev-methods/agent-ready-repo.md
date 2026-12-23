@@ -98,6 +98,7 @@ Gloaguen らの [Evaluating AGENTS.md: Are Repository-Level Context Files Helpfu
 
 ## 関連ドキュメント
 
+- [デジタル庁「AI駆動開発実践ガイドブック」を自分のチームで使う](digital-agency-ai-dev-guidebook.md) — 政府の指針から、テストの守り方・指示ファイル・権限の設定を取り入れる
 - [Claude Code のカスタマイズ機能](../claude-code/basics.md#claudemd) — `CLAUDE.md` の配置と、`AGENTS.md` との関係
 - [Instructions 一覧と活用ガイド](../copilot/instructions.md) — Copilot のパス別の指示（`applyTo`）
 - [Codex ガイド](../codex/README.md) — Codex が読む `AGENTS.md` と Skill の置き場所
