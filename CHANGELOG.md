@@ -5,6 +5,11 @@
 2026-12
 -------
 
+- **2026-12-23** [Claude の組織プランで既定がオンに変わるとき](docs/claude-code/default-changes-2027-01.md)を追加。
+  - 2027 年 1 月に既定がオンへ変わる Claude Motion（1-06）・Web 検索（1-15）・サインインコードの検索（1-19）・MCP サーバーの Skill（1-21）について、対象のプラン、除外される組織、オフのまま残す操作を整理した。画面がオフでも未設定なら切り替わること、サインインコードの操作の期限が 1-18 より前であること、MCP サーバーの Skill は 2 か所の設定が要ることを載せた。
+  - 機能ごとの判断のしかた、決めた内容の残し方、既定の変更の告知から読み取る 5 点を本記事の提案として分けた。対応しないと動かなくなる変更（1-05 以降の通信先のパス、2027-02-16 の auto mode）も別の表にした。
+  - [MCP サーバーの Skill を使う](docs/dev-methods/use-mcp-skills.md)・[統制ポリシーを公開する前に確かめること](docs/dev-methods/agent-policy-rollout.md#関連ドキュメント)・[Claude Code ガイド](docs/claude-code/README.md)から誘導した。Anthropic の公式資料は 2026-12-23 に確認した。管理画面と実機での検証は行っていない。
+
 - **2026-12-22** [mattpocock/skills](docs/dev-methods/mattpocock-skills.md#最近の動き)に「最近の動き」の節を追加した。
   - v1.3.0〜v1.3.2（2026-10）と、その後の未リリースの変更を整理した。用語集の `CONTEXT.md` から `GLOSSARY.md` への改名、Skill の呼び出し方の統一、サブエージェントの始め方、`code-review` と `implement` の直し、`setup-pre-commit` の削除、試験中の Skill を載せた。
   - Claude Code の公式マーケットプレイスが指すのは 2026-10-09 のコミットで、v1.3.2 の一部と以後の変更がまだ入らないことを、導入方法ごとの違いとして載せた。`/code-review` の名前の重なりと、サブエージェントが増え続ける既知の問題も載せた。
