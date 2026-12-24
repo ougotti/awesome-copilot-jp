@@ -10,11 +10,11 @@
 
 ## 🆕 最近の更新
 
+- **2026-12-24** [デジタル庁「AI駆動開発実践ガイドブック」の読み方](docs/dev-methods/digital-agency-guidebook-reading.md)を追加。96 ページの原本について、先に読む 10 ページ、立場ごとの順路、文の重さと似た言葉の読み分け、民間での読み替え、AI と一緒に読むときの注意をまとめた。
 - **2026-12-24** [デジタル庁「AI駆動開発実践ガイドブック」を自分のチームで使う](docs/dev-methods/digital-agency-ai-dev-guidebook.md)に、auto モードを認めるかの決め方、AI が正しく読める Word・Excel・PowerPoint の条件、事故の初動・MCP の承認・費用の見積もりを追加。Windows のサンドボックスの説明を訂正し、フックの例が見逃す名前を確かめて載せた。
 - **2026-12-23** [デジタル庁「AI駆動開発実践ガイドブック」を自分のチームで使う](docs/dev-methods/digital-agency-ai-dev-guidebook.md)を追加。12-17 に公開された DS-930 から、先に決める 4 つのこと、確定したテストの守り方、権限の設定例を写す前の確認、委託契約の論点を整理し、フックの例を動かした結果を載せた。
 - **2026-12-23** [Claude の組織プランで既定がオンに変わるとき](docs/claude-code/default-changes-2027-01.md)を追加。2027-01-06〜01-21 に Claude Motion・Web 検索・サインインコードの検索・MCP サーバーの Skill の既定がオンに変わる前に、オフのまま残す操作と期限、残すかどうかの決め方をまとめた。
 - **2026-12-22** [mattpocock/skills](docs/dev-methods/mattpocock-skills.md#最近の動き)に「最近の動き」を追加。用語集の `GLOSSARY.md` への改名、導入方法による中身の新しさの違い、未リリースの変更、`/code-review` の名前の重なりなどの既知の問題をまとめ、GitHub Copilot への導入手順を足した。
-- **2026-12-22** [superpowers](docs/dev-methods/superpowers.md#最近の動き)に「最近の動き」を追加。v6.4.1〜v7.1.0（2026-09〜12）の brainstorming の作り直しと質問の減らし方、計画を決めたことだけで書く形、Native 実行、main への無断コミットと未コミットのファイルの削除を防ぐ変更をまとめ、古くなっていたワークフローの順序とスキルの説明を直した。
 
 <!--
   メンテナ向けの注記
@@ -145,6 +145,7 @@
 | ドキュメント | 提供元 | 状態 | 環境 | 内容 |
 |-------------|-------|------|------|------|
 | **[AI駆動開発のフレームワークとスキル集の選び方](docs/dev-methods/ai-development-workflows.md)** | 本ガイド | — | CLI / IDE | pstack・gstack・Superpowers・Spec Kit・AI-DLC などの使い分けと、CSV出力の依頼で比べる成果物・検証方法 |
+| **[デジタル庁「AI駆動開発実践ガイドブック」の読み方](docs/dev-methods/digital-agency-guidebook-reading.md)** | 本ガイド | — | — | DS-930 の原本を読む順番、文の重さと似た言葉の読み分け、民間での読み替え |
 | **[デジタル庁「AI駆動開発実践ガイドブック」を自分のチームで使う](docs/dev-methods/digital-agency-ai-dev-guidebook.md)** | 本ガイド | — | CLI / IDE / Cloud | DS-930 の要点、先に決めること、テストの守り方、Claude Code の設定例の注意点、AI が読める文書の条件、委託・受託で合意する項目 |
 | **[コーディングエージェントの選び方](docs/dev-methods/coding-agents.md)** | 本ガイド | — | CLI / デスクトップ / IDE / Cloud | Claude Code・Codex・Qwen Code・OpenCode・Bionic の比較と選定軸。Jules（2026-12-31 終了）・Antigravity との同期/非同期の軸 |
 | **[skills.sh ガイド](docs/dev-methods/skills-sh.md)** | Community | GA | CLI | Agent Skills の検索・導入ポータルと用途別の定番スキル |
