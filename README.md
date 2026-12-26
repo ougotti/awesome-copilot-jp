@@ -10,11 +10,11 @@
 
 ## 🆕 最近の更新
 
+- **2026-12-26** [12月19日〜26日の最新動向](docs/dev-methods/agent-updates-2026-12-26.md)を追加。Codex の承認と MCP Tasks、Claude Code のコネクタ転送、JetBrains の Copilot Automations を整理した。
 - **2026-12-24** [デジタル庁「AI駆動開発実践ガイドブック」の読み方](docs/dev-methods/digital-agency-guidebook-reading.md)を追加。96 ページの原本について、先に読む 10 ページ、立場ごとの順路、文の重さと似た言葉の読み分け、民間での読み替え、AI と一緒に読むときの注意をまとめた。
 - **2026-12-24** [デジタル庁「AI駆動開発実践ガイドブック」を自分のチームで使う](docs/dev-methods/digital-agency-ai-dev-guidebook.md)に、auto モードを認めるかの決め方、AI が正しく読める Word・Excel・PowerPoint の条件、事故の初動・MCP の承認・費用の見積もりを追加。Windows のサンドボックスの説明を訂正し、フックの例が見逃す名前を確かめて載せた。
 - **2026-12-23** [デジタル庁「AI駆動開発実践ガイドブック」を自分のチームで使う](docs/dev-methods/digital-agency-ai-dev-guidebook.md)を追加。12-17 に公開された DS-930 から、先に決める 4 つのこと、確定したテストの守り方、権限の設定例を写す前の確認、委託契約の論点を整理し、フックの例を動かした結果を載せた。
 - **2026-12-23** [Claude の組織プランで既定がオンに変わるとき](docs/claude-code/default-changes-2027-01.md)を追加。2027-01-06〜01-21 に Claude Motion・Web 検索・サインインコードの検索・MCP サーバーの Skill の既定がオンに変わる前に、オフのまま残す操作と期限、残すかどうかの決め方をまとめた。
-- **2026-12-22** [mattpocock/skills](docs/dev-methods/mattpocock-skills.md#最近の動き)に「最近の動き」を追加。用語集の `GLOSSARY.md` への改名、導入方法による中身の新しさの違い、未リリースの変更、`/code-review` の名前の重なりなどの既知の問題をまとめ、GitHub Copilot への導入手順を足した。
 
 <!--
   メンテナ向けの注記
