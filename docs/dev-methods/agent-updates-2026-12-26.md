@@ -1,13 +1,13 @@
 # 12月19日〜26日の更新 — 承認・ファイル転送・長時間タスク
 
-> **対象ツール**: Codex・Claude Code・GitHub Copilot ｜ **実行環境**: CLI / IDE ｜ **対象読者**: エンジニア・組織の導入担当 ｜ **最終更新**: 2026-12-26
+> **対象ツール**: Codex・Claude Code・GitHub Copilot ｜ **実行環境**: CLI / IDE / Chat UI（Claude デスクトップアプリの発表範囲のみ） ｜ **対象読者**: エンジニア・組織の導入担当 ｜ **最終更新**: 2026-12-26
 
 CLI や IDE から外部の処理を任せるときに見直したい更新です。特に、**操作を許す条件、誰が承認を判断するか、処理が完了したか**は別々に確認します。
 
 | 公開日 | 提供元・状態 | 変更点 |
 |---|---|---|
 | 2026-12-23 | OpenAI / Official / GA（Codex CLI 0.180.0） | 対象の `workspace-write` セッションで、承認要求のレビュー担当の既定が自動レビューになる。 |
-| 2026-12-22 JST（12-21 UTC） | Anthropic / Official / Beta（送信機能） | Claude Code 2.1.354 のリリースノートにコネクタとのファイル送受信が掲載された。送信の条件は公式ガイドで別途確認する。 |
+| 2026-12-22 JST（12-21 UTC） | Anthropic / Official / Preview（公式ガイドでは Beta。送信機能） | Claude Code 2.1.354 のリリースノートにコネクタとのファイル送受信が掲載された。送信の条件は公式ガイドで別途確認する。 |
 | 2026-12-23 | OpenAI / Official / GA（Codex CLI 0.180.0） | 対応する MCP サーバーの長時間タスクを追跡し、進捗を表示する。 |
 | 2026-12-24 | GitHub / Official / Preview（Automations）、GA（Assisted approvals） | Copilot for JetBrains で cron 起動と実行停止を追加。承認支援の GA は別の変更。 |
 
