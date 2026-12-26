@@ -19,6 +19,6 @@ CLI や IDE から外部の処理を任せるときに見直したい更新で�
 ## P1: 進捗・完了・停止を区別する
 
 - **Codex の MCP Tasks**: MCP 接続で Tasks 対応を確認できた場合、Codex はタスクを返すツール呼び出しを追跡し、完了結果を返します。TUI と `codex exec` で進捗が見えますが、途中経過や入力待ちは成功の印ではありません。連携側の記録でも、進捗、最終結果、タイムアウトや中止を区別します。[リリースノート](https://github.com/openai/codex/releases/tag/rust-v0.180.0) ／ [タスクの実装](https://github.com/openai/codex/pull/68372) ／ [進捗通知](https://github.com/openai/codex/pull/68972)
-- **Copilot for JetBrains**: Preview の Automations で cron による定刻起動と、実行詳細からの停止が可能になりました。初回は無害なタスクで、予定時刻・実行先・停止の反映を確認します。同日の Assisted approvals の GA と、MCP サーバーがフォームや URL で追加の入力を求める機能（elicitation）は、Automations の GA やツール実行の自動許可を意味しません。[GitHub の発表](https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/) ／ [チームの自動化を設計する](team-automations.md)
+- **Copilot for JetBrains**: Preview の Automations で cron による定刻起動と、実行詳細からの停止が可能になりました。これは JetBrains 向けの発表で、GitHub.com のリポジトリ共有型 Automations と同じ実行環境や設定を前提にしません。初回は無害なタスクで、予定時刻・実行先・停止の反映を確認します。同日の Assisted approvals の GA と、MCP サーバーがフォームや URL で追加の入力を求める機能（elicitation）は、Automations の GA やツール実行の自動許可を意味しません。[GitHub の発表](https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/)
 
 Claude の組織プランで MCP サーバーの Skill の既定が変わる件は、[別の記事](../claude-code/default-changes-2027-01.md)にまとめています。上記の公式資料は 2026-12-26 に確認しました。各製品の実機試験は行っていません。
