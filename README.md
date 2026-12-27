@@ -12,9 +12,9 @@
 
 - **2026-12-27** [使っているモデルが廃止されるとき](docs/dev-methods/model-retirement.md)を更新。Copilot で 12-14 と 12-18 に廃止された 7 つのモデルを実施済みに直し、12-18 に変わった Kimi K3 の廃止日と代替、組織では最初は無効の代替モデルを載せた。
 - **2026-12-26** [12月19日〜26日の最新動向](docs/dev-methods/agent-updates-2026-12-26.md)を追加。Codex の承認と MCP Tasks、Claude Code のコネクタ転送、JetBrains の Copilot Automations を整理した。
+- **2026-12-24** [エージェントが作業を断る・別のモデルに替わるとき](docs/dev-methods/agent-refusals.md)を追加。12-21 公開の Claude 5.6 で広がった安全の自動判定について、止まり方の見分け方、CI で気づくための確認スクリプト、API で直すところ、正規の申請、チームで先に決めることをまとめた。
 - **2026-12-24** [デジタル庁「AI駆動開発実践ガイドブック」の読み方](docs/dev-methods/digital-agency-guidebook-reading.md)を追加。96 ページの原本について、先に読む 10 ページ、立場ごとの順路、文の重さと似た言葉の読み分け、民間での読み替え、AI と一緒に読むときの注意をまとめた。
 - **2026-12-24** [デジタル庁「AI駆動開発実践ガイドブック」を自分のチームで使う](docs/dev-methods/digital-agency-ai-dev-guidebook.md)に、auto モードを認めるかの決め方、AI が正しく読める Word・Excel・PowerPoint の条件、事故の初動・MCP の承認・費用の見積もりを追加。Windows のサンドボックスの説明を訂正し、フックの例が見逃す名前を確かめて載せた。
-- **2026-12-23** [デジタル庁「AI駆動開発実践ガイドブック」を自分のチームで使う](docs/dev-methods/digital-agency-ai-dev-guidebook.md)を追加。12-17 に公開された DS-930 から、先に決める 4 つのこと、確定したテストの守り方、権限の設定例を写す前の確認、委託契約の論点を整理し、フックの例を動かした結果を載せた。
 
 <!--
   メンテナ向けの注記
@@ -171,6 +171,7 @@
 | **[Jules が終わるとき](docs/dev-methods/jules-migration.md)** | 本ガイド | — | Cloud / CLI | 12-31 の終了までの書き出しと片づけ、Antigravity で置き換えがない機能、Copilot・Codex・Claude Code のクラウドで動くエージェントの始め方・動く場所・人が確かめる時点の比較 |
 | **[Claude Managed Agents をどこで動かすか](docs/dev-methods/managed-agents-hosting.md)** | 本ガイド | — | Cloud | Claude API・Claude Platform on AWS・Amazon Bedrock・self-hosted の運営・請求・記録の置き場所・ID・使えない機能、選ぶ前に決めること |
 | **[使っているモデルが廃止されるとき](docs/dev-methods/model-retirement.md)** | 本ガイド | — | IDE / CLI / Cloud | Copilot・Claude・OpenAI の廃止の告知期間、custom agent・設定・CI に書いたモデル名の探し方、版の固定と alias の使い分け、代替モデルで確かめること |
+| **[エージェントが作業を断る・別のモデルに替わるとき](docs/dev-methods/agent-refusals.md)** | 本ガイド | — | CLI / IDE / Cloud | 安全の自動判定による拒否とモデルの切り替えの見分け方、Claude Code の設定、CI・API での検出、Codex・Copilot の扱い、申請制度、チームで先に決めること |
 | **[ループエンジニアリング](docs/dev-methods/loop-engineering.md)** | 本ガイド | — | CLI / Cloud | エージェントを目標へ向けて回すループの設計・停止条件・落とし穴 |
 | **[作業中のエージェントへの指示の出し分け](docs/dev-methods/agent-commands.md)** | 本ガイド | — | CLI | 実行中の steer / queue、サイドチャット（`/btw`・`/side`・`/ask`）、`/goal` の完了条件の書き方と Claude Code・Codex・Copilot CLI の差分 |
 | **[オントロジー](docs/dev-methods/ontology.md)** | 本ガイド | — | CLI / Cloud | 業務の意味（語彙・関係・規則）を定義してエージェントに渡す方法と実装例 |
