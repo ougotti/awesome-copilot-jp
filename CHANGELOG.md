@@ -7,6 +7,12 @@
 
 - **2026-12-26** [12月19日〜26日の最新動向](docs/dev-methods/agent-updates-2026-12-26.md)を追加。Codex CLI 0.180.0 の承認レビュー担当と MCP Tasks、Claude Code のコネクタへのファイル送信条件、JetBrains の Copilot Automations の cron・停止と承認支援を整理した（[#370](https://github.com/ougotti/awesome-copilot-jp/issues/370)）。
 
+- **2026-12-24** [エージェントが作業を断る・別のモデルに替わるとき](docs/dev-methods/agent-refusals.md)を追加。
+  - 2026-12-21 公開の Claude Opus 5.6・Sonnet 5.6 で広がった安全の自動判定を中心に、止まり方の種類、止められる分野と巻き込まれやすい仕事、Claude Code の切り替えの動きと `switchModelsOnFlag`、API で直すところ、Codex・GitHub Copilot の扱い、申請制度（Cyber Verification Program・Life Sciences Verification Program・Daybreak）を整理した。
+  - 思考の書き出しを求める指示を探すコマンドと、CI の記録から拒否と切り替えを見つける PowerShell のスクリプトを載せた。どちらも 2026-12-24 に手で作った見本で動作を確かめた。実際の拒否は起こしていない。
+  - 「わざと手を抜いている」という訴えについて、独立した予備調査、Anthropic の説明、公表されている能力の制限を分けて載せた。Hacker News の受け止めはコミュニティの見方として区別した。
+  - [使っているモデルが廃止されるとき](docs/dev-methods/model-retirement.md#関連ドキュメント)・[Skill / エージェントの評価](docs/dev-methods/evals.md#関連ドキュメント)・[長時間タスクの信頼性設計](docs/dev-methods/agent-reliability.md#関連ドキュメント)・[Claude Code ガイド](docs/claude-code/README.md)から誘導した。各社の公式資料は 2026-12-24 に確認した。
+
 - **2026-12-24** [デジタル庁「AI駆動開発実践ガイドブック」の読み方](docs/dev-methods/digital-agency-guidebook-reading.md)を追加。
   - 96 ページの原本（DS-930、第 1.0 版）について、先に読む 10 ページ、立場ごとの順路（紙面のページ番号つき）、文の重さの読み分け（根拠の文書がある事項・言い切り・推奨と例・設定例の数値）を整理した。意味の違う「承認」4 種類と「記録」3 種類、「生成物」と「成果物」の違いも載せた。
   - 選び方と順路、政府の言葉を民間で読み替える表、AI に質問しながら読むときの依頼文、読んだ結果を 1 枚に残す様式は、本記事の提案として分けた。依頼文の効果は検証していない。
