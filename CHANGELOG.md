@@ -5,6 +5,11 @@
 2026-12
 -------
 
+- **2026-12-27** [使っているモデルが廃止されるとき](docs/dev-methods/model-retirement.md#12-14-と-12-18-の-copilot-の廃止)を更新し、Copilot の 12-14 と 12-18 のモデル廃止を実施済みに直した。
+  - Kimi K3 の廃止日が 12-14 から 12-18 に変わったことと、代替が Kimi K3.1 Pro になったことを反映した。MAI-Code-1.1-Flash の代替（MAI Code 2 Flash）と、残るもの（Haiku 4.5 は個人の年額プラン、MAI-Code-1.1-Flash は local model）も載せた。
+  - 代替のうち Claude Fable 5.2 と Kimi K3.1 Pro は、Business / Enterprise では最初は無効と GitHub Docs にあることを加えた。モデル名を探す検索式は、代替の Kimi K3.1 Pro を拾わないように直した。
+  - [Copilot ガイドの関連ドキュメント](docs/copilot/README.md#関連ドキュメント)の説明も合わせた。GitHub Changelog と GitHub Docs は 2026-12-27 に確認した。実機・管理画面での検証は行っていない。
+
 - **2026-12-26** [12月19日〜26日の最新動向](docs/dev-methods/agent-updates-2026-12-26.md)を追加。Codex CLI 0.180.0 の承認レビュー担当と MCP Tasks、Claude Code のコネクタへのファイル送信条件、JetBrains の Copilot Automations の cron・停止と承認支援を整理した（[#370](https://github.com/ougotti/awesome-copilot-jp/issues/370)）。
 
 - **2026-12-24** [デジタル庁「AI駆動開発実践ガイドブック」の読み方](docs/dev-methods/digital-agency-guidebook-reading.md)を追加。
