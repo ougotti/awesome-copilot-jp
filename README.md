@@ -10,11 +10,11 @@
 
 ## 🆕 最近の更新
 
+- **2026-12-27** [使っているモデルが廃止されるとき](docs/dev-methods/model-retirement.md)を更新。Copilot で 12-14 と 12-18 に廃止された 7 つのモデルを実施済みに直し、12-18 に変わった Kimi K3 の廃止日と代替、組織では最初は無効の代替モデルを載せた。
 - **2026-12-26** [12月19日〜26日の最新動向](docs/dev-methods/agent-updates-2026-12-26.md)を追加。Codex の承認と MCP Tasks、Claude Code のコネクタ転送、JetBrains の Copilot Automations を整理した。
 - **2026-12-24** [エージェントが作業を断る・別のモデルに替わるとき](docs/dev-methods/agent-refusals.md)を追加。12-21 公開の Claude 5.6 で広がった安全の自動判定について、止まり方の見分け方、CI で気づくための確認スクリプト、API で直すところ、正規の申請、チームで先に決めることをまとめた。
 - **2026-12-24** [デジタル庁「AI駆動開発実践ガイドブック」の読み方](docs/dev-methods/digital-agency-guidebook-reading.md)を追加。96 ページの原本について、先に読む 10 ページ、立場ごとの順路、文の重さと似た言葉の読み分け、民間での読み替え、AI と一緒に読むときの注意をまとめた。
 - **2026-12-24** [デジタル庁「AI駆動開発実践ガイドブック」を自分のチームで使う](docs/dev-methods/digital-agency-ai-dev-guidebook.md)に、auto モードを認めるかの決め方、AI が正しく読める Word・Excel・PowerPoint の条件、事故の初動・MCP の承認・費用の見積もりを追加。Windows のサンドボックスの説明を訂正し、フックの例が見逃す名前を確かめて載せた。
-- **2026-12-23** [デジタル庁「AI駆動開発実践ガイドブック」を自分のチームで使う](docs/dev-methods/digital-agency-ai-dev-guidebook.md)を追加。12-17 に公開された DS-930 から、先に決める 4 つのこと、確定したテストの守り方、権限の設定例を写す前の確認、委託契約の論点を整理し、フックの例を動かした結果を載せた。
 
 <!--
   メンテナ向けの注記
