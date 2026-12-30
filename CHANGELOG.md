@@ -5,6 +5,12 @@
 2026-12
 -------
 
+- **2026-12-30** [入れた Skill が悪意のあるものだったとき](docs/dev-methods/malicious-skill-response.md)を追加。
+  - 2026-12-21 に JFrog が公表した skills.sh の大量登録について、経過、OS による違い、入手元の記録（`.skill-lock.json`・`skills-lock.json`）と JFrog の一覧の照合、一致したときの端末・資格情報・リポジトリの片づけを整理した。macOS・Linux の扱いは、Vercel の告知と JFrog の後の更新に差があることを載せた。
+  - 照合と目印探しを行う PowerShell のスクリプトを載せた。2026-12-30 に手で作った無害な見本を使い、PowerShell 7 と Windows PowerShell 5.1 で動作を確かめた。悪意のある Skill は入手も実行もしていない。
+  - 人気順・監査の印・スター・README のバッジが単独では根拠にならないこと、`npx skills` の検査と `git.minimumAge` が効かない場面、チームで先に決めることを本記事の提案として分けた。Hacker News の受け止めはコミュニティの見方として区別した。
+  - [skills.sh ガイド](docs/dev-methods/skills-sh.md)に注意を足し、commit の固定の説明を現在の CLI に合わせた。[Skill / Plugin のセキュリティ](docs/dev-methods/skill-security.md#関連ドキュメント)からも誘導した。JFrog・Vercel・Claude Code の資料は 2026-12-30 に確認した。
+
 - **2026-12-27** [使っているモデルが廃止されるとき](docs/dev-methods/model-retirement.md#12-14-と-12-18-の-copilot-の廃止)を更新し、Copilot の 12-14 と 12-18 のモデル廃止を実施済みに直した。
   - Kimi K3 の廃止日が 12-14 から 12-18 に変わったことと、代替が Kimi K3.1 Pro になったことを反映した。MAI-Code-1.1-Flash の代替（MAI Code 2 Flash）と、残るもの（Haiku 4.5 は個人の年額プラン、MAI-Code-1.1-Flash は local model）も載せた。
   - 代替のうち Claude Fable 5.2 と Kimi K3.1 Pro は、Business / Enterprise では最初は無効と GitHub Docs にあることを加えた。モデル名を探す検索式は、代替の Kimi K3.1 Pro を拾わないように直した。

@@ -10,11 +10,11 @@
 
 ## 🆕 最近の更新
 
+- **2026-12-30** [入れた Skill が悪意のあるものだったとき](docs/dev-methods/malicious-skill-response.md)を追加。12-21 に公表された skills.sh の大量登録について、該当するかの確かめ方（入手元の照合と確認スクリプト）、一致したときの片づけ、人気順・監査の印・`npx skills` の設定をどこまで頼れるかをまとめた。
 - **2026-12-27** [使っているモデルが廃止されるとき](docs/dev-methods/model-retirement.md)を更新。Copilot で 12-14 と 12-18 に廃止された 7 つのモデルを実施済みに直し、12-18 に変わった Kimi K3 の廃止日と代替、組織では最初は無効の代替モデルを載せた。
 - **2026-12-26** [12月19日〜26日の最新動向](docs/dev-methods/agent-updates-2026-12-26.md)を追加。Codex の承認と MCP Tasks、Claude Code のコネクタ転送、JetBrains の Copilot Automations を整理した。
 - **2026-12-24** [エージェントが作業を断る・別のモデルに替わるとき](docs/dev-methods/agent-refusals.md)を追加。12-21 公開の Claude 5.6 で広がった安全の自動判定について、止まり方の見分け方、CI で気づくための確認スクリプト、API で直すところ、正規の申請、チームで先に決めることをまとめた。
 - **2026-12-24** [デジタル庁「AI駆動開発実践ガイドブック」の読み方](docs/dev-methods/digital-agency-guidebook-reading.md)を追加。96 ページの原本について、先に読む 10 ページ、立場ごとの順路、文の重さと似た言葉の読み分け、民間での読み替え、AI と一緒に読むときの注意をまとめた。
-- **2026-12-24** [デジタル庁「AI駆動開発実践ガイドブック」を自分のチームで使う](docs/dev-methods/digital-agency-ai-dev-guidebook.md)に、auto モードを認めるかの決め方、AI が正しく読める Word・Excel・PowerPoint の条件、事故の初動・MCP の承認・費用の見積もりを追加。Windows のサンドボックスの説明を訂正し、フックの例が見逃す名前を確かめて載せた。
 
 <!--
   メンテナ向けの注記
@@ -177,6 +177,7 @@
 | **[オントロジー](docs/dev-methods/ontology.md)** | 本ガイド | — | CLI / Cloud | 業務の意味（語彙・関係・規則）を定義してエージェントに渡す方法と実装例 |
 | **[エージェントの記憶基盤](docs/dev-methods/agent-memory.md)** | 本ガイド | — | CLI / Cloud | GBrain・Mem0・Graphiti / Zep・Letta・RAG アプリの比較、複数エージェントからの使い方、用途別の選び方 |
 | **[Skill / Plugin のセキュリティ](docs/dev-methods/skill-security.md)** | 本ガイド | — | IDE / CLI | 導入前の確認手順、第三者監査の実態、組織での許可範囲の限定 |
+| **[入れた Skill が悪意のあるものだったとき](docs/dev-methods/malicious-skill-response.md)** | 本ガイド | — | CLI / IDE | skills.sh の大量登録を例に、入手元の照合、端末・資格情報・リポジトリの片づけ、人気順や監査の印の限界、`npx skills` の検査と待ち時間の設定のすき間 |
 | **[エージェントの統制ポリシーを公開する前に確かめること](docs/dev-methods/agent-policy-rollout.md)** | 本ガイド | — | IDE / CLI / Cloud | Kiro Governance Language を例に、強制する場所、規則を足したときの既定の拒否、届くタイミング、変更の記録と適用の確認、Copilot・Claude Code との比較 |
 | **[エージェントに外部操作を与える手段の選び方](docs/dev-methods/tool-selection.md)** | 本ガイド | — | CLI / IDE / Cloud | API・connector・MCP・CLI・Computer Use の選び方、fallback の昇格条件、承認境界 |
 | **[MCP と A2A — 役割の違いと併用方法](docs/dev-methods/agent-protocols.md)** | 本ガイド | — | CLI / IDE / Cloud | 両プロトコルの中核概念比較、併用構成例、A2A の導入判断 |

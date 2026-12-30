@@ -1,10 +1,13 @@
 # skills.sh — Agent Skills ディスカバリーサイト
 
-> **対象ツール**: ツール横断（Claude Code・Codex・Cursor・OpenCode ほか） ｜ **実行環境**: CLI（ターミナル） ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-01
+> **対象ツール**: ツール横断（Claude Code・Codex・Cursor・OpenCode ほか） ｜ **実行環境**: CLI（ターミナル） ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-30
 
 > [skills.sh](https://skills.sh/) は、Agent Skills を検索・発見・導入するための公開ポータルサイトです。[vercel-labs/skills](https://github.com/vercel-labs/skills) が提供する `npx skills` CLI と連携しており、個人・企業・コミュニティが公開したスキル集を一元的に参照できます。
 
 > **発見ポータルであると同時に、ベンダー公式スキルの導入経路にもなっています。** AWS・Google・Microsoft が公開している公式スキル集は、いずれも README で `npx skills add` を導入手順として案内しています（[Skills 最新動向 8 節](../trends.md#ベンダー公式スキルの登場2026-09-時点)）。CLI の提供元が Vercel であることは変わりませんが、「コミュニティ向けのツール」という理解だけでは実態と合いません。宣言的に環境を再現したい場合は [APM](../trends.md#7-4-apm--宣言でチームの環境を再現する) という選択肢もあります。
+
+> [!WARNING]
+> **2026-12-21、人気の Skill と同じ名前の悪意のある Skill が、人気順の上位に大量に並んでいたことが公表されました。** 一覧から外されても、手元に入れたものは残ります。12 月に Skill を入れた方は [入れた Skill が悪意のあるものだったとき](malicious-skill-response.md) で入手元を確かめてください。これから入れるときも、人気順ではなく提供元の README のコマンドを使います。
 
 ## skills.sh とは
 
@@ -64,7 +67,7 @@ npx skills use vercel-labs/agent-skills --skill web-design-guidelines --agent cl
 > - GitLab や一般の git URL でも、**コミット SHA を ref に指定して導入**できるようになりました（1.5.24）。GitHub では従来から、tree URL（`https://github.com/<owner>/<repo>/tree/<ref>/...`）の ref で指定できます
 > - Azure Repos の `/_git/` URL を git の取得元として解釈する修正が入りました（1.6.0）
 >
-> ただし README には、SHA で導入したスキルを `npx skills update` がどう扱うかが書かれていません。**更新で中身が変わらないことまで保証したい場合は、`gh skill` の `--pin` や APM の lock ファイル**を使います（[Skills 最新動向「5 つの仕組みの比較」](../trends.md#5-つの仕組みの比較)）。
+> 現在の CLI は、プロジェクトに入れた Git のスキルの commit を `skills-lock.json` に記録し、`npx skills install` はその commit を取得します。`npx skills update` は記録を新しい commit へ進めます（2026-12-30 に[公式の説明](https://github.com/vercel-labs/skills#lock-file-content-hash)を確認）。**更新の対象から外して固定したい場合は、`gh skill` の `--pin` や APM の lock ファイル**を使います（[Skills 最新動向「5 つの仕組みの比較」](../trends.md#5-つの仕組みの比較)）。
 
 ### インストール先パス（代表例）
 
