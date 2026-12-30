@@ -11,10 +11,10 @@
 ## 🆕 最近の更新
 
 - **2026-12-30** [入れた Skill が悪意のあるものだったとき](docs/dev-methods/malicious-skill-response.md)を追加。12-21 に公表された skills.sh の大量登録について、該当するかの確かめ方（入手元の照合と確認スクリプト）、一致したときの片づけ、人気順・監査の印・`npx skills` の設定をどこまで頼れるかをまとめた。
+- **2026-12-30** [今すぐ知りたい、AI駆動開発](docs/dev-methods/ai-driven-development.md)を追加。申請画面の改善を例に、AIに任せる作業と人が確かめることを解説。いつものチャットで依頼と合格条件を書く練習ができる。
 - **2026-12-27** [使っているモデルが廃止されるとき](docs/dev-methods/model-retirement.md)を更新。Copilot で 12-14 と 12-18 に廃止された 7 つのモデルを実施済みに直し、12-18 に変わった Kimi K3 の廃止日と代替、組織では最初は無効の代替モデルを載せた。
 - **2026-12-26** [12月19日〜26日の最新動向](docs/dev-methods/agent-updates-2026-12-26.md)を追加。Codex の承認と MCP Tasks、Claude Code のコネクタ転送、JetBrains の Copilot Automations を整理した。
 - **2026-12-24** [エージェントが作業を断る・別のモデルに替わるとき](docs/dev-methods/agent-refusals.md)を追加。12-21 公開の Claude 5.6 で広がった安全の自動判定について、止まり方の見分け方、CI で気づくための確認スクリプト、API で直すところ、正規の申請、チームで先に決めることをまとめた。
-- **2026-12-24** [デジタル庁「AI駆動開発実践ガイドブック」の読み方](docs/dev-methods/digital-agency-guidebook-reading.md)を追加。96 ページの原本について、先に読む 10 ページ、立場ごとの順路、文の重さと似た言葉の読み分け、民間での読み替え、AI と一緒に読むときの注意をまとめた。
 
 <!--
   メンテナ向けの注記
@@ -53,6 +53,7 @@
 | 継続する仕事の進捗確認・フォローを任せる | Chat UI / Cloud | [dots・個人の定期作業・Team Tasksの選び方](docs/codex/README.md#個人の定期作業dotsteam-tasksを選ぶ) |
 | 業務で使ってよい情報の線引きを知る | Chat UI / IDE / CLI | [生成AIを業務で安全に使う](docs/business/safety.md) |
 | 決算・経理・金融業務を効率化する | Chat UI | [金融サービス向けスキル](docs/business/financial-services.md) |
+| **AI駆動開発とは何かを知りたい** | Chat UI（練習） | [今すぐ知りたい、AI駆動開発](docs/dev-methods/ai-driven-development.md) |
 | IDE でのコーディングを支援する | IDE | [GitHub Copilot ガイド](docs/copilot/README.md) |
 | ターミナルから開発作業を任せる | CLI | [Claude Code ガイド](docs/claude-code/README.md) ／ [Codex ガイド](docs/codex/README.md) |
 | **どのコーディングエージェントを使うか決める** | CLI / デスクトップ | [コーディングエージェントの選び方](docs/dev-methods/coding-agents.md) |
@@ -144,6 +145,7 @@
 
 | ドキュメント | 提供元 | 状態 | 環境 | 内容 |
 |-------------|-------|------|------|------|
+| **[今すぐ知りたい、AI駆動開発](docs/dev-methods/ai-driven-development.md)** | 本ガイド | — | Chat UI | 申請画面の改善を例に、AIに任せる作業と人が決めることを初心者向けに解説 |
 | **[AI駆動開発のフレームワークとスキル集の選び方](docs/dev-methods/ai-development-workflows.md)** | 本ガイド | — | CLI / IDE | pstack・gstack・Superpowers・Spec Kit・AI-DLC などの使い分けと、CSV出力の依頼で比べる成果物・検証方法 |
 | **[デジタル庁「AI駆動開発実践ガイドブック」の読み方](docs/dev-methods/digital-agency-guidebook-reading.md)** | 本ガイド | — | — | DS-930 の原本を読む順番、文の重さと似た言葉の読み分け、民間での読み替え |
 | **[デジタル庁「AI駆動開発実践ガイドブック」を自分のチームで使う](docs/dev-methods/digital-agency-ai-dev-guidebook.md)** | 本ガイド | — | CLI / IDE / Cloud | DS-930 の要点、先に決めること、テストの守り方、Claude Code の設定例の注意点、AI が読める文書の条件、委託・受託で合意する項目 |

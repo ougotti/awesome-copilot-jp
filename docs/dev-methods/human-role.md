@@ -88,6 +88,7 @@
 
 ## 関連ドキュメント
 
+- [今すぐ知りたい、AI駆動開発](ai-driven-development.md) — テストが通った後に人が何を確かめるか、申請画面の例で学ぶ
 - [AI 時代のコードレビュー](ai-code-review.md) — 正しさの基準を守り、AI レビュアーの精度を測る
 - [AI 導入の効果をどう測るか](ai-adoption-metrics.md) — 活動の増加と成果を分けて見る
 - [Skill / エージェントの評価（evals）](evals.md) — エージェントの PR のマージ後の revert・churn の観察研究
