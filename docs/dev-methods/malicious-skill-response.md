@@ -84,18 +84,41 @@ param(
 )
 
 # 1. 記録に残っている入手元を、JFrog の一覧と照合する
+# URL はホスト名、GitHub は owner/repo を取り出して完全一致する。
+function Get-SourceKey([string]$Value) {
+  $Value = $Value.Trim()
+  if ($Value -match '^(?:git@|ssh://git@)github\.com[:/]([^/]+)/([^/]+?)(?:\.git)?/?$') {
+    return "repo:$($Matches[1])/$($Matches[2])"
+  }
+  if ($Value -match '^(?:github\.com/)?([A-Za-z0-9_-]+)/([A-Za-z0-9_.-]+?)(?:\.git)?/?$') {
+    return "repo:$($Matches[1])/$($Matches[2])"
+  }
+  $url = $null
+  if ($Value -match '^[A-Za-z0-9.-]+\.[A-Za-z]+(?:/|$)') { $Value = "https://$Value" }
+  if ([uri]::TryCreate($Value, [UriKind]::Absolute, [ref]$url) -and $url.Scheme -in 'http', 'https') {
+    $hostName = $url.IdnHost.TrimEnd('.')
+    if ($hostName -ieq 'github.com' -and $url.AbsolutePath -match '^/([^/]+)/([^/]+?)(?:\.git)?(?:/|$)') {
+      return "repo:$($Matches[1])/$($Matches[2])"
+    }
+    return "host:$hostName"
+  }
+}
 $known = @()
-if ($HostCsv) { $known += (Import-Csv $HostCsv).host }
-if ($RepoCsv) { $known += (Import-Csv $RepoCsv).repo }
+if ($HostCsv) { $known += (Import-Csv $HostCsv -ErrorAction Stop).host | ForEach-Object { Get-SourceKey $_ } }
+if ($RepoCsv) { $known += (Import-Csv $RepoCsv -ErrorAction Stop).repo | ForEach-Object { Get-SourceKey $_ } }
 $known = @($known | Where-Object { $_ } | Sort-Object -Unique)
 
-$locks = @(Get-Item "$UserHome/.agents/.skill-lock.json" -Force -ErrorAction Ignore)
+$globalLock = "$UserHome/.agents/.skill-lock.json"
+if ($env:XDG_STATE_HOME) { $globalLock = "$env:XDG_STATE_HOME/skills/.skill-lock.json" }
+$locks = @(Get-Item $globalLock -Force -ErrorAction Ignore)
 $locks += @(Get-ChildItem $Projects -Recurse -Force -File -Filter skills-lock.json -ErrorAction Ignore)
 foreach ($lock in $locks) {
-  $json = Get-Content $lock.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+  try { $json = Get-Content $lock.FullName -Raw -Encoding UTF8 -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop }
+  catch { Write-Warning "記録を読み取れません: $($lock.FullName)"; continue }
   foreach ($e in $json.skills.PSObject.Properties) {
     $from = "$($e.Value.source) $($e.Value.sourceUrl)"
-    $hit = $known | Where-Object { $from -like "*$_*" } | Select-Object -First 1
+    $keys = @($e.Value.source, $e.Value.sourceUrl | ForEach-Object { if ($_) { Get-SourceKey $_ } })
+    $hit = $keys | Where-Object { $_ -and $_ -in $known } | Select-Object -First 1
     [pscustomobject]@{ 種類 = $(if ($hit) { "一覧と一致" } else { "入手元" }); 名前 = $e.Name; 内容 = $from.Trim(); 場所 = $lock.FullName }
   }
 }
@@ -103,7 +126,7 @@ foreach ($lock in $locks) {
 # 2. Skill のフォルダに、今回の手口の目印がないかを見る
 $dirs = foreach ($root in $UserHome, $Projects) {
   Get-ChildItem $root -Force -Directory -Recurse:($root -eq $Projects) -ErrorAction Ignore |
-    Where-Object { $_.Name -in ".agents", ".claude", ".cursor", ".codex", ".opencode" } |
+    Where-Object { $_.Name -in ".agents", ".claude", ".cursor", ".codex", ".opencode", ".github", ".copilot" } |
     ForEach-Object { Get-ChildItem "$($_.FullName)/skills" -Force -Directory -ErrorAction Ignore }
 }
 foreach ($d in $dirs) {
@@ -131,7 +154,7 @@ foreach ($d in $dirs) {
 | **入手元** | 一覧にはない。覚えのない入手元、`surge.sh` や `trycloudflare.com` などの一時的なホストがないかを見る |
 | 何も出ない | **安全の証明にはならない。** 記録がない導入（手作業のコピー、すでに消した Skill、別のツールでの導入）は見つからない |
 
-2026-12-30 に、手で作った無害な見本を使って、PowerShell 7 と Windows PowerShell 5.1 の両方で上の 3 種類の結果が出ることを確かめました。本物の悪意のある Skill では試していません。
+2026-12-30 に、手で作った無害な見本を使って、一覧のホスト名・リポジトリ名の完全一致と、類似名を区別することを確かめました。本物の悪意のある Skill では試していません。
 
 記録がないときは、シェルの履歴と、エージェントの会話の記録から `skills add` を探します。
 
