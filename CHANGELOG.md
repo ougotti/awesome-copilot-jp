@@ -5,6 +5,10 @@
 2026-12
 -------
 
+- **2026-12-30** [今すぐ知りたい、AI駆動開発](docs/dev-methods/ai-driven-development.md)を追加。
+  - 申請画面の改善を例に、AIに任せる作業と人が決める合格条件を解説した。プログラミングが初めての人もチャットで依頼と合格条件を書く練習ができる。
+  - READMEの「30 秒で選ぶ」と「ツール横断の開発手法」、関連記事3本から入門記事にリンクし、記事末尾に「次に読む記事」を追加した。
+
 - **2026-12-27** [使っているモデルが廃止されるとき](docs/dev-methods/model-retirement.md#12-14-と-12-18-の-copilot-の廃止)を更新し、Copilot の 12-14 と 12-18 のモデル廃止を実施済みに直した。
   - Kimi K3 の廃止日が 12-14 から 12-18 に変わったことと、代替が Kimi K3.1 Pro になったことを反映した。MAI-Code-1.1-Flash の代替（MAI Code 2 Flash）と、残るもの（Haiku 4.5 は個人の年額プラン、MAI-Code-1.1-Flash は local model）も載せた。
   - 代替のうち Claude Fable 5.2 と Kimi K3.1 Pro は、Business / Enterprise では最初は無効と GitHub Docs にあることを加えた。モデル名を探す検索式は、代替の Kimi K3.1 Pro を拾わないように直した。
