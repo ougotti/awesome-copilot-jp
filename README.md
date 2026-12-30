@@ -10,11 +10,11 @@
 
 ## 🆕 最近の更新
 
+- **2026-12-30** [Instructions](docs/copilot/instructions.md)・[Agents](docs/copilot/agents.md) に Swift/SwiftUI/SwiftData の規約と iOS Swift Master を追加（各 1 件）。
 - **2026-12-30** [入れた Skill が悪意のあるものだったとき](docs/dev-methods/malicious-skill-response.md)を追加。12-21 に公表された skills.sh の大量登録について、該当するかの確かめ方（入手元の照合と確認スクリプト）、一致したときの片づけ、人気順・監査の印・`npx skills` の設定をどこまで頼れるかをまとめた。
 - **2026-12-30** [今すぐ知りたい、AI駆動開発](docs/dev-methods/ai-driven-development.md)を追加。申請画面の改善を例に、AIに任せる作業と人が確かめることを解説。いつものチャットで依頼と合格条件を書く練習ができる。
 - **2026-12-27** [使っているモデルが廃止されるとき](docs/dev-methods/model-retirement.md)を更新。Copilot で 12-14 と 12-18 に廃止された 7 つのモデルを実施済みに直し、12-18 に変わった Kimi K3 の廃止日と代替、組織では最初は無効の代替モデルを載せた。
 - **2026-12-26** [12月19日〜26日の最新動向](docs/dev-methods/agent-updates-2026-12-26.md)を追加。Codex の承認と MCP Tasks、Claude Code のコネクタ転送、JetBrains の Copilot Automations を整理した。
-- **2026-12-24** [エージェントが作業を断る・別のモデルに替わるとき](docs/dev-methods/agent-refusals.md)を追加。12-21 公開の Claude 5.6 で広がった安全の自動判定について、止まり方の見分け方、CI で気づくための確認スクリプト、API で直すところ、正規の申請、チームで先に決めることをまとめた。
 
 <!--
   メンテナ向けの注記
@@ -115,8 +115,8 @@
 
 | ドキュメント | 提供元 | 状態 | 環境 | 内容 | 件数 |
 |-------------|-------|------|------|------|------|
-| **[Instructions 一覧](docs/copilot/instructions.md)** | Official | GA | IDE | ファイルパターン別に規約を自動適用するルール | 196 件 |
-| **[Agents 一覧](docs/copilot/agents.md)** | Official | GA | IDE | 特定ドメインの専門家ペルソナ定義 | 225 件 |
+| **[Instructions 一覧](docs/copilot/instructions.md)** | Official | GA | IDE | ファイルパターン別に規約を自動適用するルール | 197 件 |
+| **[Agents 一覧](docs/copilot/agents.md)** | Official | GA | IDE | 特定ドメインの専門家ペルソナ定義 | 226 件 |
 | **[Prompts / Skills 一覧](docs/copilot/prompts.md)** | Official | GA | IDE / CLI | `/` から呼ぶタスクテンプレートと Skills | 128 件 |
 | **[Plugins](docs/copilot/plugins.md)** | Official | GA | CLI / IDE | 拡張一式をまとめて配布する単位と Marketplace | — |
 | **[VS Code エディタウィンドウでの複数ルート運用](docs/copilot/multi-root.md)** | 本ガイド | Experimental | IDE | 複数フォルダ（multi-root workspace）を横断するエージェントセッションの設定・hooks の読み込み元 | — |

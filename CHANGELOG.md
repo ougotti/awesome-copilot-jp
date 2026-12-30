@@ -5,6 +5,8 @@
 2026-12
 -------
 
+- **2026-12-30** [upstream 更新通知 #374](https://github.com/ougotti/awesome-copilot-jp/issues/374) に対応。Swift/SwiftUI/SwiftData の全 Swift ファイル対象規約と iOS Swift Master エージェントを各 1 件追記し、カタログ・監視記録の件数を更新した（Instructions 197、Agents 226）。
+
 - **2026-12-30** [入れた Skill が悪意のあるものだったとき](docs/dev-methods/malicious-skill-response.md)を追加。
   - 2026-12-21 に JFrog が公表した skills.sh の大量登録について、経過、OS による違い、入手元の記録（`.skill-lock.json`・`skills-lock.json`）と JFrog の一覧の照合、一致したときの端末・資格情報・リポジトリの片づけを整理した。macOS・Linux の扱いは、Vercel の告知と JFrog の後の更新に差があることを載せた。
   - 照合と目印探しを行う PowerShell のスクリプトを載せた。2026-12-30 に手で作った無害な見本を使い、PowerShell 7 と Windows PowerShell 5.1 で動作を確かめた。悪意のある Skill は入手も実行もしていない。

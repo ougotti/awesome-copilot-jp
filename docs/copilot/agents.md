@@ -1,8 +1,8 @@
 # Agents 一覧と活用ガイド
 
-> **対象ツール**: GitHub Copilot ｜ **実行環境**: IDE（VS Code 等）／ CLI ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-20
+> **対象ツール**: GitHub Copilot ｜ **実行環境**: IDE（VS Code 等）／ CLI ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-30
 
-> [github/awesome-copilot](https://github.com/github/awesome-copilot) で公開されている **225 個の Agents** を日本語で解説します。
+> [github/awesome-copilot](https://github.com/github/awesome-copilot) で公開されている **226 個の Agents** を日本語で解説します。
 >
 > **2026-10-16 の点検**: upstream で 2026-03〜08 に削除された 22 件（`polyglot-test-*` の 8 件、Beast モード系 4 件、`semantic-kernel-*`・`microsoft-agent-framework-*` の 4 件、`winui3-expert`・`modernize-java`・`gem-critic`・`gem-*-mobile` など）を一覧から外しました。外部 Plugin への置き換えや重複整理によるもので、同じ用途は [Copilot Plugins](plugins.md) や Skills で探せる場合があります。
 
@@ -240,10 +240,13 @@ Copilot Chat のエージェント選択で、ビルトインエージェント�
 | [`drupal-expert.agent.md`](https://github.com/github/awesome-copilot/blob/main/agents/drupal-expert.agent.md) | Drupal エキスパート | Drupal CMS 開発 |
 | [`delphi-expert.agent.md`](https://github.com/github/awesome-copilot/blob/main/agents/delphi-expert.agent.md) | Delphi / Object Pascal エキスパート | Delphi プロジェクト開発支援 |
 | [`pimcore-expert.agent.md`](https://github.com/github/awesome-copilot/blob/main/agents/pimcore-expert.agent.md) | Pimcore エキスパート | Pimcore PIM/CMS |
+| [`ios-swift-master.agent.md`](https://github.com/github/awesome-copilot/blob/main/agents/ios-swift-master.agent.md) | iOS Swift Master（Swift 6.4、SwiftUI、SwiftData） | Apple プラットフォームの実装・レビュー・移行・テスト |
 | [`expert-cpp-software-engineer.agent.md`](https://github.com/github/awesome-copilot/blob/main/agents/expert-cpp-software-engineer.agent.md) | C++ ソフトウェアエンジニア | C++ 開発 |
 | [`expert-embedded-c-engineer.agent.md`](https://github.com/github/awesome-copilot/blob/main/agents/expert-embedded-c-engineer.agent.md) | 組み込み C ソフトウェアエンジニア | MISRA C/CERT C 準拠の安全重視な組み込み開発 |
 | [`clojure-interactive-programming.agent.md`](https://github.com/github/awesome-copilot/blob/main/agents/clojure-interactive-programming.agent.md) | Clojure インタラクティブプログラミング | Clojure REPL 開発 |
 | [`openapi-to-application-java-spring-boot.agent.md`](https://github.com/github/awesome-copilot/blob/main/agents/openapi-to-application-java-spring-boot.agent.md) | OpenAPI からの Java / Spring Boot 実装 | API 仕様に沿ったコントローラーや DTO の実装と契約のテスト |
+
+**iOS Swift Master** は既存プロジェクトの deployment target、Swift 言語モード、actor isolation を先に確認します。利用可能なら `swiftui`・`swiftdata`・`swift-concurrency` などの関連 Skill を参照し、見つからない場合はエージェント自身の規約を使います。Agent を選ぶだけで Skill が導入されたり、プロジェクトの最小 OS が変更されたりするわけではありません。
 
 ---
 
@@ -613,7 +616,7 @@ Copilot Chat のエージェント選択で、ビルトインエージェント�
 
 ## まとめ
 
-Agents は **225 ファイル** あり、以下のカテゴリに分類されます：
+Agents は **226 ファイル** あり、以下のカテゴリに分類されます：
 
 | カテゴリ | ファイル数 | 主な用途 |
 |---------|----------|---------|
