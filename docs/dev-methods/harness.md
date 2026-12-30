@@ -130,9 +130,11 @@ QM は**組織向けソフトであり、デスクトップアプリではあり
 
 QM が**組織のスコープと権限**を中心に据えるのに対し、Kiro Crew の軸は**対話が終わっても作業が終わらないこと**です。同じ「ソースを読める OSS ハーネス」でも、設計の出発点が違います。
 
-### 層の関係 — セッションごとに Agent Backend を選ぶ
+<a id="層の関係--セッションごとに-agent-backend-を選ぶ"></a>
 
-公開時の Kiro Crew は **Agent Client Protocol（ACP）** 経由で Kiro CLI を駆動する構成で、現在の製品 FAQ もこの経路を基本として説明しています。一方、Kiro Crew 0.6.0（2026-09-05）は **Agent Backend** の選択を Preview として追加しました。Developer Mode を有効にすると、Settings → Developer → Agent Backend で **Kiro CLI、Claude Code、Codex、KAS** から選べます。選択は新しいセッションにだけ適用され、既存セッションは開始時のバックエンドを保ちます。
+### 層の関係 — Agent Backend の変遷
+
+公開時の Kiro Crew は **Agent Client Protocol（ACP）** 経由で Kiro CLI を駆動する構成でした。以下の Agent Backend の説明は 2026-09-15 時点の 0.6.0 の情報です。2026-12-24 の 0.17.0 では Crew が Kiro CLI を起動する方式とその認証の引継ぎを終了し、保存済みの Kiro CLI 指定は Kiro Agent に変わります。無人実行の拒否ルール・承認・認証・費用の移行時の確認は [Kiro Crew 0.17 への移行時に、無人実行の権限を見直す](kiro-crew-upgrade.md) を参照してください。0.6.0（2026-09-05）では **Agent Backend** の選択が Preview で追加されました。当時は Developer Mode の Settings → Developer → Agent Backend で **Kiro CLI、Claude Code、Codex、KAS** から選択し、新しいセッションにだけ適用する仕様でした。以下の表も当時の構成例であり、現行版の選択肢・対応条件を保証するものではありません。
 
 | 層 | 担うもの |
 |----|---------|
@@ -140,7 +142,7 @@ QM が**組織のスコープと権限**を中心に据えるのに対し、Kiro
 | Agent Backend | 実際のエージェントループ。Kiro CLI が基本経路で、Claude Code / Codex / KAS への切り替えは **Preview** |
 | モデル・認証・利用枠 | 選択したバックエンド側の条件に従う。Kiro CLI 経路は Kiro アカウントとプランを使うが、代替バックエンドの認証・課金対応は Agent Backend ページに記載がないため、各バックエンドの現行情報を確認する |
 
-Preview でも共通すると公式に明記されているのは、monitor loop、project change、follow-up card、conversation reset です。Kiro CLI 経路では既存の `.kiro` 設定（steering files・Skill・custom agent）を引き継げますが、**代替バックエンドが同じ設定を同じ意味で解釈するとは公式ページに書かれていません。** バックエンドを切り替える場合は、設定の継承を推測せず、小さなセッションで確認してください。
+当時の Preview でも共通すると公式に明記されていたのは、monitor loop、project change、follow-up card、conversation reset です。Kiro CLI 経路では既存の `.kiro` 設定（steering files・Skill・custom agent）を引き継げますが、**代替バックエンドが同じ設定を同じ意味で解釈するとは公式ページに書かれていません。** バックエンドを切り替える場合は、設定の継承を推測せず、小さなセッションで確認してください。
 
 ### 人がいない時間に動かすための部品
 
@@ -158,17 +160,17 @@ Preview でも共通すると公式に明記されているのは、monitor loop
 
 ### セキュリティ — バックエンドごとの境界も確認する
 
-Kiro CLI 経路では、Linux と macOS で `kiro-cli` を **namespace / Seatbelt による分離**の中で動かせます。強さは **standard / strict / off** から選びます。セキュリティイベントとツールの実行履歴は記録され、`kirocrew security events` / `audit` / `verify` で確認できます。
+0.6.0 当時の Kiro CLI 経路では、Linux と macOS で `kiro-cli` を **namespace / Seatbelt による分離**の中で動かせます。強さは **standard / strict / off** から選びます。セキュリティイベントとツールの実行履歴は記録され、`kirocrew security events` / `audit` / `verify` で確認できます。
 
-Agent Backend を変えると承認境界も変わります。公式の Preview ページは、Claude 側の設定ですでに事前承認されたツールは Crew の承認を迂回し、Codex にはサンドボックスが必要だと注意しています。無人実行へ使う前に、Crew 側とバックエンド側の両方で、ファイル書き込み・コマンド・ネットワークアクセスがどこで止まるかを確認してください。
+Agent Backend を変えると承認境界も変わります。当時の公式 Preview ページは、Claude 側の設定ですでに事前承認されたツールは Crew の承認を迂回し、Codex にはサンドボックスが必要だと注意しています。無人実行へ使う前に、Crew 側とバックエンド側の両方で、ファイル書き込み・コマンド・ネットワークアクセスがどこで止まるかを確認してください。
 
 QM が Strict / Auto / Dangerous という**渡す内容の選別**の強さを選ばせるのに対し、Kiro Crew は**プロセス分離**の強さを選ばせます。着眼点は違いますが、どちらも「既定でどこまで許すか」を運用者に決めさせる設計です。無人で回すほどこの既定値が効いてきます（[ループエンジニアリング](loop-engineering.md)）。
 
 ### 導入の前提 — OSS だが「自前で完結」ではない
 
-- 本体は Apache-2.0 の OSS で、Crew 自体に別料金はない。**Kiro CLI 経路**では Kiro プランが必要で、エージェントの利用は Kiro アカウントの枠を消費する
-- Kiro Crew 全体と個別機能の状態を分ける。本ガイドでは通常配布される Crew 本体を GA として扱うが、Kiro CLI 以外も選べる **Agent Backend は Preview**（2026-09-15 確認）
-- 代替バックエンドの認証・利用枠を Kiro CLI 経路から推測しない。導入時は選択したバックエンドと Crew の両方の公式情報を確認する
+- 本体は Apache-2.0 の OSS。0.6.0 当時の **Kiro CLI 経路**は Kiro プランの利用枠を消費していた。0.17.0 の Kiro Agent は Crew 自身の認証が必要になるため、契約・クレジット・無人実行の既定値を [0.17 の移行条件](kiro-crew-upgrade.md) で確認する
+- Kiro Crew 全体と個別機能の状態を分ける。本ガイドでは通常配布される Crew 本体を GA として扱うが、0.6.0 当時の Kiro CLI 以外も選べる **Agent Backend は Preview**（2026-09-15 確認。現在の 0.17.0 の移行条件は上記の関連記事を参照）
+- バックエンドの認証・利用枠を過去の Kiro CLI 経路から推測しない。導入時は選択したバックエンドと Crew の両方の公式情報を確認する
 
 QM が「自前のクラウド・Postgres・インフラ担当者」を前提にするのに対し、Kiro Crew は**手元のマシンで動かせる代わりに、選択したバックエンドのモデル提供・認証・利用枠に依存**します。同じ OSS ハーネスでも、組織へ入れるときに確認する項目はここまで違います。
 
