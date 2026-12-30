@@ -166,6 +166,7 @@ PDF をチャットに添付して、次のように頼みます（本記事が�
 
 ## 関連ドキュメント
 
+- [今すぐ知りたい、AI駆動開発](ai-driven-development.md) — ガイドブックを読む前に、申請画面の例で AI と人の役割をつかむ
 - [デジタル庁「AI駆動開発実践ガイドブック」を自分のチームで使う](digital-agency-ai-dev-guidebook.md) — 先に決めること、設定例の注意点、委託で合意する項目
 - [AI-DLC・AI-PDLC・AI BPR の用語整理](ai-driven-lifecycle-terms.md) — 「AI駆動開発」と名前の似た言葉の違い
 - [人の仕事はどこに移るか](human-role.md) — 人が確かめる範囲を決める理由
