@@ -169,6 +169,7 @@ Copilot と Claude Code の列は、本ガイドの既存ページの記載を�
 
 ## 関連ドキュメント
 
+- [Kiro Crew 0.17 への移行時に、無人実行の権限を見直す](kiro-crew-upgrade.md) — 無人実行の権限・認証・クレジットの変更とアップグレード前後の確認
 - [Skill / Plugin のセキュリティ](skill-security.md) — Copilot の MCP allowlist・managed permissions、Claude Code の managed MCP、実行場所ごとの隔離境界
 - [AI に PR の承認を任せる前に決めること](ai-pr-approvals.md) — 方針ファイルを誰が変えられるか、という同じ型の論点
 - [AIエージェントのID・認可・委任権限](agent-identity.md) — エージェント固有の ID と権限の設計

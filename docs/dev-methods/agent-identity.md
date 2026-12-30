@@ -204,6 +204,7 @@ Claude apps gateway では [2.1.312](https://github.com/anthropics/claude-code/r
 
 ## 関連ドキュメント
 
+- [GitHub Apps の Workload Federation — CI・AIエージェントの長期鍵を減らす](workload-federation-ci.md) — GitHub Actions から長期 App 秘密鍵なしで認証する条件と最小権限
 - [MCP と A2A — 役割の違いと併用方法](agent-protocols.md) — MCP・A2A それぞれの認証・認可の位置づけ、未解決事項として挙げた agent identity・委任権限の集約先
 - [チームで常設するエージェント](team-automations.md) — 作った人ではなく Copilot の名義で動き、リポジトリの所有者に課金される shared automation の例
 - [共有したダッシュボードは誰のアクセスで動くか](../business/shared-data-access.md) — 見る人ではなく作った人のアクセスで問い合わせが動く Claude Data の live sharing の例

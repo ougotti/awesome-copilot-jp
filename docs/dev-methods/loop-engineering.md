@@ -118,7 +118,7 @@ Codex の Scheduled tasks との違いは 2 点です。**起動条件の実装�
 
 長時間タスクは計画・実行・検証・失敗時の再試行までツール側が回すため、**[停止条件](#停止条件の作り方)を渡す側で決めておく必要はむしろ大きくなります**。「終わるまで」ではなく、機械が判定できる条件と上限を仕様に書いてください。
 
-> 本体は無償の OSS です。基本の Kiro CLI 経路は Kiro プランとアカウントの利用枠を使います。Kiro Crew 0.6.0 では Claude Code / Codex / KAS も選べる Agent Backend が Preview になったため、代替バックエンドの認証・利用枠は選択先の現行情報を確認してください。詳細は[ハーネスの Kiro Crew 節](harness.md#層の関係--セッションごとに-agent-backend-を選ぶ)へ集約しています。
+> 本体は無償の OSS です。基本の Kiro CLI 経路は Kiro プランとアカウントの利用枠を使います。Kiro Crew 0.6.0 では Claude Code / Codex / KAS も選べる Agent Backend が Preview になったため、代替バックエンドの認証・利用枠は選択先の現行情報を確認してください。詳細は[ハーネスの Kiro Crew 節](harness.md#層の関係--agent-backend-の変遷)へ集約しています。
 
 ### 何もなかった回を黙らせる — Hermes Agent の cron
 

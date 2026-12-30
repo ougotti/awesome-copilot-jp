@@ -1,8 +1,8 @@
 # Instructions 一覧と活用ガイド
 
-> **対象ツール**: GitHub Copilot ｜ **実行環境**: IDE（VS Code 等）／ CLI ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-10
+> **対象ツール**: GitHub Copilot ｜ **実行環境**: IDE（VS Code 等）／ CLI ｜ **対象読者**: エンジニア ｜ **最終更新**: 2026-12-30
 
-> [github/awesome-copilot](https://github.com/github/awesome-copilot) で公開されている **196 個の Instructions** を日本語で解説します。
+> [github/awesome-copilot](https://github.com/github/awesome-copilot) で公開されている **197 個の Instructions** を日本語で解説します。
 >
 > **2026-10-16 の点検**: upstream で統合・削除された `powershell-pester-5`（→ `powershell-pester-6`）と Java の移行 3 件（→ `java-upgrade`）を差し替え、掲載が漏れていた `ansible` を追加しました。
 
@@ -153,6 +153,7 @@ applyTo: "**/*.py"
 | [`php-mcp-server.instructions.md`](https://github.com/github/awesome-copilot/blob/main/instructions/php-mcp-server.instructions.md) | PHP での MCP サーバー開発 | MCP サーバー構築 |
 | [`moodle.instructions.md`](https://github.com/github/awesome-copilot/blob/main/instructions/moodle.instructions.md) | Moodle プラグイン・テーマ開発規約（PHP） | Moodle LMS 開発 |
 | [`kotlin-mcp-server.instructions.md`](https://github.com/github/awesome-copilot/blob/main/instructions/kotlin-mcp-server.instructions.md) | Kotlin での MCP サーバー開発 | MCP サーバー構築 |
+| [`swift-swiftui-swiftdata.instructions.md`](https://github.com/github/awesome-copilot/blob/main/instructions/swift-swiftui-swiftdata.instructions.md) | Swift・SwiftUI・SwiftData 開発規約（`**/*.swift`、Swift 6 並行処理・状態管理・永続化） | Apple プラットフォームのアプリ開発 |
 | [`swift-mcp-server.instructions.md`](https://github.com/github/awesome-copilot/blob/main/instructions/swift-mcp-server.instructions.md) | Swift での MCP サーバー開発 | MCP サーバー構築 |
 | [`dart-n-flutter.instructions.md`](https://github.com/github/awesome-copilot/blob/main/instructions/dart-n-flutter.instructions.md) | Dart / Flutter 開発規約 | モバイルアプリ開発 |
 | [`scala2.instructions.md`](https://github.com/github/awesome-copilot/blob/main/instructions/scala2.instructions.md) | Scala 2 開発規約 | Scala プロジェクト |
@@ -167,6 +168,8 @@ applyTo: "**/*.py"
 | [`shell.instructions.md`](https://github.com/github/awesome-copilot/blob/main/instructions/shell.instructions.md) | シェルスクリプト規約 | Bash/Sh スクリプト |
 | [`makefile.instructions.md`](https://github.com/github/awesome-copilot/blob/main/instructions/makefile.instructions.md) | Makefile 規約 | ビルド自動化 |
 | [`godot-4-gdscript.instructions.md`](https://github.com/github/awesome-copilot/blob/main/instructions/godot-4-gdscript.instructions.md) | GDScript 2.0 の型、注釈、`await`、シグナル、RPC | Godot 4 の開発・Godot 3 からの移行 |
+
+Swift の規約は `applyTo: "**/*.swift"` で該当ファイルに適用します。SwiftUI の状態管理・アクセシビリティ、SwiftData の actor 境界とスキーマ移行、Swift Testing、導入済み SDK に応じた API の availability を扱います。既存プロジェクトの deployment target を確認し、規約だけで実装・ビルドの検証を済ませないでください。
 
 ---
 
@@ -582,7 +585,7 @@ applyTo: "**/*.py"
 
 ## まとめ
 
-Instructions は **196 ファイル** あり、以下のカテゴリに分類されます：
+Instructions は **197 ファイル** あり、以下のカテゴリに分類されます：
 
 | カテゴリ | ファイル数 | 主な内容 |
 |---------|----------|---------|

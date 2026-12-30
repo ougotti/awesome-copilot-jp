@@ -10,11 +10,11 @@
 
 ## 🆕 最近の更新
 
+- **2026-12-30** [Kiro Crew 0.17 への移行時に、無人実行の権限を見直す](docs/dev-methods/kiro-crew-upgrade.md)を追加。認証・拒否ルール・承認・無人実行の変更と安全な段階移行を整理した。
+- **2026-12-30** [GitHub Apps の Workload Federation — CI・AIエージェントの長期鍵を減らす](docs/dev-methods/workload-federation-ci.md)を追加。12-18 の Public Preview、信頼条件・短期トークン・他クラウドとの認証境界を整理した。
+- **2026-12-30** [会話ログを肥大化させない定期 AI タスク](docs/dev-methods/agent-cli-scheduled-tasks.md)を追加。Codex・Claude Code の非永続実行、終了判定・最小監査・異常通知と合成試験 20 ケースを整理した。
+- **2026-12-30** [Instructions](docs/copilot/instructions.md)・[Agents](docs/copilot/agents.md) に Swift/SwiftUI/SwiftData の規約と iOS Swift Master を追加（各 1 件）。
 - **2026-12-30** [入れた Skill が悪意のあるものだったとき](docs/dev-methods/malicious-skill-response.md)を追加。12-21 に公表された skills.sh の大量登録について、該当するかの確かめ方（入手元の照合と確認スクリプト）、一致したときの片づけ、人気順・監査の印・`npx skills` の設定をどこまで頼れるかをまとめた。
-- **2026-12-30** [今すぐ知りたい、AI駆動開発](docs/dev-methods/ai-driven-development.md)を追加。申請画面の改善を例に、AIに任せる作業と人が確かめることを解説。いつものチャットで依頼と合格条件を書く練習ができる。
-- **2026-12-27** [使っているモデルが廃止されるとき](docs/dev-methods/model-retirement.md)を更新。Copilot で 12-14 と 12-18 に廃止された 7 つのモデルを実施済みに直し、12-18 に変わった Kimi K3 の廃止日と代替、組織では最初は無効の代替モデルを載せた。
-- **2026-12-26** [12月19日〜26日の最新動向](docs/dev-methods/agent-updates-2026-12-26.md)を追加。Codex の承認と MCP Tasks、Claude Code のコネクタ転送、JetBrains の Copilot Automations を整理した。
-- **2026-12-24** [エージェントが作業を断る・別のモデルに替わるとき](docs/dev-methods/agent-refusals.md)を追加。12-21 公開の Claude 5.6 で広がった安全の自動判定について、止まり方の見分け方、CI で気づくための確認スクリプト、API で直すところ、正規の申請、チームで先に決めることをまとめた。
 
 <!--
   メンテナ向けの注記
@@ -115,8 +115,8 @@
 
 | ドキュメント | 提供元 | 状態 | 環境 | 内容 | 件数 |
 |-------------|-------|------|------|------|------|
-| **[Instructions 一覧](docs/copilot/instructions.md)** | Official | GA | IDE | ファイルパターン別に規約を自動適用するルール | 196 件 |
-| **[Agents 一覧](docs/copilot/agents.md)** | Official | GA | IDE | 特定ドメインの専門家ペルソナ定義 | 225 件 |
+| **[Instructions 一覧](docs/copilot/instructions.md)** | Official | GA | IDE | ファイルパターン別に規約を自動適用するルール | 197 件 |
+| **[Agents 一覧](docs/copilot/agents.md)** | Official | GA | IDE | 特定ドメインの専門家ペルソナ定義 | 226 件 |
 | **[Prompts / Skills 一覧](docs/copilot/prompts.md)** | Official | GA | IDE / CLI | `/` から呼ぶタスクテンプレートと Skills | 128 件 |
 | **[Plugins](docs/copilot/plugins.md)** | Official | GA | CLI / IDE | 拡張一式をまとめて配布する単位と Marketplace | — |
 | **[VS Code エディタウィンドウでの複数ルート運用](docs/copilot/multi-root.md)** | 本ガイド | Experimental | IDE | 複数フォルダ（multi-root workspace）を横断するエージェントセッションの設定・hooks の読み込み元 | — |
@@ -181,6 +181,7 @@
 | **[Skill / Plugin のセキュリティ](docs/dev-methods/skill-security.md)** | 本ガイド | — | IDE / CLI | 導入前の確認手順、第三者監査の実態、組織での許可範囲の限定 |
 | **[入れた Skill が悪意のあるものだったとき](docs/dev-methods/malicious-skill-response.md)** | 本ガイド | — | CLI / IDE | skills.sh の大量登録を例に、入手元の照合、端末・資格情報・リポジトリの片づけ、人気順や監査の印の限界、`npx skills` の検査と待ち時間の設定のすき間 |
 | **[エージェントの統制ポリシーを公開する前に確かめること](docs/dev-methods/agent-policy-rollout.md)** | 本ガイド | — | IDE / CLI / Cloud | Kiro Governance Language を例に、強制する場所、規則を足したときの既定の拒否、届くタイミング、変更の記録と適用の確認、Copilot・Claude Code との比較 |
+| **[Kiro Crew 0.17 への移行時に、無人実行の権限を見直す](docs/dev-methods/kiro-crew-upgrade.md)** | 本ガイド | — | Chat UI / CLI | 無人実行の権限・認証・クレジットの変更とアップグレード前後の確認 |
 | **[エージェントに外部操作を与える手段の選び方](docs/dev-methods/tool-selection.md)** | 本ガイド | — | CLI / IDE / Cloud | API・connector・MCP・CLI・Computer Use の選び方、fallback の昇格条件、承認境界 |
 | **[MCP と A2A — 役割の違いと併用方法](docs/dev-methods/agent-protocols.md)** | 本ガイド | — | CLI / IDE / Cloud | 両プロトコルの中核概念比較、併用構成例、A2A の導入判断 |
 | **[MCP ツールの契約設計](docs/dev-methods/mcp-tool-contracts.md)** | 本ガイド | — | CLI / IDE / Cloud | Tool の入出力スキーマ、副作用、再試行、エラー、承認と認可、検証手順 |
@@ -189,9 +190,11 @@
 | **[MCP サーバーの Skill を Claude Code・VS Code で使う](docs/dev-methods/use-mcp-skills.md)** | 本ガイド | — | CLI / IDE | 接続先の Skill の呼び出し方、承認の単位、表示されないときの確認方法 |
 | **[MCP Skills 拡張 — Skill を MCP server から配る](docs/dev-methods/skills-over-mcp.md)** | 本ガイド | — | CLI / IDE / Cloud / Chat UI | SEP-2640 の `skill://` と `skills/list`、対応状況、出所表示・内容に結びついた承認などホストの要件、Inspector での検証 |
 | **[AIエージェントのID・認可・委任権限](docs/dev-methods/agent-identity.md)** | 本ガイド | — | CLI / IDE / Cloud | エージェント固有ID・OAuth scope/token audience・委任権限・control planeの設計 |
+| **[GitHub Apps の Workload Federation — CI・AIエージェントの長期鍵を減らす](docs/dev-methods/workload-federation-ci.md)** | 本ガイド | — | Cloud / CLI | GitHub Actions から長期 App 秘密鍵なしで認証する条件と最小権限 |
 | **[マルチエージェントを使う境界線](docs/dev-methods/multi-agent.md)** | 本ガイド | — | CLI / IDE / Cloud | agent-as-tool・supervisor・peer/teamの使い分け、向く仕事・向かない仕事、導入判断フローチャート |
 | **[サブエージェントがさらにサブエージェントを起動するとき](docs/dev-methods/nested-subagents.md)** | 本ガイド | — | CLI / IDE | Claude Code・OpenCode・Codex・Copilot CLI の入れ子の委任の深さ、tool・権限・モデルの引き継ぎ、止め方、使う前に決めること |
 | **[長時間タスクの信頼性設計](docs/dev-methods/agent-reliability.md)** | 本ガイド | — | CLI / Cloud | time horizonと実行時間の違い、checkpoint・retry・冪等性・reliability budgetの設計、最小テストシナリオ |
+| **[会話ログを肥大化させない定期 AI タスク](docs/dev-methods/agent-cli-scheduled-tasks.md)** | 本ガイド | — | CLI / Cloud | 非永続 CLI と終了コード・JSON 検証、最小監査、合成試験 20 ケース |
 | **[Skill の公開・共有](docs/dev-methods/skill-publishing.md)** | 本ガイド | — | CLI / Chat UI | 共有方法の選び方、Codex 向け Plugin の作成・GitHub 配布・導入・更新。 |
 | **[プラグインの可搬性](docs/dev-methods/plugin-portability.md)** | 本ガイド | — | IDE / CLI | `plugin.json` を見て、他のエージェントへ持ち出せる Plugin かを判定する手順 |
 | **[AI コードレビューはどの指示を読むか](docs/dev-methods/review-instructions.md)** | 本ガイド | — | Cloud | Copilot code review（head）と Claude Code Code Review（`CLAUDE.md` は base）の参照元、レビュー基準の更新・検証・CODEOWNERS での承認 |
