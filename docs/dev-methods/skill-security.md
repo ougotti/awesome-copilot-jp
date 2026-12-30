@@ -455,6 +455,7 @@ Hermes の Hub（`hermes skills install`）は、インストール時に必ず�
 
 ## 関連ドキュメント
 
+- [入れた Skill が悪意のあるものだったとき](malicious-skill-response.md) — 入れた**後**の話。入手元の照合、端末と資格情報の片づけ、監査の印の限界
 - [プラグインを入れる・使う・外すときのアクセス確認](plugin-access-after-install.md) — 12月12日の更新を例に、一覧表示、MCP の認証情報、削除後の接続先の失効を分けて確認する。
 - [エージェントの統制ポリシーを公開する前に確かめること](agent-policy-rollout.md) — Kiro Governance Language を例に、組織の方針を配る前に確かめる強制の場所・既定の拒否・反映のタイミング
 - [Skill / エージェントの評価（evals）](evals.md) — このページの**導入前**チェックに対して、**導入後**に実際に効いているかを測る話

@@ -5,6 +5,12 @@
 2026-12
 -------
 
+- **2026-12-30** [入れた Skill が悪意のあるものだったとき](docs/dev-methods/malicious-skill-response.md)を追加。
+  - 2026-12-21 に JFrog が公表した skills.sh の大量登録について、経過、OS による違い、入手元の記録（`.skill-lock.json`・`skills-lock.json`）と JFrog の一覧の照合、一致したときの端末・資格情報・リポジトリの片づけを整理した。macOS・Linux の扱いは、Vercel の告知と JFrog の後の更新に差があることを載せた。
+  - 照合と目印探しを行う PowerShell のスクリプトを載せた。2026-12-30 に手で作った無害な見本を使い、PowerShell 7 と Windows PowerShell 5.1 で動作を確かめた。悪意のある Skill は入手も実行もしていない。
+  - 人気順・監査の印・スター・README のバッジが単独では根拠にならないこと、`npx skills` の検査と `git.minimumAge` が効かない場面、チームで先に決めることを本記事の提案として分けた。Hacker News の受け止めはコミュニティの見方として区別した。
+  - [skills.sh ガイド](docs/dev-methods/skills-sh.md)に注意を足し、commit の固定の説明を現在の CLI に合わせた。[Skill / Plugin のセキュリティ](docs/dev-methods/skill-security.md#関連ドキュメント)からも誘導した。JFrog・Vercel・Claude Code の資料は 2026-12-30 に確認した。
+
 - **2026-12-30** [今すぐ知りたい、AI駆動開発](docs/dev-methods/ai-driven-development.md)を追加。
   - 申請画面の改善を例に、AIに任せる作業と人が決める合格条件を解説した。プログラミングが初めての人もチャットで依頼と合格条件を書く練習ができる。
   - READMEの「30 秒で選ぶ」と「ツール横断の開発手法」、関連記事3本から入門記事にリンクし、記事末尾に「次に読む記事」を追加した。
