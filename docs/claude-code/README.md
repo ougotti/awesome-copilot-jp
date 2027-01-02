@@ -11,6 +11,7 @@
 | **[接続できないときの切り分け](connection-diagnostics.md)** | API の接続診断と、ログイン情報を保存できなかったときの確認方法。 |
 | **[組織プランで既定がオンに変わるとき](default-changes-2027-01.md)** | 2027 年 1 月に Team / Enterprise で既定が変わる 4 機能の期限と、オフのまま残す操作。 |
 | **[作業を断る・別のモデルに替わるとき](../dev-methods/agent-refusals.md)** | 安全の自動判定で止まったときの見分け方、`switchModelsOnFlag`、`claude -p` での検出。 |
+| **[デスクトップアプリが手元のデータを送っていたとき](../dev-methods/desktop-app-data-sent.md)** | チャットのタイトルなどが外部へ送られていた件の対象（デスクトップアプリ内の Claude Code を含む）と、計測を止める環境変数の違い。 |
 | **[カスタマイズ機能](basics.md)** | CLAUDE.md、Agent Skills、カスタムコマンド、サブエージェント、フック、MCP と、その使い分け |
 | **[MCP サーバーの Skill を使う](../dev-methods/use-mcp-skills.md)** | 対話型ターミナルでの呼び出し方、版ごとの承認、表示されないときの確認方法。 |
 | **[Mods](mods.md)** | 2.1.287 で加わった、Claude Code の内部で動くプラグイン。フックとの違い、動く場所、導入前の確認、`allowManagedModsOnly` などの組織での止め方 |

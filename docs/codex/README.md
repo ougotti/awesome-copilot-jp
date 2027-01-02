@@ -612,6 +612,7 @@ Codex には **subagents** という機能があります。**専門化した複
 ## 関連ドキュメント
 
 - [Agent Skills カタログ](catalog.md) — 全スキル一覧（入力・生成物・確認すべき点つき）とカスタムスキルの作り方
+- [デスクトップアプリが手元のデータを送っていたとき](../dev-methods/desktop-app-data-sent.md) — 分析をオフにしても未コミットの差分が送られていた件の確認と片づけ
 - [Skills 最新動向](../trends.md) — `gh skill` など Skill の発見・配布・更新の仕組み
 - [GitHub Copilot ガイド](../copilot/README.md) ／ [Claude Code ガイド](../claude-code/README.md) — 他ツールのカスタマイズ
 
