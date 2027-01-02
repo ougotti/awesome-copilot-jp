@@ -5,6 +5,12 @@
 2027-01
 -------
 
+- **2027-01-02** [デスクトップアプリが手元のデータを送っていたとき](docs/dev-methods/desktop-app-data-sent.md)を追加。
+  - Codex のデスクトップアプリが、分析をオフにしても未コミットの差分を送っていた件と、Claude がチャットのタイトルなどを Sift に送っていた件について、対象の使い方と期間、送られたもの、提供元の説明と確かめられないこと、片づけの手順を整理した。
+  - Codex のスナップショットと未コミットのファイルから、対象になりえたファイル名を一覧にする PowerShell のスクリプトを載せた。2027-01-02 に、手で作った見本を使って PowerShell 7 と Windows PowerShell 5.1 で動作を確かめた。通信の中身は検証していない。
+  - OpenAI の担当者の説明は X の原文を開けず、Hacker News に転載された文面で確かめた。Hacker News の受け止めはコミュニティの見方として区別した。
+  - [Codex ガイド](docs/codex/README.md#関連ドキュメント)・[Claude Code ガイド](docs/claude-code/README.md)・[Skill / Plugin のセキュリティ](docs/dev-methods/skill-security.md#関連ドキュメント)・[生成AIを業務で安全に使う](docs/business/safety.md#関連ドキュメント)から誘導した。
+
 - **2027-01-02** [MCP Inspector v1 のサポート終了と v2 への移行](docs/dev-methods/mcp-inspector-v2.md)を追加。v2.22.0 に合わせて、Node.js 要件と MCP ツール・Skills の検証手順を更新した（[#382](https://github.com/ougotti/awesome-copilot-jp/issues/382)）。
 
 2026-12

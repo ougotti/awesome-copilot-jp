@@ -10,11 +10,11 @@
 
 ## 🆕 最近の更新
 
+- **2027-01-02** [デスクトップアプリが手元のデータを送っていたとき](docs/dev-methods/desktop-app-data-sent.md)を追加。分析をオフにした Codex のコードの差分と、Claude のチャットのタイトルが送られていた件について、該当するかの判断、対象になりえたファイルを調べるスクリプト、鍵の替え方、設定ごとに止まるものの違いをまとめた。
 - **2027-01-02** [MCP Inspector v1 のサポート終了と v2 への移行](docs/dev-methods/mcp-inspector-v2.md)を追加。対応する Node.js、設定ファイルの違い、CLI の終了判定を整理した。
 - **2026-12-30** [Kiro Crew 0.17 への移行時に、無人実行の権限を見直す](docs/dev-methods/kiro-crew-upgrade.md)を追加。認証・拒否ルール・承認・無人実行の変更と安全な段階移行を整理した。
 - **2026-12-30** [GitHub Apps の Workload Federation — CI・AIエージェントの長期鍵を減らす](docs/dev-methods/workload-federation-ci.md)を追加。12-18 の Public Preview、信頼条件・短期トークン・他クラウドとの認証境界を整理した。
 - **2026-12-30** [会話ログを肥大化させない定期 AI タスク](docs/dev-methods/agent-cli-scheduled-tasks.md)を追加。Codex・Claude Code の非永続実行、終了判定・最小監査・異常通知と合成試験 20 ケースを整理した。
-- **2026-12-30** [Instructions](docs/copilot/instructions.md)・[Agents](docs/copilot/agents.md) に Swift/SwiftUI/SwiftData の規約と iOS Swift Master を追加（各 1 件）。
 
 <!--
   メンテナ向けの注記
@@ -180,6 +180,7 @@
 | **[エージェントの記憶基盤](docs/dev-methods/agent-memory.md)** | 本ガイド | — | CLI / Cloud | GBrain・Mem0・Graphiti / Zep・Letta・RAG アプリの比較、複数エージェントからの使い方、用途別の選び方 |
 | **[Skill / Plugin のセキュリティ](docs/dev-methods/skill-security.md)** | 本ガイド | — | IDE / CLI | 導入前の確認手順、第三者監査の実態、組織での許可範囲の限定 |
 | **[入れた Skill が悪意のあるものだったとき](docs/dev-methods/malicious-skill-response.md)** | 本ガイド | — | CLI / IDE | skills.sh の大量登録を例に、入手元の照合、端末・資格情報・リポジトリの片づけ、人気順や監査の印の限界、`npx skills` の検査と待ち時間の設定のすき間 |
+| **[デスクトップアプリが手元のデータを送っていたとき](docs/dev-methods/desktop-app-data-sent.md)** | 本ガイド | — | Chat UI / IDE / CLI | 2026 年末の Codex と Claude の送信の件を例に、該当するかの判断、対象になりえたファイルの調べ方、鍵の替え方、学習・分析・計測の設定で止まるものの違い、チームで先に決めること |
 | **[エージェントの統制ポリシーを公開する前に確かめること](docs/dev-methods/agent-policy-rollout.md)** | 本ガイド | — | IDE / CLI / Cloud | Kiro Governance Language を例に、強制する場所、規則を足したときの既定の拒否、届くタイミング、変更の記録と適用の確認、Copilot・Claude Code との比較 |
 | **[Kiro Crew 0.17 への移行時に、無人実行の権限を見直す](docs/dev-methods/kiro-crew-upgrade.md)** | 本ガイド | — | Chat UI / CLI | 無人実行の権限・認証・クレジットの変更とアップグレード前後の確認 |
 | **[エージェントに外部操作を与える手段の選び方](docs/dev-methods/tool-selection.md)** | 本ガイド | — | CLI / IDE / Cloud | API・connector・MCP・CLI・Computer Use の選び方、fallback の昇格条件、承認境界 |
