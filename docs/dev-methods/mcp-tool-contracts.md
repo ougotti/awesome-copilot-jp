@@ -1,6 +1,6 @@
 # MCP ツールの契約設計 — 入出力・副作用・失敗を先に決める
 
-> **対象ツール**: ツール横断（MCP を利用する Claude Code・Codex・GitHub Copilot ほか） ｜ **実行環境**: CLI / IDE / Cloud ｜ **対象読者**: MCP サーバー開発者・エージェント運用者 ｜ **最終更新**: 2026-10-28
+> **対象ツール**: ツール横断（MCP を利用する Claude Code・Codex・GitHub Copilot ほか） ｜ **実行環境**: CLI / IDE / Cloud ｜ **対象読者**: MCP サーバー開発者・エージェント運用者 ｜ **最終更新**: 2027-01-02
 
 > [外部操作の手段の選び方](tool-selection.md)は「MCP を使うか」を、[MCP と A2A](agent-protocols.md)はプロトコルの役割を扱います。このページは **MCP の Tool を公開すると決めた後**、呼び出し側とサーバー側の契約をどう設計・検証するかに絞ります。以下は [MCP 2026-07-28 版の Tools 仕様](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)を基にしています。
 
@@ -118,7 +118,7 @@ Claude Code 2.1.310（2026-10-23 UTC）は、非対話の session でこの状�
 
 ## 5. 最小の確認手順
 
-Tool を実装したら、開発中のサーバーを [MCP Inspector](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector) に接続します。Node.js 22.19.0 以降が必要です。PowerShell で `npx @modelcontextprotocol/inspector` を実行し、表示された URL を開いて、対象サーバーの起動コマンドまたは URL を指定します。これは**開発用の手動確認**であり、この記事の JSON を実行するコマンドではありません。
+Tool を実装したら、開発中のサーバーを MCP Inspector v2 に接続します。[v2 の移行ガイド](mcp-inspector-v2.md)で対応する Node.js を確認してから、PowerShell で `npx @modelcontextprotocol/inspector@2.22.0` を実行します。表示された URL を開き、対象サーバーの起動コマンドまたは URL を指定します。これは**開発用の手動確認**であり、この記事の JSON を実行するコマンドではありません。
 
 | 確認場所 | 試す操作 | 期待する結果 |
 |---|---|---|
@@ -138,5 +138,5 @@ Tool を実装したら、開発中のサーバーを [MCP Inspector](https://mo
 |---|---|---|---|
 | [MCP 2026-07-28 Tools 仕様](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) | Official（MCP） | —（仕様） | Tool 定義、結果、エラー、セキュリティ要件。 |
 | [MCP ToolAnnotations](https://modelcontextprotocol.io/specification/2026-07-28/schema#toolannotations) | Official（MCP） | —（仕様） | 副作用・再試行の注釈と、信頼の限界。 |
-| [MCP Inspector](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector) | Official（MCP） | —（状態の明記なし） | 接続方法と手動の Tool 呼び出し。 |
+| [MCP Inspector v2](https://github.com/modelcontextprotocol/inspector/releases/tag/2.22.0) | Official（MCP） | GA（正式版） | 接続・終了コードの[移行手順](mcp-inspector-v2.md)。 |
 | [TypeScript SDK v2: Tools](https://ts.sdk.modelcontextprotocol.io/v2/servers/tools.html) | Official（MCP） | GA | `registerTool` と入出力スキーマを実装する際の例。 |

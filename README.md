@@ -10,11 +10,11 @@
 
 ## 🆕 最近の更新
 
+- **2027-01-02** [MCP Inspector v1 のサポート終了と v2 への移行](docs/dev-methods/mcp-inspector-v2.md)を追加。対応する Node.js、設定ファイルの違い、CLI の終了判定を整理した。
 - **2026-12-30** [Kiro Crew 0.17 への移行時に、無人実行の権限を見直す](docs/dev-methods/kiro-crew-upgrade.md)を追加。認証・拒否ルール・承認・無人実行の変更と安全な段階移行を整理した。
 - **2026-12-30** [GitHub Apps の Workload Federation — CI・AIエージェントの長期鍵を減らす](docs/dev-methods/workload-federation-ci.md)を追加。12-18 の Public Preview、信頼条件・短期トークン・他クラウドとの認証境界を整理した。
 - **2026-12-30** [会話ログを肥大化させない定期 AI タスク](docs/dev-methods/agent-cli-scheduled-tasks.md)を追加。Codex・Claude Code の非永続実行、終了判定・最小監査・異常通知と合成試験 20 ケースを整理した。
 - **2026-12-30** [Instructions](docs/copilot/instructions.md)・[Agents](docs/copilot/agents.md) に Swift/SwiftUI/SwiftData の規約と iOS Swift Master を追加（各 1 件）。
-- **2026-12-30** [入れた Skill が悪意のあるものだったとき](docs/dev-methods/malicious-skill-response.md)を追加。12-21 に公表された skills.sh の大量登録について、該当するかの確かめ方（入手元の照合と確認スクリプト）、一致したときの片づけ、人気順・監査の印・`npx skills` の設定をどこまで頼れるかをまとめた。
 
 <!--
   メンテナ向けの注記
