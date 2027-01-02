@@ -10,11 +10,11 @@
 
 ## 🆕 最近の更新
 
+- **2027-01-02** [MCP Inspector v1 のサポート終了と v2 への移行](docs/dev-methods/mcp-inspector-v2.md)を追加。対応する Node.js、設定ファイルの違い、CLI の終了判定を整理した。
 - **2026-12-30** [Kiro Crew 0.17 への移行時に、無人実行の権限を見直す](docs/dev-methods/kiro-crew-upgrade.md)を追加。認証・拒否ルール・承認・無人実行の変更と安全な段階移行を整理した。
 - **2026-12-30** [GitHub Apps の Workload Federation — CI・AIエージェントの長期鍵を減らす](docs/dev-methods/workload-federation-ci.md)を追加。12-18 の Public Preview、信頼条件・短期トークン・他クラウドとの認証境界を整理した。
 - **2026-12-30** [会話ログを肥大化させない定期 AI タスク](docs/dev-methods/agent-cli-scheduled-tasks.md)を追加。Codex・Claude Code の非永続実行、終了判定・最小監査・異常通知と合成試験 20 ケースを整理した。
 - **2026-12-30** [Instructions](docs/copilot/instructions.md)・[Agents](docs/copilot/agents.md) に Swift/SwiftUI/SwiftData の規約と iOS Swift Master を追加（各 1 件）。
-- **2026-12-30** [入れた Skill が悪意のあるものだったとき](docs/dev-methods/malicious-skill-response.md)を追加。12-21 に公表された skills.sh の大量登録について、該当するかの確かめ方（入手元の照合と確認スクリプト）、一致したときの片づけ、人気順・監査の印・`npx skills` の設定をどこまで頼れるかをまとめた。
 
 <!--
   メンテナ向けの注記
@@ -185,6 +185,7 @@
 | **[エージェントに外部操作を与える手段の選び方](docs/dev-methods/tool-selection.md)** | 本ガイド | — | CLI / IDE / Cloud | API・connector・MCP・CLI・Computer Use の選び方、fallback の昇格条件、承認境界 |
 | **[MCP と A2A — 役割の違いと併用方法](docs/dev-methods/agent-protocols.md)** | 本ガイド | — | CLI / IDE / Cloud | 両プロトコルの中核概念比較、併用構成例、A2A の導入判断 |
 | **[MCP ツールの契約設計](docs/dev-methods/mcp-tool-contracts.md)** | 本ガイド | — | CLI / IDE / Cloud | Tool の入出力スキーマ、副作用、再試行、エラー、承認と認可、検証手順 |
+| **[MCP Inspector v1 のサポート終了と v2 への移行](docs/dev-methods/mcp-inspector-v2.md)** | 本ガイド | — | CLI | Node.js 要件、設定ファイル、終了コード、応答サイズ上限の確認 |
 | **[MCP Events — 外部の変化を受けてエージェントを動かす](docs/dev-methods/mcp-events.md)** | 本ガイド | — | Chat UI / Cloud | ChatGPT の MCP Events（draft）の前提、利用者とサーバー開発者の作業、重複・期限・権限喪失・自己再発火のテスト観点 |
 | **[MCP Apps — 会話内にUIを追加する](docs/dev-methods/mcp-apps.md)** | 本ガイド | — | CLI / IDE / Cloud / Chat UI | tool 結果として UI を返す仕組み、最小例、対応ホストの確認と fallback、データ露出範囲 |
 | **[MCP サーバーの Skill を Claude Code・VS Code で使う](docs/dev-methods/use-mcp-skills.md)** | 本ガイド | — | CLI / IDE | 接続先の Skill の呼び出し方、承認の単位、表示されないときの確認方法 |

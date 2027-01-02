@@ -1,6 +1,6 @@
 # MCP Skills 拡張 — Skill を MCP server から配る
 
-> **対象ツール**: ツール横断（MCP server の開発者・MCP に対応したホスト） ｜ **実行環境**: CLI / IDE / Cloud / Chat UI ｜ **対象読者**: エンジニア・組織の導入担当 ｜ **最終更新**: 2026-12-19
+> **対象ツール**: ツール横断（MCP server の開発者・MCP に対応したホスト） ｜ **実行環境**: CLI / IDE / Cloud / Chat UI ｜ **対象読者**: エンジニア・組織の導入担当 ｜ **最終更新**: 2027-01-02
 
 > [MCP Skills 拡張](https://modelcontextprotocol.io/extensions/skills/overview)（`io.modelcontextprotocol/skills`、[SEP-2640](https://modelcontextprotocol.io/seps/2640-skills-extension)）は、`SKILL.md` を含む Skill のディレクトリを、**ファイルとしてではなく MCP の Resources として**届ける公式の拡張です。MCP server が自分の tool の使い方を Skill として一緒に配れるようになります。このページでは、ファイルで配る Skill との違い、仕組み、対応状況、ホストに課された承認とセキュリティの要件を整理します。初稿の一次資料確認は 2026-11-28、Claude Code の正式提供は 2026-12-19 に確認しました。実機・SDK での検証は行っていません。
 
@@ -184,17 +184,17 @@ pnpm はパッケージ単位で承認します。MCP の仕様は、ホスト�
 
 使う言語に合う実装を[対応表](#sdkserverskill-を配る側)から選びます。サーバーが公開した Skill の目録とファイルは、MCP Inspector の CLI で検証できます。
 
-**どこで実行するか**: server の動作を確認できる端末のシェル（PowerShell など）。Node.js が必要です。`<server>` には Inspector に渡す server の指定（起動コマンドや URL）を入れます。
+**どこで実行するか**: server の動作を確認できる端末のシェル（PowerShell など）。[Inspector v2 に対応する Node.js](mcp-inspector-v2.md) が必要です。`<server>` には Inspector に渡す server の指定（起動コマンドや URL）を入れます。以下の手順は 2.22.0 の公式 CLI 資料で 2027-01-02 に確認したものです。
 
 ```bash
-npx @modelcontextprotocol/inspector --cli <server> --method skills/list --verify
+npx @modelcontextprotocol/inspector@2.22.0 --cli <server> --method skills/list --verify
 ```
 
 1 つの Skill だけを確かめる場合は、`--method skills/get --uri <SKILL.md の URI> --verify` にします。
 
 | 確認すること | 内容 |
 |-------------|------|
-| 終了コード | `0` は合格。`7` は仕様の必須要件に違反（digest の不一致・読めないファイルなど）、`8` は読み取りの上限で途中まで、`9` は `--require-digests` を付けたときに digest のない（`"dynamic"`）Skill があった |
+| 終了コード | `0` は実行成功。ただし digest のない Skill を許すと検証不能でも `0` になり得る。`7` は必須要件への違反、digest・サイズの不一致、または manifest ファイルの読み取り失敗。`8` は読み取りが途中まで、`9` は `--require-digests` 指定時に digest のない Skill があった場合、`13` は `skills/list` の結果が空で検証対象がなかった場合。 |
 | 出力 | 標準出力に Skill ごとの結果が 1 行ずつ（NDJSON）、標準エラーに 1 行の要約 |
 | frontmatter の照合 | 一覧に載せた frontmatter と、実際の `SKILL.md` の frontmatter が一致しているか。digest では「一覧が中身を正直に説明しているか」までは分からないため、別に照合される |
 

@@ -2,6 +2,11 @@
 
 本ガイドの主な更新を時系列で記録します。upstream の新規スキル検出への対応と、ガイド本体の構成変更・解説追加をここにまとめます。
 
+2027-01
+-------
+
+- **2027-01-02** [MCP Inspector v1 のサポート終了と v2 への移行](docs/dev-methods/mcp-inspector-v2.md)を追加。v2.22.0 に合わせて、Node.js 要件と MCP ツール・Skills の検証手順を更新した（[#382](https://github.com/ougotti/awesome-copilot-jp/issues/382)）。
+
 2026-12
 -------
 
