@@ -185,6 +185,7 @@
 | **[エージェントに外部操作を与える手段の選び方](docs/dev-methods/tool-selection.md)** | 本ガイド | — | CLI / IDE / Cloud | API・connector・MCP・CLI・Computer Use の選び方、fallback の昇格条件、承認境界 |
 | **[MCP と A2A — 役割の違いと併用方法](docs/dev-methods/agent-protocols.md)** | 本ガイド | — | CLI / IDE / Cloud | 両プロトコルの中核概念比較、併用構成例、A2A の導入判断 |
 | **[MCP ツールの契約設計](docs/dev-methods/mcp-tool-contracts.md)** | 本ガイド | — | CLI / IDE / Cloud | Tool の入出力スキーマ、副作用、再試行、エラー、承認と認可、検証手順 |
+| **[MCP Inspector v1 のサポート終了と v2 への移行](docs/dev-methods/mcp-inspector-v2.md)** | 本ガイド | — | CLI | Node.js 要件、設定ファイル、終了コード、応答サイズ上限の確認 |
 | **[MCP Events — 外部の変化を受けてエージェントを動かす](docs/dev-methods/mcp-events.md)** | 本ガイド | — | Chat UI / Cloud | ChatGPT の MCP Events（draft）の前提、利用者とサーバー開発者の作業、重複・期限・権限喪失・自己再発火のテスト観点 |
 | **[MCP Apps — 会話内にUIを追加する](docs/dev-methods/mcp-apps.md)** | 本ガイド | — | CLI / IDE / Cloud / Chat UI | tool 結果として UI を返す仕組み、最小例、対応ホストの確認と fallback、データ露出範囲 |
 | **[MCP サーバーの Skill を Claude Code・VS Code で使う](docs/dev-methods/use-mcp-skills.md)** | 本ガイド | — | CLI / IDE | 接続先の Skill の呼び出し方、承認の単位、表示されないときの確認方法 |
