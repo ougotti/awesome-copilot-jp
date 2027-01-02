@@ -194,7 +194,7 @@ npx @modelcontextprotocol/inspector@2.22.0 --cli <server> --method skills/list -
 
 | 確認すること | 内容 |
 |-------------|------|
-| 終了コード | `0` は実行成功。ただし digest のない Skill を許すと検証不能でも `0` になり得る。`7` は仕様の必須要件への違反、`8` は読み取りが途中まで、`9` は `--require-digests` 指定時に digest のない Skill があった場合、`13` は `skills/list` の結果が空で検証対象がなかった場合。 |
+| 終了コード | `0` は実行成功。ただし digest のない Skill を許すと検証不能でも `0` になり得る。`7` は必須要件への違反、digest・サイズの不一致、または manifest ファイルの読み取り失敗。`8` は読み取りが途中まで、`9` は `--require-digests` 指定時に digest のない Skill があった場合、`13` は `skills/list` の結果が空で検証対象がなかった場合。 |
 | 出力 | 標準出力に Skill ごとの結果が 1 行ずつ（NDJSON）、標準エラーに 1 行の要約 |
 | frontmatter の照合 | 一覧に載せた frontmatter と、実際の `SKILL.md` の frontmatter が一致しているか。digest では「一覧が中身を正直に説明しているか」までは分からないため、別に照合される |
 

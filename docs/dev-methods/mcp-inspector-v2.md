@@ -29,4 +29,6 @@ npx @modelcontextprotocol/inspector@2.22.0 --cli --config ./mcp.json --server de
 
 2.22.0 では、HTTP の成功応答やストリームの各イベントは既定で 16 MB、エラー応答などは既定で 4 MB までです（[リリースノート](https://github.com/modelcontextprotocol/inspector/releases/tag/2.22.0)の表記、展開後）。また Web クライアントで入れ子が深い結果が省略表示される場合があります。表示が短くなったことと、MCP サーバーが短い結果を返したことは区別します。大きな応答が業務上必要なら、まず開発環境で応答の内訳を確認し、必要に応じてサーバー側で結果を分割できるか検討します。
 
+信頼できる開発用サーバーで大きな応答が想定どおりの場合は、Web の **Server Settings → Max Response Size**、または CLI・TUI の `--max-response-size <mb>` で必要な分だけ上限を変更できます。CLI の指定範囲は 1〜256 MB です。この設定は応答の読み込み用で、Web の JSON 表示の深さとは別です。
+
 公式資料は 2027-01-02 に確認しました。Inspector を起動した実機試験は行っていません。
